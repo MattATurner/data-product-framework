@@ -20,7 +20,7 @@ TEMPLATE_PATHS = [
 AGENT_SYMLINKS = ("GEMINI.md", "CLAUDE.md", ".cursorrules", ".clinerules")
 EMPTY_DIRS = ["products", "tests/golden"]
 EXCLUDED = ["examples/", "generated/", "evidence/", "tests/golden/*",
-            "docs/fhd/", "docs/presentation/", "docs/demo-walkthrough.md"]
+            "docs/fhd/", "docs/presentation/", "docs/training/", "docs/demo-walkthrough.md"]
 IGNORE = shutil.ignore_patterns(
     "__pycache__", "*.pyc", ".DS_Store",
     ".terraform", ".terraform.lock.hcl", "terraform.tfstate", "terraform.tfstate.*",

@@ -237,7 +237,7 @@ exactly this build.
 | | Paths |
 |---|---|
 | **Template** (copied by `dpf init`) | `AGENTS.md` (+ agent symlinks), `bootstrap/` (Layer-0 Terraform + onboarding), `.agents/` (skill wiring, `assess-use-case`, `goldfish-verify`); `framework/` (`contracts/`, `specs/`, `project.md`, `methodologies/`, `engines/`, `skills/`, `templates/`); `registry/`, `products/README.md`, `docs/adr/`, `docs/user-guide.md`, `dpf/`, `pyproject.toml`, `Makefile`, `LICENSE`, `.gitignore`, `.github/` (CI + hash-locked requirements), contract tests, eval and golden READMEs |
-| **Example** (not copied) | `examples/` (`customer_orders/`, `sales_performance/`, `use-case-portfolio/`, `registry/`), `tests/golden/*`, `docs/fhd/`, `docs/presentation/`, and `docs/demo-walkthrough.md` |
+| **Example** (not copied) | `examples/` (`customer_orders/`, `sales_performance/`, `use-case-portfolio/`, `registry/`), `tests/golden/*`, `docs/fhd/`, `docs/presentation/`, `docs/training/`, and `docs/demo-walkthrough.md` |
 
 **`registry/` ships without project content by design**: the data-domain (`domains.yaml`),
 source-system, glossary, entity, conformance, and role-binding catalogues are empty, so a
@@ -312,6 +312,7 @@ products, and intentionally transparent about capabilities not yet implemented i
 | **Define and Design templates** | [`framework/templates/README.md`](framework/templates/README.md): use case, scorecard, prioritisation, BRD or PRD (fillable PDFs); TDD, semantics, manifest and ADR (Markdown and YAML) |
 | **Define worked examples** (filled PDFs) | UC-SALES-001: [use case](examples/sales_performance/define/use-case.pdf), [scorecard](examples/sales_performance/define/scorecard.pdf), [prioritisation](examples/sales_performance/define/prioritisation.pdf), [BRD](examples/sales_performance/define/brd.pdf). The seed's three use cases: [scorecard](examples/use-case-portfolio/scorecard.pdf), [prioritisation](examples/use-case-portfolio/prioritisation.pdf) |
 | **Presentation** | [`docs/presentation/index.html`](docs/presentation/index.html) (open from disk) |
+| **2-Day Enablement Course** | [`docs/training/README.md`](docs/training/README.md): role-split curriculum for Business Leaders (Track A) and Architects/Engineers (Track B), [`student-preflight.md`](docs/training/student-preflight.md), [`labs-workbook.md`](docs/training/labs-workbook.md), [`facilitator-guide.md`](docs/training/facilitator-guide.md), and Day 1 / Day 2 HTML decks |
 | **Connecting an on-premises source** | [`docs/local-source-connectivity.md`](docs/local-source-connectivity.md) |
 | **Agent rules & platform context** | [`AGENTS.md`](AGENTS.md) and [`framework/project.md`](framework/project.md) |
 | **Functional Hierarchy (`DPF-00`)** | [`docs/fhd/DPF_Functional_Hierarchy_Dictionary.md`](docs/fhd/DPF_Functional_Hierarchy_Dictionary.md) and [`docs/fhd/dpf-data-product-framework-fhd.html`](docs/fhd/dpf-data-product-framework-fhd.html) (open from disk) |

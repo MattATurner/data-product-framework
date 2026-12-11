@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DPF Enablement — Day 1: Define, Design &amp; Compile</title>
+<meta name="description" content="Day 1 of the 2-day role-split Data Product Framework enablement course: portfolio triage, plain-English BRDs, G0–G3 gates, Elephant & Goldfish playback, and multi-plane compilation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400;500;600&family=Google+Sans+Flex:opsz,wght,ROND@14..72,400..700,0..100&display=swap" rel="stylesheet">
+<style>
+/* ---------- Next-Generation Theme Tokens (Light & Dark) ---------- */
+:root {
+  --outer-bg: #F1F3F4;
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-low: #F8FAFD;
+  --surface-mid: #F0F4F9;
+  --surface-high: #E9EEF6;
+  --border: #E1E3E1;
+  --border-strong: #C4C7C5;
+
+  --ink: #1F1F1F;
+  --ink-secondary: #444746;
+  --ink-muted: #747775;
+
+  --accent: #0B57D0;
+  --accent-deep: #0842A0;
+  --accent-tint: #EEF4FE;
+  --accent-container: #D3E3FD;
+  --accent-border: #A8C7FA;
+
+  --shadow-subtle: 0 1px 2px rgba(31, 31, 31, 0.05);
+  --shadow-spotlight: 0 8px 24px -6px rgba(11, 87, 208, 0.16);
+  --shadow-popover: 0 16px 40px rgba(31, 31, 31, 0.14);
+  --gcp-top-band: linear-gradient(90deg, #4285F4 0% 25%, #EA4335 25% 50%, #FBBC04 50% 75%, #34A853 75% 100%);
+  --dim-opacity: 0.28;
+
+  --font-display: 'Google Sans Flex', 'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-code: 'Google Sans Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --chrome-bg: rgba(255, 255, 255, 0.94);
+  --code-bg: #F8FAFD;
+}
+
+:root[data-theme="dark"] {
+  --outer-bg: #0A0C10;
+  --bg: #111318;
+  --surface: #171B22;
+  --surface-low: #1C212B;
+  --surface-mid: #232936;
+  --surface-high: #2B3242;
+  --border: #2D3340;
+  --border-strong: #434B5C;
+
+  --ink: #F1F3F4;
+  --ink-secondary: #C4C7C5;
+  --ink-muted: #8E918F;
+
+  --accent: #A8C7FA;
+  --accent-deep: #D3E3FD;
+  --accent-tint: rgba(168, 199, 250, 0.10);
+  --accent-container: rgba(168, 199, 250, 0.20);
+  --accent-border: rgba(168, 199, 250, 0.45);
+
+  --shadow-subtle: none;
+  --shadow-spotlight: 0 8px 24px -6px rgba(0, 0, 0, 0.45);
+  --shadow-popover: 0 16px 40px rgba(0, 0, 0, 0.55);
+  --dim-opacity: 0.24;
+  --chrome-bg: rgba(23, 27, 34, 0.94);
+  --code-bg: #1C212B;
+}
+
+/* ---------- Stage (1280x720 auto-scaled) ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: var(--outer-bg);
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+  font-family: var(--font-display);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease;
+}
+
+#stage {
+  position: relative; flex: 0 0 auto;
+  width: 1280px; height: 720px;
+  overflow: hidden;
+  background: var(--bg);
+  transform-origin: center center;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.12);
+  transition: background-color 0.25s ease;
+}
+#stage::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--gcp-top-band); z-index: 100;
+}
+
+.deck { position: absolute; inset: 0; }
+.s {
+  position: absolute; inset: 0;
+  padding: 52px 76px 56px;
+  display: flex; flex-direction: column;
+  opacity: 0; visibility: hidden;
+  transition: opacity 0.28s ease, visibility 0s linear 0.28s;
+}
+.s.active {
+  opacity: 1; visibility: visible;
+  transition: opacity 0.28s ease, visibility 0s linear 0s;
+  z-index: 1;
+}
+
+/* ---------- Typography ---------- */
+h1, h2, h3, p { margin: 0; }
+.eyebrow {
+  font: 600 12px/1 var(--font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+h1 {
+  font-size: 52px; line-height: 1.07; font-weight: 600;
+  letter-spacing: -0.025em; color: var(--ink);
+  margin-top: 16px;
+}
+h2 {
+  font-size: 34px; line-height: 1.15; font-weight: 600;
+  letter-spacing: -0.02em; color: var(--ink);
+  margin-top: 10px; max-width: 1060px; text-wrap: balance;
+}
+h3 {
+  font-size: 18px; line-height: 1.25; font-weight: 600;
+  letter-spacing: -0.01em; color: var(--ink);
+}
+.lede {
+  font-size: 19px; line-height: 1.5; font-weight: 400;
+  color: var(--ink-secondary); margin-top: 18px; max-width: 620px;
+}
+.sub {
+  font-size: 16px; line-height: 1.5; font-weight: 400;
+  color: var(--ink-secondary); margin-top: 8px; max-width: 900px;
+}
+.mono {
+  font-family: var(--font-code);
+  font-size: 12px; font-weight: 500; letter-spacing: 0.03em;
+}
+.head { flex: 0 0 auto; }
+.body {
+  flex: 1 1 auto; min-height: 0;
+  display: flex; flex-direction: column; justify-content: flex-start;
+  gap: 18px; padding-top: 26px;
+}
+
+/* ---------- Build & Spotlight System (Strict Neutral Step 0) ---------- */
+[data-build] {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.28s ease, transform 0.28s ease;
+  pointer-events: none;
+}
+[data-build].build-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.scaffold-group [data-build]:not(.build-visible) {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+.scaffold-group > * {
+  transition: opacity 0.28s ease, transform 0.28s ease, border-color 0.28s ease, background-color 0.28s ease, box-shadow 0.28s ease;
+}
+.scaffold-group > .is-dimmed {
+  opacity: var(--dim-opacity, 0.28);
+}
+.scaffold-group > .is-spotlight {
+  opacity: 1 !important;
+  background: var(--accent-tint) !important;
+  border-color: var(--accent) !important;
+  box-shadow: var(--shadow-spotlight) !important;
+  transform: translateY(-2px);
+  z-index: 2;
+}
+.scaffold-group > .is-spotlight .chip {
+  background: var(--accent);
+  color: #FFFFFF;
+  border-color: var(--accent);
+}
+:root[data-theme="dark"] .scaffold-group > .is-spotlight .chip {
+  color: #111318;
+}
+
+/* ---------- Shared Components ---------- */
+.ng-surface {
+  background: var(--surface-low);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 26px 28px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px 24px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.card p {
+  font-size: 15px; line-height: 1.5; color: var(--ink-secondary);
+}
+.chip {
+  display: inline-flex; align-items: center; align-self: flex-start;
+  font: 500 11.5px/1 var(--font-code); letter-spacing: 0.04em;
+  color: var(--ink-secondary);
+  background: var(--surface-mid);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 10px;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+.dock-line {
+  margin-top: auto;
+  min-height: 48px;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  position: relative;
+}
+.dl-item {
+  position: absolute; left: 0; right: 0; top: 14px;
+  display: flex; align-items: center; gap: 10px;
+  font-size: 14.5px; line-height: 1.45; color: var(--ink-secondary);
+  opacity: 0; pointer-events: none; transition: opacity 0.22s ease;
+}
+.dl-item.active { opacity: 1; pointer-events: auto; }
+.dl-dot {
+  width: 7px; height: 7px; border-radius: 50%; flex: 0 0 auto;
+  background: var(--accent);
+}
+.dl-item code {
+  font-family: var(--font-code); font-size: 13px;
+  background: var(--surface-mid); padding: 2px 6px; border-radius: 5px;
+  color: var(--ink);
+}
+
+/* ---------- Slide 0: Asymmetric Hero ---------- */
+.hero-grid {
+  flex: 1 1 auto; display: grid;
+  grid-template-columns: 1.18fr 0.82fr; gap: 48px;
+  align-items: center;
+}
+.hero-meta {
+  display: flex; gap: 24px; margin-top: 34px;
+  padding-top: 20px; border-top: 1px solid var(--border);
+  font-size: 13.5px; color: var(--ink-muted);
+}
+.hero-meta strong { display: block; color: var(--ink); font-weight: 600; margin-bottom: 3px; }
+.sched-list { display: flex; flex-direction: column; gap: 14px; margin-top: 16px; }
+.sched-row {
+  display: grid; grid-template-columns: 76px 1fr; gap: 14px;
+  align-items: baseline; padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.sched-row:last-child { border-bottom: none; padding-bottom: 0; }
+.sched-time { font: 500 12px/1.3 var(--font-code); color: var(--accent); }
+.sched-title { font-size: 15px; font-weight: 600; color: var(--ink); }
+.sched-who { font-size: 13px; color: var(--ink-muted); margin-top: 2px; }
+
+/* ---------- Slide 1: Role-Split Two-Column ---------- */
+.two-col {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+  flex: 0 0 auto;
+}
+.role-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 18px; padding: 28px 30px;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.role-card ul {
+  margin: 4px 0 0; padding: 0; list-style: none;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.role-card li {
+  font-size: 15px; line-height: 1.45; color: var(--ink-secondary);
+  padding-left: 18px; position: relative;
+}
+.role-card li::before {
+  content: ""; position: absolute; left: 0; top: 9px;
+  width: 6px; height: 6px; border-radius: 50%; background: var(--border-strong);
+}
+.role-foot {
+  margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border);
+  font: 500 12.5px/1.4 var(--font-code); color: var(--ink-muted);
+}
+
+/* ---------- Slide 2: 6-Node Connected Flow Rail ---------- */
+.rail-wrap {
+  display: flex; align-items: stretch; gap: 8px;
+  flex: 0 0 auto; margin-top: 12px;
+}
+.rail-node {
+  flex: 1 1 0;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 18px 14px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.rail-node h3 { font-size: 16px; }
+.rail-node p { font-size: 13.5px; line-height: 1.42; color: var(--ink-secondary); }
+.rail-gate {
+  margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border);
+  font: 500 11.5px/1.3 var(--font-code); color: var(--ink-muted);
+}
+.arr {
+  flex: 0 0 auto; align-self: center;
+  width: 24px; height: 24px; border-radius: 50%;
+  border: 1px solid var(--border); background: var(--surface);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; color: var(--ink-muted);
+}
+
+/* ---------- Slide 3: Oversized Metric Hairline Split ---------- */
+.metric-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+  flex: 0 0 auto; margin-top: 18px;
+}
+.metric-col {
+  border-top: 1px solid var(--border-strong);
+  border-left: 1px solid transparent; border-right: 1px solid transparent; border-bottom: 1px solid transparent;
+  border-radius: 12px;
+  padding: 24px 20px;
+  background: var(--surface);
+  display: flex; flex-direction: column; gap: 12px;
+}
+.metric-num {
+  font-size: 68px; line-height: 1; font-weight: 500;
+  letter-spacing: -0.035em; color: var(--ink);
+}
+.metric-col h3 { font-size: 18px; margin-top: 4px; }
+.metric-col p { font-size: 15px; line-height: 1.5; color: var(--ink-secondary); }
+
+/* ---------- Slide 4: Left-Spine + 2x2 Matrix ---------- */
+.spine-layout {
+  display: grid; grid-template-columns: 340px 1fr; gap: 28px;
+  flex: 0 0 auto; align-items: stretch;
+}
+.spine-box {
+  background: var(--surface-low); border: 1px solid var(--border);
+  border-radius: 18px; padding: 26px;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.spine-box p { font-size: 15px; line-height: 1.52; color: var(--ink-secondary); }
+.code-pill {
+  font: 500 12px/1.5 var(--font-code); color: var(--ink);
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px 14px; margin-top: auto;
+}
+.grid-2x2 {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  flex: 0 0 auto;
+}
+.tile {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 20px 22px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.tile p { font-size: 14.5px; line-height: 1.48; color: var(--ink-secondary); }
+
+/* ---------- Slide 5: Before / After Split ---------- */
+.compare-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+  flex: 0 0 auto;
+}
+.quote-box {
+  font-size: 16px; line-height: 1.5; color: var(--ink);
+  background: var(--surface-low); border: 1px solid var(--border);
+  border-radius: 12px; padding: 16px 18px; font-style: italic;
+}
+.cmd-bar {
+  background: var(--code-bg); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px 18px;
+  font: 500 13px/1.55 var(--font-code); color: var(--ink);
+}
+
+/* ---------- Slide 6: Minimalist Section Break ---------- */
+.section-break-s {
+  justify-content: center; padding: 72px 96px;
+}
+.section-break-s h1 {
+  font-size: 56px; font-weight: 600; color: var(--ink);
+  letter-spacing: -0.025em; margin-top: 0;
+}
+.section-break-s .sub {
+  font-size: 20px; margin-top: 16px; color: var(--ink-muted);
+}
+
+/* ---------- Slide 7: 3-Rung Decision Ladder ---------- */
+.ladder-row {
+  display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 12px;
+  align-items: stretch; flex: 0 0 auto;
+}
+.rung {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 22px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.rung p { font-size: 14.5px; line-height: 1.5; color: var(--ink-secondary); }
+
+/* ---------- Slide 8: Two-Track Feedback Lanes ---------- */
+.lane-stack {
+  display: flex; flex-direction: column; gap: 18px; flex: 0 0 auto;
+}
+.lane {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 16px; padding: 22px 26px;
+  display: grid; grid-template-columns: 230px 1fr; gap: 24px; align-items: center;
+}
+.lane-label { display: flex; flex-direction: column; gap: 6px; }
+.lane-steps {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+}
+.mini-step {
+  background: var(--surface-low); border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px 14px;
+  font-size: 13.5px; line-height: 1.42; color: var(--ink-secondary);
+}
+.mini-step strong { display: block; color: var(--ink); margin-bottom: 3px; font-size: 14px; }
+
+/* ---------- Slide 9: Hub-to-4-Planes Diagram ---------- */
+.hub-layout {
+  display: grid; grid-template-columns: 290px auto 1fr; gap: 18px;
+  align-items: center; flex: 0 0 auto;
+}
+.hub-box {
+  background: var(--surface-low); border: 1px solid var(--border);
+  border-radius: 18px; padding: 24px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.hub-box p { font-size: 14.5px; line-height: 1.48; color: var(--ink-secondary); }
+.planes-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+}
+
+/* ---------- Slide 10: Dual-Column Hairline List ---------- */
+.hairline-cols {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 36px; flex: 0 0 auto;
+}
+.hlist-title {
+  font: 600 13px/1 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--ink-muted); padding-bottom: 12px; border-bottom: 1px solid var(--border-strong);
+}
+.ng-rule-row {
+  display: grid; grid-template-columns: 36px 1fr; gap: 12px;
+  padding: 14px 0; border-bottom: 1px solid var(--border);
+  align-items: baseline;
+}
+.ng-rule-row .idx { font: 500 12.5px/1 var(--font-code); color: var(--accent); }
+.ng-rule-row strong { display: block; font-size: 15.5px; font-weight: 600; color: var(--ink); }
+.ng-rule-row span { display: block; font-size: 14px; color: var(--ink-secondary); margin-top: 3px; }
+
+/* ---------- Right-Edge Vertical Dot Rail ---------- */
+#rail {
+  position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
+  display: flex; flex-direction: column; gap: 8px; z-index: 60;
+}
+.rail-dot {
+  width: 5px; height: 5px; border-radius: 999px;
+  background: var(--border-strong); border: none; padding: 0; cursor: pointer;
+  transition: height 0.22s ease, background-color 0.22s ease;
+}
+.rail-dot.active { height: 20px; background: var(--accent); }
+
+/* ---------- Bottom-Right Slide n Indicator ---------- */
+#slide-num {
+  position: absolute; right: 28px; bottom: 14px; z-index: 55;
+  font: 500 11.5px/1 var(--font-code); color: var(--ink-muted);
+  transition: opacity 0.2s ease;
+}
+#slide-num.hidden { opacity: 0; pointer-events: none; }
+
+/* ---------- Auto-Hiding Bottom Chrome ---------- */
+#chrome-zone {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 64px; z-index: 70;
+  display: flex; align-items: flex-end; justify-content: center; padding-bottom: 12px;
+}
+#chrome {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--chrome-bg); border: 1px solid var(--border);
+  border-radius: 999px; padding: 6px 12px;
+  box-shadow: var(--shadow-popover);
+  opacity: 0; transform: translateY(10px); pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+#chrome-zone:hover #chrome, #chrome.visible {
+  opacity: 1; transform: translateY(0); pointer-events: auto;
+}
+#chrome button {
+  border: none; background: transparent; color: var(--ink-secondary);
+  font: 500 12.5px/1 var(--font-display);
+  padding: 6px 10px; border-radius: 999px; cursor: pointer;
+}
+#chrome button:hover { background: var(--surface-mid); color: var(--ink); }
+#chrome .ctr {
+  font: 500 12px/1 var(--font-code); color: var(--ink-muted); padding: 0 6px;
+}
+
+/* ---------- Top-Right Floating Speaker Notes Card ---------- */
+#notes {
+  display: none;
+  position: absolute; top: 24px; right: 24px; width: 420px;
+  max-height: calc(100% - 96px); z-index: 98;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; box-shadow: var(--shadow-popover);
+  flex-direction: column; overflow: hidden;
+}
+#notes.open { display: flex; }
+.notes-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 16px; border-bottom: 1px solid var(--border);
+  background: var(--surface-low);
+}
+.notes-head span {
+  font: 600 12px/1 var(--font-display); letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--accent);
+}
+.notes-head button {
+  border: none; background: transparent; color: var(--ink-muted);
+  font-size: 16px; cursor: pointer; padding: 2px 6px; border-radius: 6px;
+}
+.notes-head button:hover { background: var(--surface-mid); color: var(--ink); }
+#notes-body {
+  padding: 16px; overflow-y: auto;
+  font-size: 13.5px; line-height: 1.55; color: var(--ink-secondary);
+}
+#notes-body strong { color: var(--ink); }
+#notes-body code {
+  font-family: var(--font-code); font-size: 12px;
+  background: var(--surface-mid); padding: 1px 5px; border-radius: 4px;
+}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="deck" id="deck">
+
+    <!-- SLIDE 0: TITLE / HERO -->
+    <div class="s" data-idx="0" data-steps="0"
+         data-notes="<strong>Welcome (10 min):</strong> Open with both Track A (Business Leaders &amp; Domain SMEs) and Track B (Architects, Engineers &amp; Governance) together. Emphasize that Day 1 morning is a shared contract workshop — no engineering jargon, no live GCP setup yet.">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Data Product Framework · 2-Day Enablement · Day 1</div>
+          <h1>Define, design, and prove data products</h1>
+          <p class="lede">Day 1 aligns business leaders and engineering teams on shared, verifiable contracts before anyone writes pipeline code.</p>
+          <div class="hero-meta">
+            <div><strong>Morning (09:00–13:15)</strong>Joint Tracks A + B · G0 Sign-Off</div>
+            <div><strong>Afternoon (14:00–17:00)</strong>Track B Factory · G1 to G3</div>
+          </div>
+        </div>
+        <div class="ng-surface">
+          <div class="eyebrow">Day 1 Roadmap</div>
+          <div class="sched-list">
+            <div class="sched-row">
+              <div class="sched-time">09:00</div>
+              <div><div class="sched-title">Joint Kickoff &amp; Operating Model</div><div class="sched-who">Tracks A + B · Six stages, five gates</div></div>
+            </div>
+            <div class="sched-row">
+              <div class="sched-time">10:15</div>
+              <div><div class="sched-title">Lab 1 · Data Domains &amp; Portfolio Triage</div><div class="sched-who">Tracks A + B · Readiness &amp; scoring</div></div>
+            </div>
+            <div class="sched-row">
+              <div class="sched-time">11:15</div>
+              <div><div class="sched-title">Lab 2 · Plain-English BRD &amp; G0 Gate</div><div class="sched-who">Tracks A + B · Jargon &amp; SoD proofs</div></div>
+            </div>
+            <div class="sched-row">
+              <div class="sched-time">14:00</div>
+              <div><div class="sched-title">Lab 3 · Grounded TDD &amp; Goldfish Audit</div><div class="sched-who">Track B · Methodology &amp; blind playback</div></div>
+            </div>
+            <div class="sched-row">
+              <div class="sched-time">15:30</div>
+              <div><div class="sched-title">Lab 4 · Multi-Plane Compilation &amp; G3</div><div class="sched-who">Track B · Golden diff &amp; full trace</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 1: ROLE-SPLIT ATTENDANCE -->
+    <div class="s" data-idx="1" data-steps="1"
+         data-notes="<strong>Track A (Business Leaders &amp; SMEs):</strong> Business leaders do not need two full days of Terraform and SQL. Their time is focused on the two highest-leverage checkpoints: Day 1 Morning (Define + G0) and Day 2 Finale (Feasibility Bounce + G4 Attestation)."
+         data-notes-1="<strong>Track B (Engineers, Architects &amp; Governance):</strong> Track B stays for both days to wire the deterministic compiler, deploy live to Google Cloud, bind into Knowledge Catalog, and run the timed Break-Fix Capstone.">
+      <div class="head">
+        <div class="eyebrow">Role-Split Attendance</div>
+        <h2>Business leaders join when decisions matter; engineers run the factory</h2>
+      </div>
+      <div class="body">
+        <div class="two-col">
+          <div class="role-card">
+            <span class="chip">TRACK A · BUSINESS LEADERS &amp; DOMAIN SMES</span>
+            <h3>Own business intent and final acceptance</h3>
+            <ul>
+              <li>Score candidate use cases against enterprise Data Domains</li>
+              <li>Author plain-English BRDs with concrete acceptance scenarios</li>
+              <li>Approve G0 requirements and G1 business-language playback</li>
+              <li>Record final G4 human attestations on Day 2 Finale</li>
+            </ul>
+            <div class="role-foot">Attendance: Day 1 (09:00–13:15) + Day 2 (15:15–16:45)</div>
+          </div>
+          <div class="role-card" data-build="1">
+            <span class="chip">TRACK B · ARCHITECTS, ENGINEERS &amp; GOVERNANCE</span>
+            <h3>Compile, deploy, and prove the contract</h3>
+            <ul>
+              <li>Derive grounded TDDs and right-sized modelling packs</li>
+              <li>Generate SQL, Terraform, LookML, and test packs from one manifest</li>
+              <li>Verify fail-closed PII guards and Knowledge Catalog domain bindings</li>
+              <li>Operate business-calendar monitors and pass the Break-Fix Capstone</li>
+            </ul>
+            <div class="role-foot">Attendance: Full 2 Days (Hands-on CLI + Google Cloud Sandbox)</div>
+          </div>
+        </div>
+        <div class="dock-line">
+          <div class="dl-item active" data-step-show="0"><span class="dl-dot"></span><span><strong>Track A stays out of code:</strong> business owners never write SQL, YAML, or Terraform to govern their data product.</span></div>
+          <div class="dl-item" data-step-show="1"><span class="dl-dot"></span><span><strong>One shared contract:</strong> Track A signs plain English; Track B proves every generated asset traces back to that signature.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 2: 6-NODE CONNECTED FLOW RAIL -->
+    <div class="s" data-idx="2" data-steps="3"
+         data-notes="<strong>End-to-End Flow:</strong> Walk through the six stages left to right. Every stage produces a contract artifact checked by a deterministic machine gate before the next stage begins."
+         data-notes-1="<strong>Step 1 — Business Intent (Stages 1–2):</strong> Domain selection, use-case scoring, plain-English BRD, and digest-bound G0 approval with separation of duties."
+         data-notes-2="<strong>Step 2 — Engineering Factory (Stages 3–5):</strong> Grounded TDD + blind playback (G1), composable skill pipeline (G2), and deterministic multi-plane compilation (G3)."
+         data-notes-3="<strong>Step 3 — Live Proof &amp; Publish (Stage 6):</strong> Automated live SQL tests + human attestations bound to the SHA-256 build digest unlock Knowledge Catalog publication.">
+      <div class="head">
+        <div class="eyebrow">Operating Model</div>
+        <h2>Six stages, five machine gates, one signed contract chain</h2>
+      </div>
+      <div class="body">
+        <div class="rail-wrap scaffold-group">
+          <div class="rail-node" data-active-step="1">
+            <span class="chip">01</span>
+            <h3>Define</h3>
+            <p>Pick Data Domain, score value, confirm sponsor.</p>
+            <div class="rail-gate">Scorecard</div>
+          </div>
+          <div class="arr">→</div>
+          <div class="rail-node" data-active-step="1">
+            <span class="chip">02</span>
+            <h3>BRD</h3>
+            <p>Plain-English rules, scenarios, owner sign-off.</p>
+            <div class="rail-gate">Gate G0</div>
+          </div>
+          <div class="arr">→</div>
+          <div class="rail-node" data-active-step="2">
+            <span class="chip">03</span>
+            <h3>Design</h3>
+            <p>Derive TDD, playback, and product manifest.</p>
+            <div class="rail-gate">Gate G1</div>
+          </div>
+          <div class="arr">→</div>
+          <div class="rail-node" data-active-step="2">
+            <span class="chip">04</span>
+            <h3>Compose</h3>
+            <p>Select skills, verify contracts and tests.</p>
+            <div class="rail-gate">Gate G2</div>
+          </div>
+          <div class="arr">→</div>
+          <div class="rail-node" data-active-step="2">
+            <span class="chip">05</span>
+            <h3>Generate</h3>
+            <p>Compile SQL, Terraform, LookML, and trace.</p>
+            <div class="rail-gate">Gate G3</div>
+          </div>
+          <div class="arr">→</div>
+          <div class="rail-node" data-active-step="3">
+            <span class="chip">06</span>
+            <h3>Publish</h3>
+            <p>Run live tests, attest, bind in catalog.</p>
+            <div class="rail-gate">Gate G4</div>
+          </div>
+        </div>
+        <div class="dock-line">
+          <div class="dl-item active" data-step-show="0"><span class="dl-dot"></span><span><strong>Cumulative gates:</strong> running <code>dpf check --gate G3</code> automatically re-verifies G0, G1, and G2 first.</span></div>
+          <div class="dl-item" data-step-show="1"><span class="dl-dot"></span><span><strong>Business-owned (01–02):</strong> Tracks A and B work together this morning to lock clear requirements and domain ownership.</span></div>
+          <div class="dl-item" data-step-show="2"><span class="dl-dot"></span><span><strong>Deterministic factory (03–05):</strong> Track B translates requirements into compiled, traced artefacts this afternoon.</span></div>
+          <div class="dl-item" data-step-show="3"><span class="dl-dot"></span><span><strong>Verified live (06):</strong> Tomorrow we deploy to Google Cloud and prove G4 before publishing to Knowledge Catalog.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 3: OVERSIZED METRIC HAIRLINE SPLIT -->
+    <div class="s" data-idx="3" data-steps="3"
+         data-notes="<strong>Why DPF Exists:</strong> Ask business leaders how many times a dashboard went live with a definition nobody signed off. Then step through the three hard invariants."
+         data-notes-1="<strong>Zero Jargon:</strong> G0 parses the BRD against a controlled vocabulary blocklist so business SMEs never sign specifications they cannot read."
+         data-notes-2="<strong>100% Traceability:</strong> G3 fails if any requirement lacks an artefact/test OR if any artefact exists without a requirement (orphan check)."
+         data-notes-3="<strong>Digest-Bound Evidence:</strong> G4 binds every SQL test run and human attestation to a single SHA-256 build digest — editing one rule invalidates stale sign-offs.">
+      <div class="head">
+        <div class="eyebrow">Why Contracts Beat Ad-Hoc Pipelines</div>
+        <h2>Three hard invariants catch drift before production</h2>
+      </div>
+      <div class="body">
+        <div class="metric-grid scaffold-group">
+          <div class="metric-col" data-active-step="1">
+            <span class="chip">GATE G0</span>
+            <div class="metric-num">0</div>
+            <h3>Modelling jargon in BRDs</h3>
+            <p>Business specs stay in plain English. Terms like grain, SCD, surrogate key, or partition fail G0 automatically.</p>
+          </div>
+          <div class="metric-col" data-active-step="2">
+            <span class="chip">GATE G3</span>
+            <div class="metric-num">100%</div>
+            <h3>Bidirectional traceability</h3>
+            <p>Every business requirement traces to a generated asset and test; zero orphan tables or undocumented logic survive.</p>
+          </div>
+          <div class="metric-col" data-active-step="3">
+            <span class="chip">GATE G4</span>
+            <div class="metric-num">1</div>
+            <h3>SHA-256 build digest</h3>
+            <p>Live SQL results and human attestations lock to one exact build hash. Change the build and stale evidence expires.</p>
+          </div>
+        </div>
+        <div class="dock-line">
+          <div class="dl-item active" data-step-show="0"><span class="dl-dot"></span><span><strong>Machine-checked governance:</strong> policies move out of slide decks and into repeatable, auditable checks.</span></div>
+          <div class="dl-item" data-step-show="1"><span class="dl-dot"></span><span><strong>Prevents silent translation bugs:</strong> business owners review intent in their own language, never warehouse terms.</span></div>
+          <div class="dl-item" data-step-show="2"><span class="dl-dot"></span><span><strong>Eliminates dark logic:</strong> every column, masking tag, and quality check cites the requirement ID that asked for it.</span></div>
+          <div class="dl-item" data-step-show="3"><span class="dl-dot"></span><span><strong>Zero theatre approvals:</strong> you cannot publish to Knowledge Catalog with last month's test screenshots.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 4: LEFT-SPINE + 2x2 MATRIX (LAB 1) -->
+    <div class="s" data-idx="4" data-steps="4"
+         data-notes="<strong>Block 2 — Lab 1 (Joint):</strong> Introduce pre-existing Knowledge Catalog Data Domains first. Domains already exist under executive owners before any individual data product starts."
+         data-notes-1="<strong>Check 01 — Real Decision:</strong> Reject vague asks like 'build a customer dashboard'. Name the weekly decision and the person making it."
+         data-notes-2="<strong>Check 02 — Measurable Value:</strong> Tie the product to a concrete business outcome or cost reduction before funding engineering."
+         data-notes-3="<strong>Check 03 — Domain &amp; Source:</strong> Map the product to an entry in <code>registry/domains.yaml</code> and verify the real source system exists."
+         data-notes-4="<strong>Check 04 — Named Owners:</strong> Confirm the Domain Owner, Product Owner, and independent G0 approver before leaving Define.">
+      <div class="head">
+        <div class="eyebrow">Block 2 · Lab 1 (Joint Tracks A + B)</div>
+        <h2>Score use cases against existing Data Domains first</h2>
+      </div>
+      <div class="body">
+        <div class="spine-layout">
+          <div class="spine-box">
+            <span class="chip">DATA DOMAINS FIRST</span>
+            <h3>Ownership starts before product one</h3>
+            <p>Enterprise Data Domains already exist under executive Domain Owners. Declare them once in the domain registry so every BRD, manifest, and Knowledge Catalog binding inherits the same owner.</p>
+            <div class="code-pill">registry/domains.yaml<br>→ sales (Sales &amp; Commercial)<br>→ create_if_missing: false</div>
+          </div>
+          <div class="grid-2x2 scaffold-group">
+            <div class="tile" data-active-step="1">
+              <span class="chip">01 DECISION</span>
+              <h3>Name the business decision</h3>
+              <p>State who acts on the data, how often they act, and what changes when the numbers move.</p>
+            </div>
+            <div class="tile" data-active-step="2">
+              <span class="chip">02 VALUE</span>
+              <h3>Quantify the upside</h3>
+              <p>Score impact and effort on the shared portfolio scorecard so quick wins beat vanity builds.</p>
+            </div>
+            <div class="tile" data-active-step="3">
+              <span class="chip">03 FEASIBILITY</span>
+              <h3>Bind source and domain</h3>
+              <p>Confirm the existing Data Domain, candidate source systems, and any known access limits.</p>
+            </div>
+            <div class="tile" data-active-step="4">
+              <span class="chip">04 OWNERSHIP</span>
+              <h3>Assign independent approvers</h3>
+              <p>Name the business owner and separate author so G0 separation of duties works on day one.</p>
+            </div>
+          </div>
+        </div>
+        <div class="dock-line">
+          <div class="dl-item active" data-step-show="0"><span class="dl-dot"></span><span><strong>Lab 1 activity (45 min):</strong> inspect <code>examples/use-case-portfolio/</code> and score one of your own candidate use cases.</span></div>
+          <div class="dl-item" data-step-show="1"><span class="dl-dot"></span><span><strong>Workshop test:</strong> if nobody can name the weekly action this data triggers, park the use case.</span></div>
+          <div class="dl-item" data-step-show="2"><span class="dl-dot"></span><span><strong>Quick win filter:</strong> high business value plus clear source access moves straight to Lab 2.</span></div>
+          <div class="dl-item" data-step-show="3"><span class="dl-dot"></span><span><strong>G0 check:</strong> an unknown <code>domain</code> ID fails BRD validation immediately.</span></div>
+          <div class="dl-item" data-step-show="4"><span class="dl-dot"></span><span><strong>No orphan products:</strong> every data product enters Knowledge Catalog under an accountable Domain Owner.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 5: BEFORE / AFTER SPLIT (LAB 2) -->
+    <div class="s" data-idx="5" data-steps="2"
+         data-notes="<strong>Block 3 — Lab 2 (Joint):</strong> Have Business Leaders author the plain-English requirement while Track B runs <code>dpf brd validate</code> live on screen. Deliberately trigger both the jargon block and self-approval block!"
+         data-notes-1="<strong>Step 1 — Passing G0:</strong> Rewrite the requirement in business terms and have a separate principal from <code>registry/roles.yaml</code> sign the digest."
+         data-notes-2="<strong>Step 2 — Exact Commands:</strong> Show the two CLI commands participants run in Lab 2 to verify G0 cleanly.">
+      <div class="head">
+        <div class="eyebrow">Block 3 · Lab 2 (Joint Tracks A + B)</div>
+        <h2>Gate G0 blocks technical jargon and self-approval</h2>
+      </div>
+      <div class="body">
+        <div class="compare-grid">
+          <div class="card">
+            <span class="chip">BLOCKED AT GATE G0</span>
+            <h3>Engineering vocabulary + self-sign-off</h3>
+            <div class="quote-box">"Store customer history as a BigQuery SCD Type 2 dimension with surrogate keys partitioned by effective_date."</div>
+            <p>Fails G0 vocabulary guard (<code>BigQuery</code>, <code>SCD</code>, <code>surrogate key</code>, <code>partition</code>) and fails SoD when author equals approver.</p>
+          </div>
+          <div class="card" data-build="1">
+            <span class="chip">PASSES GATE G0</span>
+            <h3>Business language + independent owner</h3>
+            <div class="quote-box">"Historical sales reports must keep each customer's loyalty tier as it stood on the date the sale occurred."</div>
+            <p>Clear business rule with testable acceptance scenario, validated domain, and SHA-256 sign-off by a separate business owner.</p>
+          </div>
+        </div>
+        <div class="cmd-bar" data-build="2">
+          $ dpf brd validate sales_performance<br>
+          $ dpf brd signoff sales_performance --by vp-sales@example.com --role business_owner --authored-by analyst@example.com
+        </div>
+        <div class="dock-line">
+          <div class="dl-item active" data-step-show="0"><span class="dl-dot"></span><span><strong>Live Lab 2 drill:</strong> intentionally insert one forbidden term and watch G0 pinpoint the exact line.</span></div>
+          <div class="dl-item" data-step-show="1"><span class="dl-dot"></span><span><strong>Midday Handshake (12:45):</strong> Track A signs the BRD and hands a clean, unambiguous contract to Track B.</span></div>
+          <div class="dl-item" data-step-show="2"><span class="dl-dot"></span><span><strong>Digest lock:</strong> any future edit to the BRD automatically invalidates <code>specs/brd/signoff.yaml</code>.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 6: SECTION BREAK -->
+    <div class="s section-break-s" data-idx="6" data-steps="0"
+         data-notes="<strong>Afternoon Transition (14:00):</strong> Thank Track A (Business Leaders &amp; SMEs) for completing the Define &amp; G0 blocks and confirm they rejoin tomorrow at 15:15 for the Joint Finale. Track B now opens laptops for Labs 3 and 4.">
+      <h1>Afternoon: Design &amp; Compile</h1>
+      <p class="sub">Track B · Engineering Factory · Track A rejoins Day 2 at 15:15</p>
+    </div>
+
+    <!-- SLIDE 7: 3-RUNG DECISION LADDER (LAB 3) -->
+    <div class="s" data-idx="7" data-steps="3"
+         data-notes="<strong>Block 4 — Lab 3 (Track B):</strong> Run <code>dpf tdd resolve sales_performance</code>. Show how DPF reads the BRD signals and recommends the lightest methodology that fits."
+         data-notes-1="<strong>Default (Direct):</strong> Zero ceremony when the product is a straightforward single-team feed without point-in-time history or shared conformed dimensions."
+         data-notes-2="<strong>Kimball Silver:</strong> Activated only when BRD signals require shared conformed dimensions across teams or historical point-in-time tracking."
+         data-notes-3="<strong>ADR Required:</strong> Any departure from the recommended pack — or adding a Looker Persistent Derived Table — requires an Architecture Decision Record.">
+      <div class="head">
+        <div class="eyebrow">Block 4 · Lab 3 (Track B)</div>
+        <h2>Methodology is a cost paid for a business signal</h2>
+      </div>
+      <div class="body">
+        <div class="ng-surface">
+          <div class="ladder-row scaffold-group">
+            <div class="rung" data-active-step="1">
+              <span class="chip">01 DEFAULT</span>
+              <h3>Direct path</h3>
+              <p>Fastest path for focused products like <code>customer_orders</code>. Full gates, zero dimensional ceremony.</p>
+            </div>
+            <div class="arr">→</div>
+            <div class="rung" data-active-step="2">
+              <span class="chip">02 SIGNAL-DRIVEN</span>
+              <h3>Kimball silver</h3>
+              <p>Chosen when the BRD requires conformed cross-team metrics or point-in-time history like <code>sales_performance</code>.</p>
+            </div>
+            <div class="arr">→</div>
+            <div class="rung" data-active-step="3">
+              <span class="chip">03 GOVERNED EXCEPTION</span>
+              <h3>Signed ADR</h3>
+              <p>Departing from the BRD-derived recommendation or adding Looker PDTs fails G1 without a cited ADR.</p>
+            </div>
+          </div>
+        </div>
+        <div class="dock-line">
+          <div class="dl-item active" data-step-show="0"><span class="dl-dot"></span><span><strong>Command:</strong> run <code>dpf tdd resolve sales_performance</code> to inspect the BRD signals before writing <code>product.yaml</code>.</span></div>
+          <div class="dl-item" data-step-show="1"><span class="dl-dot"></span><span><strong>Avoid over-engineering:</strong> never build star schemas by habit when a direct gold view satisfies every requirement.</span></div>
+          <div class="dl-item" data-step-show="2"><span class="dl-dot"></span><span><strong>Earned complexity:</strong> Kimball pays for itself when Finance and Merchandising must agree on shared dimensions.</span></div>
+          <div class="dl-item" data-step-show="3"><span class="dl-dot"></span><span><strong>Every decision cited:</strong> G1 checks that every TDD decision names the BRD <code>R-id</code> it satisfies.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 8: TWO-TRACK FEEDBACK LANES (ELEPHANT & GOLDFISH) -->
+    <div class="s" data-idx="8" data-steps="2"
+         data-notes="<strong>Golden Rule 6:</strong> Long sessions carry unspoken assumptions. Explain why we pair a context-rich Elephant session with a zero-context Goldfish verifier before asking the business to sign."
+         data-notes-1="<strong>Step 1 — Goldfish Blind Audit:</strong> A fresh subagent sees only <code>playback.md</code> and <code>brd.yaml</code> — never the chat history. It catches hidden assumptions and jargon leaks."
+         data-notes-2="<strong>Step 2 — G1 Sign-Off:</strong> Once clean, the business owner signs <code>playback.md</code> via <code>dpf signoff</code>, binding the semantic digest for G1.">
+      <div class="head">
+        <div class="eyebrow">Design Verification · Golden Rule 6</div>
+        <h2>Design with an elephant; verify with a goldfish</h2>
+      </div>
+      <div class="body">
+        <div class="lane-stack">
+          <div class="lane">
+            <div class="lane-label">
+              <span class="chip">ELEPHANT SESSION</span>
+              <h3>Deep context authoring</h3>
+            </div>
+            <div class="lane-steps">
+              <div class="mini-step"><strong>1. Resolve TDD</strong>Derive grain, history, masking, and quality rules from BRD.</div>
+              <div class="mini-step"><strong>2. Write playback.md</strong>Translate every modelling choice back into business language.</div>
+              <div class="mini-step"><strong>3. Draft manifest</strong>Declare sources, models, ports, and owners in <code>product.yaml</code>.</div>
+            </div>
+          </div>
+          <div class="lane" data-build="1">
+            <div class="lane-label">
+              <span class="chip">GOLDFISH VERIFIER</span>
+              <h3>Zero-context blind audit</h3>
+            </div>
+            <div class="lane-steps">
+              <div class="mini-step"><strong>1. Clean room</strong>Reads only <code>playback.md</code> and <code>brd.yaml</code>; zero chat history.</div>
+              <div class="mini-step"><strong>2. Catch drift</strong>Flags invented defaults, jargon leaks, or silent SLA downgrades.</div>
+              <div class="mini-step"><strong>3. Gate G1</strong>Business signs verified playback; <code>dpf check --gate G1</code> passes.</div>
+            </div>
+          </div>
+        </div>
+        <div class="dock-line">
+          <div class="dl-item active" data-step-show="0"><span class="dl-dot"></span><span><strong>Why elephants miss bugs:</strong> authors mentally fill in gaps they discussed an hour ago.</span></div>
+          <div class="dl-item" data-step-show="1"><span class="dl-dot"></span><span><strong>Lab 3 check:</strong> run the Goldfish checklist against <code>examples/sales_performance/specs/tdd/playback.md</code>.</span></div>
+          <div class="dl-item" data-step-show="2"><span class="dl-dot"></span><span><strong>Fast re-edits:</strong> TDD tweaks that do not change <code>playback.md</code> or grain require zero business re-approval.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 9: HUB-TO-4-PLANES DIAGRAM (LAB 4) -->
+    <div class="s" data-idx="9" data-steps="4"
+         data-notes="<strong>Block 5 — Lab 4 (Track B):</strong> Demonstrate why DPF uses one manifest instead of hand-editing four separate repos. Change one rule, regenerate, and inspect the golden diff."
+         data-notes-1="<strong>Plane 01 — SQL Engine:</strong> Compiles staging, quarantine, reject gates, Type 1/2 dimensions, facts, and gold views in Dataform or dbt."
+         data-notes-2="<strong>Plane 02 — Cloud Infra:</strong> Emits Terraform for BigQuery datasets, IAM grants, policy tags, masking, Knowledge Catalog Data Products, glossary terms, and alerts."
+         data-notes-3="<strong>Plane 03 — Semantic Layer:</strong> Emits LookML views, surrogate-key Explores, and Stephen Few dashboards aligned to the exact same definitions."
+         data-notes-4="<strong>Plane 04 — Proof Pack:</strong> Emits <code>test-spec.json</code>, requirement traceability matrix, and <code>MANIFEST.json</code> with the build digest.">
+      <div class="head">
+        <div class="eyebrow">Block 5 · Lab 4 (Track B)</div>
+        <h2>One manifest compiles four governed planes deterministically</h2>
+      </div>
+      <div class="body">
+        <div class="hub-layout">
+          <div class="hub-box">
+            <span class="chip">HUMAN INPUTS</span>
+            <h3>product.yaml + sql/*.sql</h3>
+            <p>Declare rules once. Keep messy source cleansing in plain SQL files; DPF wraps them with dedupe, quarantine, and assertions.</p>
+            <div class="code-pill">$ dpf generate sales_performance<br>$ dpf check sales_performance --gate G3</div>
+          </div>
+          <div class="arr">→</div>
+          <div class="planes-grid scaffold-group">
+            <div class="card" data-active-step="1">
+              <span class="chip">01 SQL ENGINE</span>
+              <h3>Dataform or dbt</h3>
+              <p>Staging, <code>_valid</code> / <code>_rejects</code> quarantine, blocking assertions, dimensions, facts, and gold views.</p>
+            </div>
+            <div class="card" data-active-step="2">
+              <span class="chip">02 CLOUD INFRA</span>
+              <h3>Terraform + Catalog</h3>
+              <p>Datasets, policy tags, masking rules, Knowledge Catalog Data Product, glossary terms, and alerts.</p>
+            </div>
+            <div class="card" data-active-step="3">
+              <span class="chip">03 SEMANTIC LAYER</span>
+              <h3>LookML + Dashboards</h3>
+              <p>Surrogate-key Explores, field descriptions, and Stephen Few dashboards kept in lockstep.</p>
+            </div>
+            <div class="card" data-active-step="4">
+              <span class="chip">04 PROOF PACK</span>
+              <h3>Tests + Build Digest</h3>
+              <p><code>test-spec.json</code>, requirement trace matrix, and SHA-256 <code>MANIFEST.json</code>.</p>
+            </div>
+          </div>
+        </div>
+        <div class="dock-line">
+          <div class="dl-item active" data-step-show="0"><span class="dl-dot"></span><span><strong>Golden rule:</strong> never hand-edit <code>generated/</code> — update inputs, regenerate, and review the golden diff.</span></div>
+          <div class="dl-item" data-step-show="1"><span class="dl-dot"></span><span><strong>Engine portability:</strong> swap engine in <code>product.yaml</code> to compile Dataform or dbt from the same contract.</span></div>
+          <div class="dl-item" data-step-show="2"><span class="dl-dot"></span><span><strong>One rule, four planes:</strong> adding one PII policy tag updates SQL, Terraform, catalog aspects, and tests together.</span></div>
+          <div class="dl-item" data-step-show="3"><span class="dl-dot"></span><span><strong>Decoupled option:</strong> LookML products can also bind existing BigQuery tables with zero staging ceremony.</span></div>
+          <div class="dl-item" data-step-show="4"><span class="dl-dot"></span><span><strong>Lab 4 exit check:</strong> <code>dpf check --all --gate G3</code> and <code>dpf eval</code> both report green.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 10: DUAL-COLUMN HAIRLINE LIST (DAY 1 WRAP) -->
+    <div class="s" data-idx="10" data-steps="1"
+         data-notes="<strong>Day 1 Recap (16:45):</strong> Confirm every Track B participant has green G3 locally and verified their Day 2 sandbox credentials before closing."
+         data-notes-1="<strong>Day 2 Preview:</strong> Tomorrow starts promptly at 09:00 for Track B with live Google Cloud deployment, and Track A rejoins at 15:15 for the Joint Finale.">
+      <div class="head">
+        <div class="eyebrow">Day 1 Wrap-Up</div>
+        <h2>Proven offline today; deployed live tomorrow</h2>
+      </div>
+      <div class="body">
+        <div class="hairline-cols">
+          <div>
+            <div class="hlist-title">Completed on Day 1 (G0–G3)</div>
+            <div class="ng-rule-row">
+              <div class="idx">01</div>
+              <div><strong>Domain &amp; Portfolio Triage</strong><span>Scored use cases against pre-existing Data Domains.</span></div>
+            </div>
+            <div class="ng-rule-row">
+              <div class="idx">02</div>
+              <div><strong>Plain-English BRD &amp; G0</strong><span>Verified vocabulary firewall and independent owner sign-off.</span></div>
+            </div>
+            <div class="ng-rule-row">
+              <div class="idx">03</div>
+              <div><strong>Grounded Design &amp; Goldfish</strong><span>Derived right-sized TDD and audited blind playback.</span></div>
+            </div>
+            <div class="ng-rule-row">
+              <div class="idx">04</div>
+              <div><strong>Multi-Plane Compile &amp; G3</strong><span>Generated four planes and passed golden + trace gates.</span></div>
+            </div>
+          </div>
+          <div data-build="1">
+            <div class="hlist-title">Tomorrow on Day 2 (Live &amp; G4)</div>
+            <div class="ng-rule-row">
+              <div class="idx">05</div>
+              <div><strong>Keyless Two-Phase Deploy</strong><span>Layer-0 bootstrap, Phase 1 infra, Dataform run, Phase 2 assets.</span></div>
+            </div>
+            <div class="ng-rule-row">
+              <div class="idx">06</div>
+              <div><strong>Fail-Closed Security Drills</strong><span>Prove PII guard and quarantine reject gate live.</span></div>
+            </div>
+            <div class="ng-rule-row">
+              <div class="idx">07</div>
+              <div><strong>Knowledge Catalog &amp; G4</strong><span>Bind Data Domain, link 30 glossary columns, unlock publish.</span></div>
+            </div>
+            <div class="ng-rule-row">
+              <div class="idx">08</div>
+              <div><strong>Capstone &amp; Joint Finale</strong><span>45-minute break-fix sprint, then live Track A sign-off.</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="dock-line">
+          <div class="dl-item active" data-step-show="0"><span class="dl-dot"></span><span><strong>Before leaving:</strong> confirm <code>gcloud auth application-default print-access-token</code> succeeds for tomorrow's live sandbox.</span></div>
+          <div class="dl-item" data-step-show="1"><span class="dl-dot"></span><span><strong>See you at 09:00:</strong> open <code>docs/training/slides-day2.html</code> and Lab 5 in <code>labs-workbook.md</code>.</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /.deck -->
+
+  <!-- Right-Edge Dot Rail -->
+  <div id="rail" aria-label="Slide navigation"></div>
+
+  <!-- Bottom-Right Slide Number -->
+  <div id="slide-num"></div>
+
+  <!-- Auto-Hiding Bottom Chrome -->
+  <div id="chrome-zone">
+    <div id="chrome">
+      <button onclick="show(0,0)" title="First slide (Home)">⌂</button>
+      <button onclick="prev()" title="Previous (←)">←</button>
+      <span class="ctr" id="ctr">1 / 11</span>
+      <button onclick="next()" title="Next (→ / Space)">→</button>
+      <button onclick="toggleNotes()" title="Speaker Notes (N)">Notes (N)</button>
+      <button onclick="openPresenter()" title="Presenter View (P)">Presenter (P)</button>
+      <button id="theme-btn" onclick="toggleTheme()" title="Toggle Theme (T)">Dark</button>
+    </div>
+  </div>
+
+  <!-- Top-Right Floating Speaker Notes -->
+  <aside id="notes" aria-label="Speaker Notes">
+    <div class="notes-head">
+      <span id="notes-title">Speaker Notes</span>
+      <button onclick="toggleNotes()" title="Close (N)">✕</button>
+    </div>
+    <div id="notes-body"></div>
+  </aside>
+</div><!-- /#stage -->
+
+<script>
+(function() {
+  const slides = Array.from(document.querySelectorAll('.s'));
+  const stage = document.getElementById('stage');
+  const rail = document.getElementById('rail');
+  const ctr = document.getElementById('ctr');
+  const slideNum = document.getElementById('slide-num');
+  const notesPanel = document.getElementById('notes');
+  const notesTitle = document.getElementById('notes-title');
+  const notesBody = document.getElementById('notes-body');
+  const chrome = document.getElementById('chrome');
+  const themeBtn = document.getElementById('theme-btn');
+
+  let curSlide = 0;
+  let curStep = 0;
+  let channel = null;
+  try { channel = new BroadcastChannel('dpf_day1_deck_sync'); } catch (e) {}
+
+  slides.forEach((_, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'rail-dot';
+    btn.title = 'Slide ' + (i + 1);
+    btn.addEventListener('click', () => show(i, 0));
+    rail.appendChild(btn);
+  });
+  const dots = Array.from(rail.querySelectorAll('.rail-dot'));
+
+  function maxSteps(idx) {
+    return parseInt(slides[idx].dataset.steps || '0', 10);
+  }
+
+  function fit() {
+    const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    stage.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  fit();
+
+  function getNotesHtml(idx, step) {
+    const s = slides[idx];
+    return s.getAttribute('data-notes-' + step) || s.getAttribute('data-notes') || 'No speaker notes for this slide.';
+  }
+
+  function updateSlideNumVisibility() {
+    const s = slides[curSlide];
+    const hide = curSlide === 0 || s.classList.contains('section-break-s') || chrome.classList.contains('visible');
+    slideNum.classList.toggle('hidden', hide);
+    slideNum.textContent = 'Slide ' + (curSlide + 1);
+  }
+
+  function applyBuildState(slide, step) {
+    slide.setAttribute('data-cur-step', String(step));
+    slide.querySelectorAll('[data-build]').forEach(el => {
+      const req = parseInt(el.dataset.build, 10);
+      el.classList.toggle('build-visible', step >= req);
+    });
+    slide.querySelectorAll('.scaffold-group').forEach(group => {
+      const items = Array.from(group.children).filter(el => el.hasAttribute('data-active-step'));
+      const anyActive = step > 0 && items.some(el => {
+        const steps = el.dataset.activeStep.split(',').map(v => parseInt(v.trim(), 10));
+        return steps.includes(step);
+      });
+      items.forEach(el => {
+        const steps = el.dataset.activeStep.split(',').map(v => parseInt(v.trim(), 10));
+        const match = step > 0 && steps.includes(step);
+        el.classList.toggle('is-spotlight', match);
+        el.classList.toggle('is-dimmed', anyActive && !match);
+      });
+    });
+    slide.querySelectorAll('.dl-item[data-step-show]').forEach(el => {
+      const allowed = el.dataset.stepShow.split(',').map(v => parseInt(v.trim(), 10));
+      el.classList.toggle('active', allowed.includes(step));
+    });
+  }
+
+  function show(idx, step) {
+    idx = Math.max(0, Math.min(slides.length - 1, idx));
+    const maxS = maxSteps(idx);
+    step = Math.max(0, Math.min(maxS, step || 0));
+    curSlide = idx;
+    curStep = step;
+
+    slides.forEach((s, i) => {
+      s.classList.toggle('active', i === curSlide);
+      if (i === curSlide) applyBuildState(s, curStep);
+    });
+    dots.forEach((d, i) => d.classList.toggle('active', i === curSlide));
+
+    ctr.textContent = (curSlide + 1) + ' / ' + slides.length + (maxS > 0 ? ' · ' + curStep + '/' + maxS : '');
+    notesTitle.textContent = 'Notes · Slide ' + (curSlide + 1) + (maxS > 0 ? ' (Step ' + curStep + '/' + maxS + ')' : '');
+    notesBody.innerHTML = getNotesHtml(curSlide, curStep);
+    updateSlideNumVisibility();
+
+    const hash = '#slide=' + (curSlide + 1) + '&step=' + curStep;
+    if (window.location.hash !== hash) {
+      try { history.replaceState(null, '', hash); } catch (e) {}
+    }
+    if (channel) {
+      channel.postMessage(window.getDeckState());
+    }
+  }
+
+  function next() {
+    if (curStep < maxSteps(curSlide)) {
+      show(curSlide, curStep + 1);
+    } else if (curSlide < slides.length - 1) {
+      show(curSlide + 1, 0);
+    }
+  }
+
+  function prev() {
+    if (curStep > 0) {
+      show(curSlide, curStep - 1);
+    } else if (curSlide > 0) {
+      show(curSlide - 1, maxSteps(curSlide - 1));
+    }
+  }
+
+  function toggleNotes() {
+    notesPanel.classList.toggle('open');
+  }
+
+  function toggleTheme() {
+    const root = document.documentElement;
+    const dark = root.getAttribute('data-theme') === 'dark';
+    root.setAttribute('data-theme', dark ? 'light' : 'dark');
+    themeBtn.textContent = dark ? 'Dark' : 'Light';
+  }
+
+  function getDeckState() {
+    const s = slides[curSlide];
+    const heading = (s.querySelector('h2, h1') || {}).textContent || '';
+    const nextHeading = curSlide + 1 < slides.length
+      ? ((slides[curSlide + 1].querySelector('h2, h1') || {}).textContent || '')
+      : 'End of Day 1 Deck';
+    return {
+      slide: curSlide + 1,
+      total: slides.length,
+      step: curStep,
+      maxStep: maxSteps(curSlide),
+      heading,
+      nextHeading,
+      notesHtml: getNotesHtml(curSlide, curStep)
+    };
+  }
+
+  function openPresenter() {
+    const win = window.open('', 'DPF_Day1_Presenter', 'width=760,height=640');
+    if (!win) return;
+    const doc = win.document;
+    doc.open();
+    doc.write(
+      '<!DOCTYPE html><html><head><title>Presenter View — Day 1</title>' +
+      '<style>body{font-family:system-ui,sans-serif;margin:0;padding:24px;background:#111318;color:#F1F3F4;}' +
+      '.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #2D3340;padding-bottom:14px;margin-bottom:18px;}' +
+      '.pill{font-family:monospace;font-size:13px;color:#A8C7FA;}' +
+      'h2{margin:0 0 12px;font-size:20px;}#notes{font-size:18px;line-height:1.6;color:#C4C7C5;min-height:220px;}' +
+      '.next{margin-top:24px;padding-top:14px;border-top:1px solid #2D3340;font-size:14px;color:#8E918F;}' +
+      '.btns{margin-top:18px;display:flex;gap:10px;}button{padding:8px 14px;border-radius:8px;border:1px solid #434B5C;background:#1C212B;color:#F1F3F4;cursor:pointer;}</style>' +
+      '</head><body>' +
+      '<div class="top"><span class="pill" id="pos"></span><span class="pill" id="timer">00:00</span></div>' +
+      '<h2 id="hd"></h2><div id="notes"></div><div class="next">Next: <strong id="nx"></strong></div>' +
+      '<div class="btns"><button onclick="window.opener&&window.opener.prev()">← Prev</button><button onclick="window.opener&&window.opener.next()">Next →</button></div>' +
+      '<script>' +
+      'var start=Date.now();function render(st){if(!st)return;document.getElementById("pos").textContent="Slide "+st.slide+" / "+st.total+(st.maxStep?" (Step "+st.step+"/"+st.maxStep+")":"");' +
+      'document.getElementById("hd").textContent=st.heading;document.getElementById("notes").innerHTML=st.notesHtml;document.getElementById("nx").textContent=st.nextHeading;}' +
+      'setInterval(function(){var s=Math.floor((Date.now()-start)/1000);document.getElementById("timer").textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");},1000);' +
+      'if(window.opener&&window.opener.getDeckState){render(window.opener.getDeckState());}' +
+      'try{var ch=new BroadcastChannel("dpf_day1_deck_sync");ch.onmessage=function(e){render(e.data);};}catch(e){}' +
+      '<\/script></body></html>'
+    );
+    doc.close();
+  }
+
+  window.show = show;
+  window.next = next;
+  window.prev = prev;
+  window.toggleNotes = toggleNotes;
+  window.toggleTheme = toggleTheme;
+  window.openPresenter = openPresenter;
+  window.getDeckState = getDeckState;
+
+  document.addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); next(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prev(); }
+    else if (e.key === 'Home') { e.preventDefault(); show(0, 0); }
+    else if (e.key === 'End') { e.preventDefault(); show(slides.length - 1, maxSteps(slides.length - 1)); }
+    else if (e.key === 'n' || e.key === 'N') { toggleNotes(); }
+    else if (e.key === 't' || e.key === 'T') { toggleTheme(); }
+    else if (e.key === 'p' || e.key === 'P') { openPresenter(); }
+  });
+
+  const chromeZone = document.getElementById('chrome-zone');
+  chromeZone.addEventListener('mouseenter', () => { chrome.classList.add('visible'); updateSlideNumVisibility(); });
+  chromeZone.addEventListener('mouseleave', () => { chrome.classList.remove('visible'); updateSlideNumVisibility(); });
+
+  function readHash() {
+    const m = window.location.hash.match(/slide=(\d+)(?:&step=(\d+))?/);
+    if (m) {
+      show(parseInt(m[1], 10) - 1, m[2] ? parseInt(m[2], 10) : 0);
+    } else {
+      show(0, 0);
+    }
+  }
+  window.addEventListener('hashchange', readHash);
+  readHash();
+})();
+</script>
+</body>
+</html>
