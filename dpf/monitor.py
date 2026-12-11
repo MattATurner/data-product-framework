@@ -165,8 +165,9 @@ requires_spec_change: false
     return brief
 
 
-def collect(p: Product, *, environment: str | None = None) -> dict:
+def collect(p: Product, *, environment: str | None = None, project_id: str | None = None) -> dict:
     """Observe the deployed product (needs google-cloud-bigquery and credentials)."""
+    import os
     from google.cloud import bigquery  # type: ignore
 
     from dpf.core import retarget_env
@@ -178,7 +179,8 @@ def collect(p: Product, *, environment: str | None = None) -> dict:
     envs = (p.manifest.get("deployment") or {}).get("environments") or {}
     target_p = retarget_env(p, environment) if (environment and environment in envs) else p
     dep = target_p.manifest.get("deployment") or {}
-    project, datasets = dep.get("gcp_project"), dep.get("datasets") or {}
+    project = project_id or os.environ.get("DPF_GCP_PROJECT") or dep.get("gcp_project")
+    datasets = dep.get("datasets") or {}
     region = dep.get("region") or None
     tz = business_tz(target_p)
     g = ProductGraph(target_p)
@@ -202,14 +204,10 @@ def collect(p: Product, *, environment: str | None = None) -> dict:
             tbl = name
         if not ds:
             continue
-        row = list(client.query(
-            f"SELECT MAX(storage_last_modified_time) AS t FROM `{q_proj}.{ds}.INFORMATION_SCHEMA.TABLE_STORAGE` "
-            f"WHERE table_name = '{tbl}'",
-            job_config=job_cfg,
-        ).result())
-        if not row or row[0]["t"] is None:
+        tbl_obj = client.get_table(f"{q_proj}.{ds}.{tbl}")
+        if not tbl_obj or tbl_obj.modified is None:
             continue
-        entry = {"name": name, "last_built_at": row[0]["t"].isoformat().replace("+00:00", "Z")}
+        entry = {"name": name, "last_built_at": tbl_obj.modified.isoformat().replace("+00:00", "Z")}
         vol = next((o for o in obs.get("volume", []) or [] if o["model"] == name), None)
         if vol:
             days = max(1, duration_minutes(vol["window"]) // 1440)
@@ -226,11 +224,11 @@ def collect(p: Product, *, environment: str | None = None) -> dict:
 
 
 def monitor(p: Product, report: Report, evidence: dict | None = None, open_change_on_breach: bool = False,
-            environment: str | None = None) -> int:
+            environment: str | None = None, project_id: str | None = None) -> int:
     report.head(f"monitor — {p.id}" + (f" [{environment}]" if environment else ""), gate="monitor")
     if evidence is None:
         try:
-            evidence = collect(p, environment=environment)
+            evidence = collect(p, environment=environment, project_id=project_id)
         except ImportError:
             report.fail("pass --evidence <run-evidence.json>, or install google-cloud-bigquery to observe the deployed product")
             return 1

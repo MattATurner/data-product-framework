@@ -1,6 +1,6 @@
 {
   "product_id": "sales_performance",
-  "artefact_digest": "sha256:7cb5c8aa025d50fc30180aeb97c780568a9ae240a0782d4f6ca13493bc439d59",
+  "artefact_digest": "sha256:7b18a21af1cb3766cc719739c63359fcb55ccbac0420cb7beff44892bc20d6f1",
   "cases": [
     {
       "id": "grain:stg_customers",

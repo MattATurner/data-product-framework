@@ -1,6 +1,6 @@
 {
   "product_id": "customer_orders",
-  "artefact_digest": "sha256:51a2e9fef29b4264991bb085775efbe3d536ac097fff13d787de6551d4411b15",
+  "artefact_digest": "sha256:34c65f7f2d3b6f2b2542c235be12e86eba86d7daf7cd44bc3acfe5b00b771d1f",
   "cases": [
     {
       "id": "grain:stg_customers",

@@ -2,9 +2,9 @@
   "product_id": "sales_performance",
   "engine": "dbt",
   "dpf_version": "0.3.0",
-  "build_digest": "sha256:7cb5c8aa025d50fc30180aeb97c780568a9ae240a0782d4f6ca13493bc439d59",
+  "build_digest": "sha256:7b18a21af1cb3766cc719739c63359fcb55ccbac0420cb7beff44892bc20d6f1",
   "files": {
-    "README.md": "sha256:f5509dbddece2e45744ee75bddda91cc6d88fc3debac313657358a20cb3e7409",
+    "README.md": "sha256:58bdff5e580abbfc5ce1b77007fea0a2bd95ffc7a3a57c8d8c076b60243b6dd2",
     "catalog-registration.json": "sha256:18bf7a22c485d980ff25cf9644598ae6babed08a086d3982a9cf0ee44eb876e9",
     "dag.json": "sha256:b86910ce62185940bc4ebd2dd7d957c1cadbf1802c13051d4103c8e94e084ab3",
     "dag.md": "sha256:f90de2454556f048a595b718f739d4af3c69636594d5724e9e53d747d2135816",
@@ -76,7 +76,7 @@
     "raw/raw_order_lines.json": "sha256:edcad9d7d88ec88580cf1d277083244880dd844257a2d99a71259a4a8edde5e4",
     "raw/raw_orders.json": "sha256:82052b76c93c5252e232692d12b366217854be216eaa154e61733ce694168e57",
     "raw/raw_products.json": "sha256:1f06e6eaa3845fb4caa661b18da9bc8dd886e73dd69809670f8ee47b97adb348",
-    "semantic-layer.json": "sha256:b712c19b52a8b10050fe5867c3e399252ef4e32281d5ba6fea1eb0c4dc165dfe",
+    "semantic-layer.json": "sha256:7eedd09bd74718da373a82e71cc0ea95e8585a163683a5ab84dd8d3e315c09fc",
     "semantic/dim_customer.json": "sha256:c3ad23ab76a234875bd207e3e3a07fe674b7018345e0d8d47d833b576cb6c004",
     "semantic/dim_date.json": "sha256:adbcc51020a5668dc6ac2a37cade5b9af7a6c41e43514da095072442e7056acf",
     "semantic/dim_product.json": "sha256:43c320937468992267affc46fc7de4e3ca89e349da071a59c00ee22cfe6bc90d",
@@ -105,12 +105,12 @@
     "terraform/datasets.tf": "sha256:306474919d4209613265ec850dd82030740bb7796d18df2ecc8e641dca50b78d",
     "terraform/envs/test.tfvars": "sha256:e7aa3a508954957040cf35389aeab0da29a4fc3ec02b7e056f9705f92f2ec30a",
     "terraform/governance.tf": "sha256:14f74f725b99e4eb98af4beee84ad7906c15054d2fde7b833c1ab4a500293ede",
-    "terraform/monitoring.tf": "sha256:7eac3d56dda1a7ef6863af3761144a1abb02f9439a28350d57ec8cbd1d9cd392",
+    "terraform/monitoring.tf": "sha256:701d9c0ce7dff6829e7630fd3156e832a5f1ee22a49d2fb9545c0dfd4a84c01e",
     "terraform/outputs.tf": "sha256:68e1a0a49d2845e7188d151579d44b11dfb5665d565351592679f3ced05b894f",
     "terraform/quality.tf": "sha256:dccaedf0f794439cce08b7346e7f8f290342d4fd3f1745cab1edf68854ae5eba",
     "terraform/sharing.tf": "sha256:f9027b748f728ed073eb036136a335842eb6524fc6613d57789c2d1bbb102afd",
     "terraform/variables.tf": "sha256:f574ba72ba214335ddca22b52d4517f399da7c2df57b0271d338bb963768ab4e",
     "terraform/versions.tf": "sha256:67e16fd0885815b40de7df782bb3cad6f5835658e3984c83f2b7336107c4ddae",
-    "test-spec.json": "sha256:e0b4463b630ecd78275dd5c3e32bc52b54dafba4be2e99054ae0eb9825f7784f"
+    "test-spec.json": "sha256:c72697d3f152694a56a6fd8f90682aa975e0516206644d66701b04f36147dc40"
   }
 }

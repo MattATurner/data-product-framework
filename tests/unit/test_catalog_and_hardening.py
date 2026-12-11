@@ -114,19 +114,41 @@ def test_catalog_register_dry_run_and_g4_publish_guard(tmp_path: Path):
 
     def _fake_http(method: str, url: str, *, token: str, quota_project: str | None = None, payload: dict | None = None):
         calls.append((method, url, payload))
+        if method == "GET" and "/dataDomains/" in url:
+            return 200, {
+                "name": "projects/override-proj/locations/us-central1/dataDomains/sales",
+                "policyMember": {
+                    "iamPolicyNamePrincipal": "principal://dataplex.googleapis.com/projects/123456789/name/locations/us-central1/dataDomains/sales"
+                },
+            }
+        if method == "GET" and ":getIamPolicy" in url:
+            return 200, {"version": 1, "bindings": []}
         if method == "GET" and "/dataProducts/" in url:
-            return 200, {"name": "projects/x/locations/us-central1/dataProducts/customer-orders", "labels": {"dpf_status": "draft"}}
+            return 200, {"name": "projects/override-proj/locations/us-central1/dataProducts/customer-orders", "labels": {"dpf_status": "draft"}}
         return 200, {}
 
     rep_live = Report(quiet=True, stream=io.StringIO())
     with patch("dpf.catalog_deploy._access_token", return_value="fake-token"), patch(
         "dpf.catalog_deploy._http_json", side_effect=_fake_http
     ):
-        register_catalog(ws, "customer_orders", publish=True, dry_run=False, report=rep_live)
+        register_catalog(ws, "customer_orders", project_id="override-proj", publish=True, dry_run=False, report=rep_live)
     assert rep_live.failures == 0, rep_live.messages(Report.FAIL)
+    bind_calls = [c for c in calls if c[0] == "POST" and "dataDomainBindingId=" in c[1]]
+    assert len(bind_calls) == 1
+    assert "projects/123456789/" in bind_calls[0][2]["resource"]
     patch_calls = [c for c in calls if c[0] == "PATCH" and "updateMask=labels" in c[1]]
     assert len(patch_calls) == 1
     assert patch_calls[0][2]["labels"]["dpf_status"] == "published"
+
+    # render_live_sql honors --project-id override in table references
+    from dpf.testing import render_live_sql
+
+    rendered = render_live_sql(p_co, b_co, "SELECT * FROM {{ ref('customer_orders') }}", project_id="live-override-proj")
+    assert "`live-override-proj." in rendered
+    # Region-scoped INFORMATION_SCHEMA.TABLE_STORAGE in monitoring.tf
+    mon_tf = build(ws.product("sales_performance")).files["terraform/monitoring.tf"]
+    assert "region-${var.region}.INFORMATION_SCHEMA.TABLE_STORAGE" in mon_tf
+    assert "WHERE table_schema =" in mon_tf
 
 
 def test_shared_enterprise_taxonomy_ref_skips_per_product_taxonomy(tmp_path: Path):

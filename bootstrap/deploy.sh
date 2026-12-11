@@ -85,7 +85,10 @@ if [[ "${AUTO_CONFIRM}" != "true" && "${PRESENTATION_URL_SET}" != "true" ]]; the
   fi
 fi
 
-gcp_account_name=$(gcloud auth list --filter=status:ACTIVE --format="value(account)" | head -n 1 || true)
+gcp_account_name=$(gcloud config get-value account 2>/dev/null | grep -v '^(unset)$' | head -n 1 || true)
+if [[ -z "${gcp_account_name}" ]]; then
+  gcp_account_name=$(gcloud auth list --filter=status:ACTIVE --format="value(account)" | head -n 1 || true)
+fi
 if [[ -z "${gcp_account_name}" ]]; then
   echo "No active gcloud account found. Run: gcloud auth login && gcloud auth application-default login" >&2
   exit 1

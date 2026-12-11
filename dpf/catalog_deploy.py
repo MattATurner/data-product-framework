@@ -18,6 +18,7 @@ from __future__ import annotations
 import io
 import json
 import os
+import re
 import subprocess
 import time
 import urllib.error
@@ -95,32 +96,18 @@ def _resolve_product(
     product_id: str,
     *,
     env: str | None = None,
-    project_id: str | None = None,
-    location: str | None = None,
 ) -> Product:
     p = ws.product(product_id)
     if env:
         p = retarget_env(p, env)
-    proj = project_id or os.environ.get("DPF_GCP_PROJECT")
-    if proj or location:
-        import copy
-
-        man = copy.deepcopy(p.manifest)
-        dep = man.setdefault("deployment", {})
-        if proj:
-            dep["gcp_project"] = proj
-        if location:
-            dep["region"] = location
-        q = Product(p.ws, p.id, p.path)
-        q.active_env = p.active_env
-        q.__dict__["manifest"] = man
-        return q
     return p
 
 
 def plan_catalog_registration(
     p: Product,
     *,
+    project_id: str | None = None,
+    location: str | None = None,
     create_domain: bool = False,
     publish: bool = False,
 ) -> tuple[dict[str, Any], list[str]]:
@@ -168,10 +155,15 @@ def plan_catalog_registration(
             )
 
     dep = p.manifest.get("deployment") or {}
-    project = dep.get("gcp_project")
-    region = dep.get("region")
-    dom = reg.get("data_domain") or {}
-    dp = reg.get("data_product") or {}
+    project = project_id or os.environ.get("DPF_GCP_PROJECT") or dep.get("gcp_project")
+    region = location or dep.get("region")
+    dom = dict(reg.get("data_domain") or {})
+    kc_dom = str(dom.get("knowledge_catalog_domain_id") or dom.get("id") or "default")
+    if not kc_dom.startswith("projects/"):
+        dom["resource_name"] = f"projects/{project}/locations/{region}/dataDomains/{kc_dom}"
+    dp = dict(reg.get("data_product") or {})
+    if dp.get("data_product_id"):
+        dp["resource_name"] = f"projects/{project}/locations/{region}/dataProducts/{dp['data_product_id']}"
     glos = reg.get("glossary") or {}
 
     column_links: list[dict[str, Any]] = []
@@ -222,6 +214,45 @@ def plan_catalog_registration(
     return plan, problems
 
 
+def _project_number(proj: str, token: str, hint: str | None = None) -> str | None:
+    """Resolve the numeric GCP project number required by Knowledge Catalog bindings & glossary entry IDs."""
+    if hint:
+        m = re.search(r"projects/(\d+)/", hint)
+        if m:
+            return m.group(1)
+    st, body = _http_json(
+        "GET",
+        f"https://cloudresourcemanager.googleapis.com/v3/projects/{urllib.parse.quote(proj)}",
+        token=token,
+        quota_project=proj,
+    )
+    if st == 200:
+        m = re.search(r"projects/(\d+)$", str(body.get("name") or ""))
+        if m:
+            return m.group(1)
+    res = subprocess.run(
+        ["gcloud", "projects", "describe", proj, "--format=value(projectNumber)"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    val = res.stdout.strip()
+    return val if val.isdigit() else None
+
+
+def _is_domain_missing(status: int, body: dict[str, Any], dom_res: str, token: str, proj: str) -> bool:
+    """Detect missing Knowledge Catalog Data Domains (handles 404 and IAM anti-enumeration 403)."""
+    if status == 404:
+        return True
+    if status == 403 and "may not exist" in json.dumps(body).lower():
+        parent = dom_res.rsplit("/dataDomains/", 1)[0]
+        st_l, body_l = _http_json("GET", f"{DATAPLEX_API}/{parent}/dataDomains", token=token, quota_project=proj)
+        if st_l == 200:
+            names = {d.get("name") for d in (body_l.get("dataDomains") or [])}
+            return dom_res not in names
+    return False
+
+
 def register_catalog(
     ws: Workspace,
     product_id: str,
@@ -236,8 +267,10 @@ def register_catalog(
     report: Report,
 ) -> dict[str, Any]:
     """Bind the Data Product into its Knowledge Catalog Data Domain and link glossary terms."""
-    p = _resolve_product(ws, product_id, env=env, project_id=project_id, location=location)
-    plan, problems = plan_catalog_registration(p, create_domain=create_domain, publish=publish)
+    p = _resolve_product(ws, product_id, env=env)
+    plan, problems = plan_catalog_registration(
+        p, project_id=project_id, location=location, create_domain=create_domain, publish=publish
+    )
     for prob in problems:
         report.fail(prob)
     if problems:
@@ -272,7 +305,8 @@ def register_catalog(
 
     # 1. Verify existing Knowledge Catalog Data Domain (or create only if explicitly allowed).
     st, body = _http_json("GET", f"{DATAPLEX_API}/{dom_res}", token=token, quota_project=proj)
-    if st == 404:
+    dom_obj: dict[str, Any] = body if st == 200 else {}
+    if _is_domain_missing(st, body, dom_res, token, proj):
         if not dom["create_if_missing"]:
             report.fail(
                 f"Knowledge Catalog Data Domain '{dom_res}' does not exist; create it in your enterprise "
@@ -281,6 +315,13 @@ def register_catalog(
             return plan
         parent = dom_res.rsplit("/dataDomains/", 1)[0]
         create_url = f"{DATAPLEX_API}/{parent}/dataDomains?dataDomainId={urllib.parse.quote(dom_id)}"
+        contact: dict[str, str] = {
+            "contactName": str(dom.get("owner") or dom_id),
+            "contactRole": "owner",
+        }
+        owner_email = next((e for e in (dp.get("owner_emails") or []) if "@" in str(e)), "")
+        if owner_email:
+            contact["contactId"] = str(owner_email)
         st_c, body_c = _http_json(
             "POST",
             create_url,
@@ -289,6 +330,7 @@ def register_catalog(
             payload={
                 "displayName": dom.get("display_name") or dom_id,
                 "description": f"Business Data Domain '{dom_id}' (owner: {dom.get('owner') or 'unassigned'}).",
+                "contacts": {"identities": [contact]},
             },
         )
         if st_c >= 400:
@@ -296,6 +338,7 @@ def register_catalog(
             return plan
         if body_c.get("name") and "/operations/" in str(body_c.get("name")):
             _poll_lro(body_c["name"], token=token, quota_project=proj)
+        _, dom_obj = _http_json("GET", f"{DATAPLEX_API}/{dom_res}", token=token, quota_project=proj)
         report.ok(f"created Knowledge Catalog Data Domain {dom_res}")
     elif st >= 400:
         report.fail(f"unable to inspect Knowledge Catalog Data Domain '{dom_res}' ({st}): {body}")
@@ -314,15 +357,55 @@ def register_catalog(
         return plan
     report.ok(f"verified live Knowledge Catalog Data Product {dp_res}")
 
+    # Authorize the Data Domain's built-in resource principal on the Data Product before creating the binding.
+    dom_principal = (dom_obj.get("policyMember") or {}).get("iamPolicyNamePrincipal")
+    iam_updated = False
+    if dom_principal:
+        st_iam, policy = _http_json(
+            "GET", f"{DATAPLEX_API}/{dp_res}:getIamPolicy", token=token, quota_project=proj
+        )
+        if st_iam == 200:
+            bindings = list(policy.get("bindings") or [])
+            role_name = "roles/dataplex.dataProductsAdmin"
+            existing = next((b for b in bindings if b.get("role") == role_name), None)
+            if existing is None:
+                bindings.append({"role": role_name, "members": [dom_principal]})
+                iam_updated = True
+            elif dom_principal not in (existing.get("members") or []):
+                existing["members"] = list(existing.get("members") or []) + [dom_principal]
+                iam_updated = True
+            if iam_updated:
+                policy["bindings"] = bindings
+                _http_json(
+                    "POST",
+                    f"{DATAPLEX_API}/{dp_res}:setIamPolicy",
+                    token=token,
+                    quota_project=proj,
+                    payload={"policy": policy},
+                )
+
+    # Knowledge Catalog DataDomainBinding & @dataplex glossary EntryLinks require the numeric project number.
+    proj_num = _project_number(proj, token, hint=str(dom_principal or ""))
+    canonical_dp = str(body_dp.get("name") or dp_res)
+    if proj_num and f"projects/{proj}/" in canonical_dp:
+        canonical_dp = canonical_dp.replace(f"projects/{proj}/", f"projects/{proj_num}/", 1)
+
     bind_id = kebab_id("dp", p.id)[:63]
-    bind_url = f"{DATAPLEX_API}/{dom_res}/bindings?bindingId={urllib.parse.quote(bind_id)}"
-    st_b, body_b = _http_json(
-        "POST",
-        bind_url,
-        token=token,
-        quota_project=proj,
-        payload={"resource": f"//dataplex.googleapis.com/{dp_res}"},
-    )
+    bind_url = f"{DATAPLEX_API}/{dom_res}/bindings?dataDomainBindingId={urllib.parse.quote(bind_id)}"
+    max_attempts = 5 if iam_updated else 1
+    st_b, body_b = 0, {}
+    for attempt in range(max_attempts):
+        st_b, body_b = _http_json(
+            "POST",
+            bind_url,
+            token=token,
+            quota_project=proj,
+            payload={"resource": f"//dataplex.googleapis.com/{canonical_dp}"},
+        )
+        if st_b == 403 and iam_updated and attempt < max_attempts - 1:
+            time.sleep(10)
+            continue
+        break
     if st_b in (200, 201):
         if body_b.get("name") and "/operations/" in str(body_b.get("name")):
             _poll_lro(body_b["name"], token=token, quota_project=proj)
@@ -339,11 +422,18 @@ def register_catalog(
             f"{DATAPLEX_API}/projects/{proj}/locations/{loc}/entryGroups/@bigquery/entryLinks"
             f"?entryLinkId={urllib.parse.quote(link['entry_link_id'])}"
         )
+        src_entry = link["source_entry"]
+        tgt_term = link["target_term"]
+        if proj_num:
+            # Outer entry parent and @dataplex glossary entry ID require numeric project number.
+            if src_entry.startswith(f"projects/{proj}/"):
+                src_entry = f"projects/{proj_num}/" + src_entry[len(f"projects/{proj}/"):]
+            tgt_term = tgt_term.replace(f"projects/{proj}/", f"projects/{proj_num}/")
         payload = {
             "entryLinkType": "projects/dataplex-types/locations/global/entryLinkTypes/definition",
             "entryReferences": [
-                {"name": link["source_entry"], "path": link["path"], "type": "SOURCE"},
-                {"name": link["target_term"], "type": "TARGET"},
+                {"name": src_entry, "path": link["path"], "type": "SOURCE"},
+                {"name": tgt_term, "type": "TARGET"},
             ],
         }
         st_l, body_l = _http_json("POST", link_url, token=token, quota_project=proj, payload=payload)
@@ -390,8 +480,8 @@ def verify_catalog(
     report: Report,
 ) -> dict[str, Any]:
     """Verify the Knowledge Catalog Data Domain, Data Product, and Data Assets exist live."""
-    p = _resolve_product(ws, product_id, env=env, project_id=project_id, location=location)
-    plan, problems = plan_catalog_registration(p)
+    p = _resolve_product(ws, product_id, env=env)
+    plan, problems = plan_catalog_registration(p, project_id=project_id, location=location)
     for prob in problems:
         report.fail(prob)
     if problems:
@@ -420,6 +510,14 @@ def verify_catalog(
         st_dp == 200,
         f"Knowledge Catalog Data Product exists: {dp_res}",
         f"Knowledge Catalog Data Product missing ({st_dp}): {dp_res}",
+    )
+    bind_id = kebab_id("dp", p.id)[:63]
+    bind_res = f"{plan['data_domain']['resource_name']}/bindings/{bind_id}"
+    st_bind, _ = _http_json("GET", f"{DATAPLEX_API}/{bind_res}", token=token, quota_project=proj)
+    report.check(
+        st_bind == 200,
+        f"Data Product bound to Data Domain: {bind_res}",
+        f"Data Product binding missing ({st_bind}): {bind_res}",
     )
     for asset in plan["data_assets"]:
         ares = f"{dp_res}/dataAssets/{asset['data_asset_id']}"

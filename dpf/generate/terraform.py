@@ -808,8 +808,8 @@ resource "google_dataform_repository_workflow_config" "{snake_id(s['id'])}" {{
                  "     'fresh') AS status",
                  "FROM (",
                  "  SELECT TIMESTAMP_DIFF(CURRENT_TIMESTAMP(), MAX(storage_last_modified_time), MINUTE) AS age_minutes",
-                 f"  FROM `{proj}.{ds}.INFORMATION_SCHEMA.TABLE_STORAGE`",
-                 f"  WHERE table_name = '{tbl}'",
+                 f"  FROM `{proj}.region-${{var.region}}.INFORMATION_SCHEMA.TABLE_STORAGE`",
+                 f"  WHERE table_schema = '{ds}' AND table_name = '{tbl}'",
                  ")"]
         if cal:
             days = ", ".join(str(DAYS[d]) for d in cal["days"])
@@ -855,7 +855,7 @@ resource "google_dataform_repository_workflow_config" "{snake_id(s['id'])}" {{
         def transfer(rid: str, ob: dict, display: str, schedule: str, sql: str, elements: list[str]) -> None:
             checks.append(rid)
             sat = reqs_of(ob)
-            safe_sql = re.sub(r"\$\{(?!var\.project_id\})", "$${", sql).replace("%{", "%%{")
+            safe_sql = re.sub(r"\$\{(?!var\.(?:project_id|region)\})", "$${", sql).replace("%{", "%%{")
             body = "\n".join("      " + line if line else "" for line in safe_sql.splitlines())
             self.emit("monitoring.tf", trace(elements, sat, ob.get("implements") if not sat else None), f"""
 resource "google_bigquery_data_transfer_config" "{rid}" {{

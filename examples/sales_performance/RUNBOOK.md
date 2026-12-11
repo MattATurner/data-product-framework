@@ -29,7 +29,7 @@ Run the workspace Layer-0 bootstrap from the repository root once per environmen
 
 ```bash
 # Brand-new GCP project (Org/Folder Admin + Billing; add --relax-domain-policy in a sandbox):
-source bootstrap/deploy.sh --project-id my-dpf-demo --region us-central1 --timezone Australia/Perth --relax-domain-policy
+./bootstrap/deploy.sh --project-id my-dpf-demo --region us-central1 --timezone UTC --relax-domain-policy
 
 # Or attach to an existing customer GCP project (non-org-admin):
 ./bootstrap/deploy-existing-project.sh --project-id <existing-project> --region us-central1 --timezone Australia/Perth

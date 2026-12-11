@@ -194,6 +194,7 @@ def cmd_monitor(ws, args, report):
         load(args.evidence) if args.evidence else None,
         open_change_on_breach=args.open_change,
         environment=getattr(args, "env", None),
+        project_id=getattr(args, "project_id", None),
     )
 
 
@@ -727,6 +728,7 @@ def build_parser() -> argparse.ArgumentParser:
     product_args(sp, all_ok=False)
     sp.add_argument("--evidence", help="run-evidence.v1 JSON file (default: observe the deployed product)")
     sp.add_argument("--env", help="optional deployment.environments.<env> profile for live observation")
+    sp.add_argument("--project-id", help="override target GCP project ID for live BigQuery observation")
     sp.add_argument("--open-change", action="store_true", help="on a breach, open a change brief under changes/")
     sp.set_defaults(fn=cmd_monitor)
 

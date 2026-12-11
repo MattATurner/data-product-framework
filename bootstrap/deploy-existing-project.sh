@@ -73,6 +73,9 @@ if [[ "${AUTO_CONFIRM}" != "true" && "${PRESENTATION_URL_SET}" != "true" ]]; the
 fi
 
 if [[ -z "${GCP_ACCOUNT}" ]]; then
+  GCP_ACCOUNT=$(gcloud config get-value account 2>/dev/null | grep -v '^(unset)$' | head -n 1 || true)
+fi
+if [[ -z "${GCP_ACCOUNT}" ]]; then
   GCP_ACCOUNT=$(gcloud auth list --filter=status:ACTIVE --format="value(account)" | head -n 1 || true)
 fi
 if [[ -z "${GCP_ACCOUNT}" ]]; then

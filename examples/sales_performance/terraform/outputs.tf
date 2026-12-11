@@ -12,3 +12,13 @@ output "listings" {
   description = "BigQuery sharing listing resource names."
   value       = module.sales_performance.listings
 }
+
+output "catalog_domain" {
+  description = "Target Knowledge Catalog Data Domain resolved from BRD + registry/domains.yaml."
+  value       = module.sales_performance.catalog_domain
+}
+
+output "data_product" {
+  description = "Knowledge Catalog Data Product resource name (null when product_owner_email is empty)."
+  value       = module.sales_performance.data_product
+}

@@ -20,8 +20,8 @@ resource "google_bigquery_data_transfer_config" "freshness_ob_1" {
            'fresh') AS status
       FROM (
         SELECT TIMESTAMP_DIFF(CURRENT_TIMESTAMP(), MAX(storage_last_modified_time), MINUTE) AS age_minutes
-        FROM `${var.project_id}.gold_sales.INFORMATION_SCHEMA.TABLE_STORAGE`
-        WHERE table_name = 'sales_performance_monthly'
+        FROM `${var.project_id}.region-${var.region}.INFORMATION_SCHEMA.TABLE_STORAGE`
+        WHERE table_schema = 'gold_sales' AND table_name = 'sales_performance_monthly'
       )
       WHERE EXTRACT(DAYOFWEEK FROM CURRENT_DATETIME('Australia/Perth')) IN (2, 3, 4, 5, 6)
         AND CURRENT_TIME('Australia/Perth') BETWEEN TIME '08:00:00' AND TIME '18:00:00'
@@ -51,8 +51,8 @@ resource "google_bigquery_data_transfer_config" "freshness_ob_2" {
            'fresh') AS status
       FROM (
         SELECT TIMESTAMP_DIFF(CURRENT_TIMESTAMP(), MAX(storage_last_modified_time), MINUTE) AS age_minutes
-        FROM `${var.project_id}.share_sales_partner.INFORMATION_SCHEMA.TABLE_STORAGE`
-        WHERE table_name = 'sales_performance_partner_extract'
+        FROM `${var.project_id}.region-${var.region}.INFORMATION_SCHEMA.TABLE_STORAGE`
+        WHERE table_schema = 'share_sales_partner' AND table_name = 'sales_performance_partner_extract'
       )
     SQL
   }

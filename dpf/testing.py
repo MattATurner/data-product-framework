@@ -10,6 +10,7 @@ input, regenerate, and the old evidence is stale.
 from __future__ import annotations
 
 import json
+import os
 import re
 from datetime import datetime, timezone
 
@@ -460,17 +461,18 @@ def plan_table(b: Build) -> str:
     return "\n".join(lines)
 
 
-def render_live_sql(p: Product, b: Build, sql: str) -> str:
+def render_live_sql(p: Product, b: Build, sql: str, *, project_id: str | None = None) -> str:
     dep = p.manifest.get("deployment") or {}
     ds = dep.get("datasets") or {}
     vals = project_vars(p)
+    target_proj = project_id or dep.get("gcp_project")
 
     def _tbl(n: str) -> str:
         node = b.graph.get(n) if b.graph else None
         if node is not None and node.kind == "upstream":
             return (f"`{node.model.get('_upstream_project')}.{node.model.get('_upstream_dataset')}"
                     f".{node.model.get('_phys_table') or n}`")
-        return f"`{dep.get('gcp_project')}.{ds.get(relation_dataset(p, b.graph, n))}.{n}`"
+        return f"`{target_proj}.{ds.get(relation_dataset(p, b.graph, n))}.{n}`"
 
     out = sub_refs(sql, _tbl)
     return sub_vars(out, lambda v: vals.get(v, "")).rstrip().rstrip(";")
@@ -521,7 +523,7 @@ def run_tests(p: Product, report: Report, live: bool = False, environment: str |
         report.fail("--live needs google-cloud-bigquery (pip install google-cloud-bigquery)")
         return 1
     dep = target_p.manifest.get("deployment") or {}
-    bq_project = project_id or dep.get("gcp_project")
+    bq_project = project_id or os.environ.get("DPF_GCP_PROJECT") or dep.get("gcp_project")
     client = bigquery.Client(project=bq_project, location=dep.get("region") or None)
     bytes_limit = max_bytes_billed if max_bytes_billed is not None else DEFAULT_MAX_BYTES_BILLED
     job_cfg = bigquery.QueryJobConfig(
@@ -532,7 +534,7 @@ def run_tests(p: Product, report: Report, live: bool = False, environment: str |
     for case in target_b.spec["cases"]:
         if case["method"] != "automated" or (only and case["id"] not in only):
             continue
-        sql = render_live_sql(target_p, target_b, case["sql"])
+        sql = render_live_sql(target_p, target_b, case["sql"], project_id=bq_project)
         try:
             job = client.query(f"SELECT COUNT(*) AS n FROM (\n{sql}\n)", job_config=job_cfg)
             rows = list(job.result())
