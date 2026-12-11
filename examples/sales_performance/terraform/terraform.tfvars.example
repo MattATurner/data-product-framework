@@ -1,0 +1,20 @@
+# Copy to terraform.tfvars and fill in. Groups are Google group emails and must already exist.
+project_id           = "example-dpf-project"
+region               = "us-central1"
+consumer_group       = "sales-consumers@example.com"
+analyst_group        = "analysts@example.com"
+contact_reader_group = "customer-contact-readers@example.com"
+dataform_repository  = "sales-performance"
+# Knowledge Catalog Data Product (set owner email; flip enable_post_build_resources = true after first pipeline run):
+# product_owner_email         = "sales-owner@example.com"
+# enable_post_build_resources = false
+# manage_glossary             = false
+# Strict act-as checks (enforced for Dataform repositories) need a custom service account:
+# dataform_service_account    = "dataform-runner@example-dpf-project.iam.gserviceaccount.com"
+# Governed products default to "" (no automatic hourly release per ADR-017); release on each
+# reviewed deploy (RUNBOOK step 1) or set a cron only for Git-connected dev repositories.
+# dataform_release_schedule   = ""
+# monitor_service_account     = "dpf-monitor@example-dpf-project.iam.gserviceaccount.com"
+# partner_subscriber          = "group:analytics@partner.example"
+# alert_channel               = "projects/example-dpf-project/notificationChannels/1234567890"
+# extractor_log_resource_type = "generic_node"

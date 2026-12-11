@@ -1,0 +1,28 @@
+# Business Data Domains and their Knowledge Catalog mappings.
+#
+# In most enterprises, Data Domains already exist in Knowledge Catalog under a Domain Owner.
+# Register each existing business domain here so BRDs, TDDs, generated Terraform (`catalog.tf`),
+# and `dpf catalog register` bind every Data Product into the right Data Domain instead of
+# recreating domains per product.
+#
+# EMPTY BY DESIGN. For a worked example see examples/registry/domains.yaml.
+
+domains: []
+
+# Template:
+#
+# - id: sales
+#   display_name: Sales
+#   description: Commercial order, customer, and revenue performance domain.
+#   owner: sales-operations
+#   owner_email_var: product_owner_email
+#   steward: data-analytics
+#   # Short ID (resolved in deployment project/region) or full Knowledge Catalog resource name:
+#   # projects/<project>/locations/<region>/dataDomains/<id>
+#   knowledge_catalog_domain_id: sales
+#   # Enterprise default is false (bind into pre-existing domain); set true for greenfield sandboxes.
+#   create_if_missing: false
+#   # Optional shared enterprise Data Catalog taxonomy resource name (prevents per-product sprawl).
+#   taxonomy_ref: null
+#   # Optional Knowledge Catalog Business Glossary ID for this domain.
+#   glossary_id: sales-glossary

@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dpf.dev/contracts/signoff.v1.json",
+  "title": "Semantics sign-off",
+  "description": "The business signature on semantics.md, bound to a digest of the semantic content (semantics.md plus every model's grain and history declaration). Any change to that content invalidates the signature; TDD-only changes such as partitioning do not.",
+  "type": "object",
+  "required": [
+    "product_id",
+    "signed_by",
+    "role",
+    "date",
+    "brd",
+    "covers",
+    "semantic_digest"
+  ],
+  "properties": {
+    "product_id": {
+      "$ref": "https://dpf.dev/contracts/common.v1.json#/$defs/identifier"
+    },
+    "signed_by": {
+      "type": "string"
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "business_owner",
+        "data_steward"
+      ]
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "brd": {
+      "type": "string",
+      "pattern": "^BRD-[A-Z0-9]+-\\d{3}@\\d+\\.\\d+\\.\\d+$"
+    },
+    "tdd": {
+      "type": "string"
+    },
+    "covers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^AX-\\d+$"
+      }
+    },
+    "semantic_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "playback_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "description": "Digest of playback.md (formerly semantics.md) and every model's grain and history declaration."
+    },
+    "decision_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Immutable decision identifier from the DPF Control Plane ledger (ADR-021)."
+    },
+    "auth_provider": {
+      "type": "string",
+      "enum": [
+        "iap_oidc",
+        "github_sso",
+        "chat_verified",
+        "cli_local"
+      ],
+      "description": "Identity verification mechanism used to assert signed_by."
+    },
+    "workflow_execution_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Cloud Workflows execution ID that orchestrated this sign-off."
+    },
+    "goldfish_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "description": "SHA-256 digest of the zero-context Goldfish G1 blind playback report."
+    },
+    "authored_by": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Principal who authored the TDD/playback; checked against signed_by for separation of duties."
+    },
+    "note": {
+      "type": "string"
+    },
+    "links": {
+      "type": "array",
+      "description": "Optional URLs or references to approval emails, Confluence pages or tickets.",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "additionalProperties": false
+}

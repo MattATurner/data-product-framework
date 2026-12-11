@@ -1,0 +1,113 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  gates:
+    name: Specs, gates G0-G3, golden copies, evals and tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned dependencies (.github/requirements/dev.txt, hash-checked) and dpf
+        run: |
+          pip install --require-hashes -r .github/requirements/dev.txt
+          pip install --no-deps -e .
+      - name: Framework validation, lint and gates G0-G3 for every product
+        run: dpf check --all --gate G3
+      - name: Generated artefacts match the golden copies (all engines with a golden copy)
+        run: dpf generate --all --check --no-write
+      - name: Behavioural evals
+        run: dpf eval
+      - name: Shell script syntax check
+        run: |
+          for s in bootstrap/*.sh examples/sales_performance/postgres-sim/demo_ctl.sh; do
+            [ -f "$s" ] && bash -n "$s"
+          done
+      - name: Unit and contract tests
+        run: python -m pytest
+
+  artefacts:
+    name: Generated artefacts compile with the real tools
+    runs-on: ubuntu-latest
+    needs: gates
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.9.8"
+      - name: Install pinned dbt toolchain (.github/requirements/dbt.txt, hash-checked)
+        run: pip install --require-hashes -r .github/requirements/dbt.txt
+      - name: Terraform fmt and validate (Layer-0 bootstrap)
+        run: |
+          if [ -d "bootstrap/terraform" ]; then
+            terraform -chdir="bootstrap" fmt -check -recursive -diff
+            terraform -chdir="bootstrap/terraform" init -backend=false -input=false >/dev/null
+            terraform -chdir="bootstrap/terraform" validate
+          fi
+      - name: Terraform fmt and validate (golden copies)
+        run: |
+          for d in tests/golden/*/terraform; do
+            [ -d "$d" ] || continue
+            terraform -chdir="$d" fmt -check -diff
+            terraform -chdir="$d" init -backend=false -input=false >/dev/null
+            terraform -chdir="$d" validate
+          done
+      - name: Set up dpf virtualenv for artefact checks
+        run: |
+          python -m venv .dpf-venv
+          .dpf-venv/bin/pip install --require-hashes -r .github/requirements/dev.txt
+          .dpf-venv/bin/pip install --no-deps -e .
+      - name: Terraform validate (example wrapper around the freshly generated module)
+        run: |
+          w=examples/sales_performance/terraform
+          [ -d "$w" ] || exit 0
+          .dpf-venv/bin/dpf generate sales_performance
+          terraform -chdir="$w" fmt -check -diff
+          terraform -chdir="$w" init -backend=false -input=false >/dev/null
+          terraform -chdir="$w" validate
+      - name: Dataform compile
+        run: |
+          for d in tests/golden/*/dataform; do
+            [ -d "$d" ] || continue
+            # workflow_settings.yaml pins dataformCoreVersion, which the CLI installs itself.
+            npx -y @dataform/cli@3.0.71 compile "$d"
+          done
+      - name: dbt parse
+        run: |
+          for d in tests/golden/*/dbt; do
+            [ -d "$d" ] || continue
+            mkdir -p "$d/.ci-profiles" && cp "$d/profiles.yml.example" "$d/.ci-profiles/profiles.yml"
+            dbt parse --project-dir "$d" --profiles-dir "$d/.ci-profiles" --no-partial-parse
+          done
+        env:
+          DBT_SEND_ANONYMOUS_USAGE_STATS: "false"
+      - name: LookML and dashboard validation (golden copies)
+        run: |
+          .dpf-venv/bin/python -c '
+          import json, pathlib
+          from dpf.generate.lookml import validate_lookml_files
+          for gdir in sorted(pathlib.Path("tests/golden").iterdir()):
+              lk = gdir / "semantic_layer/lookml"
+              if not lk.is_dir():
+                  continue
+              spec = json.loads((gdir / "semantic-layer.json").read_text(encoding="utf-8"))
+              files = {str(p.relative_to(gdir)): p.read_text(encoding="utf-8") for p in lk.rglob("*") if p.is_file()}
+              errs = validate_lookml_files(files, spec)
+              assert not errs, f"{gdir}: {errs}"
+              print(f"validated {len(files)} LookML artefact(s) in {lk}")
+          '

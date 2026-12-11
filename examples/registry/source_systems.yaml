@@ -1,0 +1,44 @@
+# Systems of record for the worked examples. Referenced by BRDs ("sources believed to hold
+# it") and resolved into source bindings by the TDD. G1 checks that the capture mode a
+# product chooses is in `capture.supported_now`.
+
+systems:
+  - system_id: example_files
+    label: Example object-store drop
+    engine: gcs_objects
+    authority: system of record for the customer orders example only
+    entities: [orders, order_lines, customers]
+    connectivity:
+      inbound_from_gcp: true
+    capture:
+      supported_now: [watermark, snapshot]
+    inspection:
+      mcp_server: null            # object listings need no MCP server
+      tier: 4
+
+  - system_id: pg_local
+    label: PostgreSQL 16 (on-premises ERP behind corporate NAT)
+    engine: postgres
+    authority: system of record for the reference implementation
+    entities: [orders, order_lines, customers, products, sales_reps]
+
+    # Reachability is the deciding constraint, not preference. The database sits behind
+    # corporate NAT with no inbound route, so a Google-managed service cannot connect to
+    # it. See docs/local-source-connectivity.md before choosing a capture mode.
+    connectivity:
+      inbound_from_gcp: false
+      outbound_to_gcp: true
+      jdbc_url: jdbc:postgresql://localhost:5432/sales_erp
+      secret_ref: null            # local credentials; never commit them
+
+    capture:
+      supported_now: [watermark]         # outbound 15-min watermark extract next to the DB
+      requires_connectivity: [cdc]       # Datastream needs an inbound route + logical WAL
+      cdc_prerequisites:
+        - wal_level = logical enabled in postgresql.conf
+        - logical replication publication and slot created for captured tables
+        - REPLICATION privilege granted to the capture user
+
+    inspection:
+      mcp_server: mcp-toolbox-databases  # tier 2 - runs locally against the JDBC URL
+      tier: 2

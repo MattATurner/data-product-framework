@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dpf.dev/contracts/brd-signoff.v1.json",
+  "title": "BRD approval sign-off",
+  "description": "The business owner's signature on the BRD (spec.md plus structured brd.yaml excluding status), bound to a SHA-256 content digest. Any edit to requirements, scenarios, business questions, or constraints invalidates the approval until signed again.",
+  "type": "object",
+  "required": [
+    "product_id",
+    "signed_by",
+    "role",
+    "date",
+    "brd",
+    "brd_digest"
+  ],
+  "properties": {
+    "product_id": {
+      "$ref": "https://dpf.dev/contracts/common.v1.json#/$defs/identifier"
+    },
+    "signed_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "business_owner",
+        "data_steward"
+      ]
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "brd": {
+      "type": "string",
+      "pattern": "^BRD-[A-Z0-9]+-\\d{3}@\\d+\\.\\d+\\.\\d+$"
+    },
+    "brd_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "description": "SHA-256 digest of normalised specs/brd/spec.md plus brd.yaml (excluding status)."
+    },
+    "covers_requirements": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^R-\\d+$"
+      }
+    },
+    "decision_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Immutable decision identifier from the DPF Control Plane ledger (ADR-021)."
+    },
+    "auth_provider": {
+      "type": "string",
+      "enum": [
+        "iap_oidc",
+        "github_sso",
+        "chat_verified",
+        "cli_local"
+      ],
+      "description": "Identity verification mechanism used to assert signed_by."
+    },
+    "workflow_execution_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Cloud Workflows execution ID that orchestrated this gate transition."
+    },
+    "goldfish_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "description": "SHA-256 digest of the zero-context Goldfish G0 report presented before approval."
+    },
+    "authored_by": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Principal who authored the BRD; checked against signed_by for separation of duties."
+    },
+    "note": {
+      "type": "string"
+    },
+    "links": {
+      "type": "array",
+      "description": "Optional URLs or references to approval emails, workbench records or tickets.",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "additionalProperties": false
+}

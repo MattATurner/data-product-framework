@@ -1,0 +1,15 @@
+# Business Data Domains for the worked examples.
+# BRDs name the business domain and business owner; TDDs and generated catalog artefacts bind
+# the resulting Knowledge Catalog Data Product into the matching Data Domain.
+
+domains:
+  - id: sales
+    display_name: Sales
+    description: Commercial order, customer, and revenue performance domain.
+    owner: sales-operations
+    owner_email_var: product_owner_email
+    steward: data-analytics
+    knowledge_catalog_domain_id: sales
+    create_if_missing: false
+    taxonomy_ref: null
+    glossary_id: sales-glossary

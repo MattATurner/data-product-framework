@@ -1,0 +1,224 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dpf.dev/contracts/conversational-agent.v1.json",
+  "title": "Conversational Analytics Agent Config & Spec",
+  "description": "Manifest configuration and generated Conversational Analytics (geminidataanalytics.googleapis.com) DataAgent specification grounded in BigQuery output ports and Knowledge Catalog metadata.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "agent_id",
+    "display_name",
+    "gcp_project",
+    "location",
+    "data_sources",
+    "system_instruction"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "conversational-agent.v1"
+    },
+    "product": {
+      "type": "string"
+    },
+    "agent_id": {
+      "type": "string",
+      "pattern": "^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$"
+    },
+    "display_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "gcp_project": {
+      "type": "string",
+      "minLength": 1
+    },
+    "location": {
+      "type": "string",
+      "minLength": 1
+    },
+    "knowledge_catalog_grounding": {
+      "type": "boolean"
+    },
+    "python_interpreter": {
+      "type": "boolean"
+    },
+    "system_instruction": {
+      "type": "string",
+      "minLength": 1
+    },
+    "data_sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["project_id", "dataset_id", "table_id"],
+        "additionalProperties": false,
+        "properties": {
+          "port": { "type": "string" },
+          "project_id": { "type": "string" },
+          "dataset_id": { "type": "string" },
+          "table_id": { "type": "string" },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "glossary_terms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["term", "definition"],
+        "additionalProperties": false,
+        "properties": {
+          "term": { "type": "string" },
+          "definition": { "type": "string" },
+          "synonyms": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "sample_questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["question"],
+        "additionalProperties": false,
+        "properties": {
+          "question": { "type": "string" },
+          "expected_tables": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "brd_requirement_id": {
+            "$ref": "https://dpf.dev/contracts/common.v1.json#/$defs/requirement_ids"
+          }
+        }
+      }
+    },
+    "access": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "users": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "groups": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "service_accounts": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "principal_vars": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "build_digest": {
+      "type": "string"
+    },
+    "brd_requirement_id": {
+      "$ref": "https://dpf.dev/contracts/common.v1.json#/$defs/requirement_ids"
+    },
+    "implements": {
+      "$ref": "https://dpf.dev/contracts/common.v1.json#/$defs/platform_capability"
+    }
+  },
+  "$defs": {
+    "manifest_config": {
+      "type": "object",
+      "required": ["enabled"],
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "agent_id": {
+          "type": "string",
+          "pattern": "^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$"
+        },
+        "display_name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "location": {
+          "type": "string",
+          "default": "global"
+        },
+        "system_instruction": {
+          "type": "string"
+        },
+        "knowledge_catalog_grounding": {
+          "type": "boolean",
+          "default": true
+        },
+        "python_interpreter": {
+          "type": "boolean",
+          "default": false
+        },
+        "ports": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Subset of output_ports names to ground the agent on; defaults to all BigQuery table/view/materialized_view output ports."
+        },
+        "sample_questions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["question"],
+            "additionalProperties": false,
+            "properties": {
+              "question": { "type": "string" },
+              "expected_tables": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "brd_requirement_id": {
+                "$ref": "https://dpf.dev/contracts/common.v1.json#/$defs/requirement_ids"
+              }
+            }
+          }
+        },
+        "access": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "users": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "groups": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "service_accounts": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "principal_vars": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
+        },
+        "brd_requirement_id": {
+          "$ref": "https://dpf.dev/contracts/common.v1.json#/$defs/requirement_ids"
+        },
+        "implements": {
+          "$ref": "https://dpf.dev/contracts/common.v1.json#/$defs/platform_capability"
+        }
+      }
+    }
+  }
+}

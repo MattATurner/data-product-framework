@@ -1,0 +1,25 @@
+# Systems of record. Referenced by BRDs as "sources believed to hold it", and
+# resolved into source-binding.v1 contracts by the TDD.
+#
+# EMPTY BY DESIGN. Add your own. For a worked example see examples/registry/.
+
+systems: []
+
+# Template - relational source reachable only from its own network:
+#
+# - system_id: ora_erp_prod
+#   label: Oracle ERP (production)
+#   engine: oracle
+#   authority: system of record for sales
+#   entities: [orders, order_lines, customers]
+#   connectivity:
+#     inbound_from_gcp: false      # decides capture mode - see docs/local-source-connectivity.md
+#     outbound_to_gcp: true
+#     jdbc_url: jdbc:oracle:thin:@//host:1521/SERVICE
+#     secret_ref: projects/_/secrets/ora-erp-reader
+#   capture:
+#     supported_now: [watermark]
+#     requires_connectivity: [cdc]
+#   inspection:
+#     mcp_server: mcp-toolbox-databases   # tier 2 - use for the TDD feasibility pass
+#     tier: 2

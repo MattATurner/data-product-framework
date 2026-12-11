@@ -1,0 +1,13 @@
+# Business entities and their systems of record. Keeps per-customer logic out of skills.
+#
+# EMPTY BY DESIGN. For a worked example see examples/registry/.
+
+entities: []
+
+# Template:
+#
+# - name: order
+#   domain: sales
+#   description: A customer order header.
+#   system_of_record: ora_erp_prod
+#   natural_key: [order_id]

@@ -1,0 +1,1182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dpf.dev/contracts/product-manifest.v1.json",
+  "title": "Product manifest",
+  "description": "The resolved design of one data product, emitted by resolve-tdd from the approved TDD. Every element cites the BRD requirement it satisfies (brd_requirement_id) or the platform capability that mandates it (implements).",
+  "type": "object",
+  "required": [
+    "product_id",
+    "version",
+    "status",
+    "owner",
+    "domain",
+    "classification",
+    "deployment",
+    "output_ports"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "not": {
+              "const": "prototype"
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "specs",
+          "brd_id",
+          "tdd_id",
+          "satisfies",
+          "observability",
+          "governance"
+        ]
+      }
+    },
+    {
+      "if": {
+        "not": {
+          "required": [
+            "upstream"
+          ]
+        }
+      },
+      "then": {
+        "required": [
+          "sources",
+          "layers",
+          "quality",
+          "orchestration"
+        ],
+        "properties": {
+          "deployment": {
+            "type": "object",
+            "properties": {
+              "datasets": {
+                "type": "object",
+                "required": [
+                  "raw",
+                  "staging",
+                  "gold",
+                  "assertions",
+                  "control"
+                ]
+              }
+            }
+          },
+          "layers": {
+            "type": "object",
+            "required": [
+              "raw",
+              "staging",
+              "gold"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "properties": {
+    "product_id": {
+      "$ref": "https://dpf.dev/contracts/common.v1.json#/$defs/identifier"
+    },
+    "version": {
+      "$ref": "https://dpf.dev/contracts/common.v1.json#/$defs/semver"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "prototype",
+        "draft",
+        "provisional",
+        "published",
+        "deprecated"
+      ]
+    },
+    "owner": {
+      "type": "string"
+    },
+    "steward": {
+      "type": "string"
+    },
+    "domain": {
+      "type": "string"
+    },
+    "classification": {
+      "type": "string"
+    },
+    "registry_overlay": {
+      "type": "string",
+      "description": "Example products only: registry overlay directory applied on read."
+    },
+    "specs": {
+      "type": "object",
+      "required": [
+        "brd",
+        "tdd"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "brd": {
+          "type": "string"
+        },
+        "tdd": {
+          "type": "string"
+        }
+      }
+    },
+    "brd_id": {
+      "type": "string"
+    },
+    "tdd_id": {
+      "type": "string"
+    },
+    "satisfies": {
+      "type": "string",
+      "pattern": "^BRD-[A-Z0-9]+-\\d{3}@\\d+\\.\\d+\\.\\d+$"
+    },
+    "adrs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "acceptance": {
+      "type": "string",
+      "description": "Path of the acceptance mapping (acceptance.v1), relative to the product folder."
+    },
+    "deployment": {
+      "type": "object",
+      "required": [
+        "gcp_project",
+        "region",
+        "datasets"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "gcp_project": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-z][a-z0-9-]+$",
+          "description": "Target GCP project ID where the data product assets are deployed."
+        },
+        "region": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-z][a-z0-9-]+$",
+          "description": "Target GCP region (or multi-region) where datasets, Dataform, and Terraform resources are deployed."
+        },
+        "datasets": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "properties": {
+            "raw": {
+              "type": "string"
+            },
+            "staging": {
+              "type": "string"
+            },
+            "silver": {
+              "type": "string"
+            },
+            "gold": {
+              "type": "string"
+            },
+            "share": {
+              "type": "string"
+            },
+            "assertions": {
+              "type": "string"
+            },
+            "control": {
+              "type": "string"
+            }
+          }
+        },
+        "prevent_destroy": {
+          "type": "boolean",
+          "description": "When true (default for non-prototype products), emit lifecycle { prevent_destroy = true } on stateful Terraform resources."
+        },
+        "enforce_policy_tags": {
+          "type": "boolean",
+          "description": "When false, omit policyTags in engine models and policy tag resources in Terraform (useful for dev/sandbox environments)."
+        },
+        "schedules_enabled": {
+          "type": "boolean",
+          "description": "Whether orchestration schedules are enabled in this environment."
+        },
+        "principals": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Default values for principal_var and subscriber_var variables in this environment."
+        },
+        "environments": {
+          "type": "object",
+          "description": "Per-environment overrides keyed by environment name (e.g. dev, test, prod).",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "gcp_project": {
+                "type": "string"
+              },
+              "region": {
+                "type": "string"
+              },
+              "dataset_prefix": {
+                "type": "string"
+              },
+              "datasets": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "prevent_destroy": {
+                "type": "boolean"
+              },
+              "enforce_policy_tags": {
+                "type": "boolean"
+              },
+              "schedules_enabled": {
+                "type": "boolean"
+              },
+              "principals": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "upstream": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Established upstream DPF products or external BigQuery foundations consumed by a decoupled data product.",
+      "items": {
+        "$ref": "https://dpf.dev/contracts/foundation-binding.v1.json#/$defs/upstream_entry"
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "system_id",
+          "engine",
+          "capture_mode",
+          "entities"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "system_id": {
+            "type": "string"
+          },
+          "engine": {
+            "$ref": "https://dpf.dev/contracts/source-binding.v1.json#/$defs/engine"
+          },
+          "capture_mode": {
+            "$ref": "https://dpf.dev/contracts/source-binding.v1.json#/$defs/capture_mode"
+          },
+          "watermark_column": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "schedule": {
+            "$ref": "https://dpf.dev/contracts/common.v1.json#/$defs/cron"
+          },
+          "lookback_minutes": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Re-read window behind the watermark, for late-committing transactions."
+          },
+          "entities": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "inspection_mcp_server": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "brd_requirement_id": {
+            "$ref": "https://dpf.dev/contracts/common.v1.json#/$defs/requirement_ids"
+          },
+          "implements": {
+            "$ref": "https://dpf.dev/contracts/common.v1.json#/$defs/platform_capability"
+          }
+        }
+      }
+    },
+    "layers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "raw": {
+          "type": "object",
+          "required": [
+            "storage"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "storage": {
+              "$ref": "https://dpf.dev/contracts/common.v1.json#/$defs/storage_format"
+            }
+          }
+        },
+        "staging": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "methodology": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "engine": {
+              "$ref": "https://dpf.dev/contracts/common.v1.json#/$defs/engine"
+            },
+            "storage": {
+              "$ref": "https://dpf.dev/contracts/common.v1.json#/$defs/storage_format"
+            },
+            "models": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "role",
+                  "grain_statement",
+                  "grain_columns",
+                  "history_semantics"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "name": {
+                    "$ref": "https://dpf.dev/contracts/common.v1.json#/$defs/identifier"
+                  },
+                  "role": {
+                    "type": "string"
+                  },
+                  "grain_statement": {
+                    "type": "string",
+                    "minLength": 10
+                  },
+                  "grain_columns": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "history_semantics": {
+                    "$ref": "https://dpf.dev/contracts/common.v1.json#/$defs/history_semantics"
+                  },
+                  "materialisation": {
+                    "$ref": "https://dpf.dev/contracts/common.v1.json#/$defs/materialisation"
+                  },
+                  "natural_key": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "surrogate_key": {
+                    "type": "string"
+                  },
+                  "conformed_as": {
+                    "type": "string"
+                  },
+                  "dedupe_order": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Staging only: ORDER BY terms that pick the surviving row per natural key."
+                  },
+                  "partition_by": {
+                    "type": "string"
+                  },
+                  "cluster_by": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "body": {
+                    "type": "string",
+                    "description": "Path (relative to the product folder) of the authored SQL body, for roles whose logic is business-specific."
+                  },
+                  "dataset": {
+                    "type": "string",
+                    "description": "Dataset key from deployment.datasets; defaults to the layer's dataset."
+                  },
+                  "schedule": {
+                    "type": "string",
+                    "description": "Orchestration schedule id; defaults to the first schedule."
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "nesting": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "child",
+                        "as"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "child": {
+                          "type": "string"
+                        },
+                        "as": {
+                          "type": "string"
+                        },
+                        "depth": {
+                          "type": "integer",
+                          "minimum": 1
+                        }
+                      }
+                    }
+                  },
+                  "attributes": {
+                    "type": "object",
+                    "description": "Pack-scoped declarations, validated by the pack's rules."
+                  },
+                  "brd_requirement_id": {
+                    "$ref": "https://dpf.dev/contracts/common.v1.json#/$defs/requirement_ids"
+                  },
+                  "implements": {
+                    "$ref": "https://dpf.dev/contracts/common.v1.json#/$defs/platform_capability"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "silver": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "methodology": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "engine": {
+              "$ref": "https://dpf.dev/contracts/common.v1.json#/$defs/engine"
+            },
+            "storage": {
+              "$ref": "https://dpf.dev/contracts/common.v1.json#/$defs/storage_format"
+            },
+            "models": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "role",
+                  "grain_statement",
+                  "grain_columns",
+                  "history_semantics"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "name": {
+                    "$ref": "https://dpf.dev/contracts/common.v1.json#/$defs/identifier"
+                  },
+                  "role": {
+                    "type": "string"
+                  },
+                  "grain_statement": {
+                    "type": "string",
+                    "minLength": 10
+                  },
+                  "grain_columns": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "history_semantics": {
+                    "$ref": "https://dpf.dev/contracts/common.v1.json#/$defs/history_semantics"
+                  },
+                  "materialisation": {
+                    "$ref": "https://dpf.dev/contracts/common.v1.json#/$defs/materialisation"
+                  },
+                  "natural_key": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "surrogate_key": {
+                    "type": "string"
+                  },
+                  "conformed_as": {
+                    "type": "string"
+                  },
+                  "dedupe_order": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Staging only: ORDER BY terms that pick the surviving row per natural key."
+                  },
+                  "partition_by": {
+                    "type": "string"
+                  },
+                  "cluster_by": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "body": {
+                    "type": "string",
+                    "description": "Path (relative to the product folder) of the authored SQL body, for roles whose logic is business-specific."
+                  },
+                  "dataset": {
+                    "type": "string",
+                    "description": "Dataset key from deployment.datasets; defaults to the layer's dataset."
+                  },
+                  "schedule": {
+                    "type": "string",
+                    "description": "Orchestration schedule id; defaults to the first schedule."
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "nesting": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "child",
+                        "as"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "child": {
+                          "type": "string"
+                        },
+                        "as": {
+                          "type": "string"
+                        },
+                        "depth": {
+                          "type": "integer",
+                          "minimum": 1
+                        }
+                      }
+                    }
+                  },
+                  "attributes": {
+                    "type": "object",
+                    "description": "Pack-scoped declarations, validated by the pack's rules."
+                  },
+                  "brd_requirement_id": {
+                    "$ref": "https://dpf.dev/contracts/common.v1.json#/$defs/requirement_ids"
+                  },
+                  "implements": {
+                    "$ref": "https://dpf.dev/contracts/common.v1.json#/$defs/platform_capability"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "gold": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "methodology": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "engine": {
+              "$ref": "https://dpf.dev/contracts/common.v1.json#/$defs/engine"
+            },
+            "storage": {
+              "$ref": "https://dpf.dev/contracts/common.v1.json#/$defs/storage_format"
+            },
+            "models": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "role",
+                  "grain_statement",
+                  "grain_columns",
+                  "history_semantics"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "name": {
+                    "$ref": "https://dpf.dev/contracts/common.v1.json#/$defs/identifier"
+                  },
+                  "role": {
+                    "type": "string"
+                  },
+                  "grain_statement": {
+                    "type": "string",
+                    "minLength": 10
+                  },
+                  "grain_columns": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "history_semantics": {
+                    "$ref": "https://dpf.dev/contracts/common.v1.json#/$defs/history_semantics"
+                  },
+                  "materialisation": {
+                    "$ref": "https://dpf.dev/contracts/common.v1.json#/$defs/materialisation"
+                  },
+                  "natural_key": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "surrogate_key": {
+                    "type": "string"
+                  },
+                  "conformed_as": {
+                    "type": "string"
+                  },
+                  "dedupe_order": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Staging only: ORDER BY terms that pick the surviving row per natural key."
+                  },
+                  "partition_by": {
+                    "type": "string"
+                  },
+                  "cluster_by": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "body": {
+                    "type": "string",
+                    "description": "Path (relative to the product folder) of the authored SQL body, for roles whose logic is business-specific."
+                  },
+                  "dataset": {
+                    "type": "string",
+                    "description": "Dataset key from deployment.datasets; defaults to the layer's dataset."
+                  },
+                  "schedule": {
+                    "type": "string",
+                    "description": "Orchestration schedule id; defaults to the first schedule."
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "nesting": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "child",
+                        "as"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "child": {
+                          "type": "string"
+                        },
+                        "as": {
+                          "type": "string"
+                        },
+                        "depth": {
+                          "type": "integer",
+                          "minimum": 1
+                        }
+                      }
+                    }
+                  },
+                  "attributes": {
+                    "type": "object",
+                    "description": "Pack-scoped declarations, validated by the pack's rules."
+                  },
+                  "brd_requirement_id": {
+                    "$ref": "https://dpf.dev/contracts/common.v1.json#/$defs/requirement_ids"
+                  },
+                  "implements": {
+                    "$ref": "https://dpf.dev/contracts/common.v1.json#/$defs/platform_capability"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "output_ports": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "type",
+          "access"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "explore": {
+            "type": "string"
+          },
+          "dashboard": {
+            "type": "string"
+          },
+          "type": {
+            "$ref": "https://dpf.dev/contracts/data-product.v1.json#/$defs/port_type"
+          },
+          "access": {
+            "type": "string",
+            "enum": [
+              "dataset_grant",
+              "authorized_view",
+              "sharing_listing",
+              "looker_model_set",
+              "looker_folder_grant"
+            ]
+          },
+          "consumers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sharing": {
+            "type": "object",
+            "required": [
+              "exchange_id",
+              "listing_id"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "exchange_id": {
+                "type": "string"
+              },
+              "listing_id": {
+                "type": "string"
+              },
+              "subscriber_var": {
+                "type": "string"
+              }
+            }
+          },
+          "brd_requirement_id": {
+            "$ref": "https://dpf.dev/contracts/common.v1.json#/$defs/requirement_ids"
+          },
+          "implements": {
+            "$ref": "https://dpf.dev/contracts/common.v1.json#/$defs/platform_capability"
+          }
+        }
+      }
+    },
+    "quality": {
+      "type": "object",
+      "required": [
+        "gate_behaviour",
+        "rules"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "gate_behaviour": {
+          "type": "string",
+          "enum": [
+            "block",
+            "warn"
+          ]
+        },
+        "max_reject_pct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "warn_reject_pct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "max_reject_rows": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "$ref": "https://dpf.dev/contracts/quality-policy.v1.json#/$defs/rule"
+          }
+        }
+      }
+    },
+    "orchestration": {
+      "type": "object",
+      "required": [
+        "engine",
+        "timezone",
+        "schedules"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "engine": {
+          "type": "string",
+          "enum": [
+            "dataform",
+            "composer",
+            "cloud_run_jobs",
+            "cloud_workflows",
+            "dagster",
+            "prefect"
+          ]
+        },
+        "timezone": {
+          "type": "string"
+        },
+        "schedules": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "cron"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "$ref": "https://dpf.dev/contracts/common.v1.json#/$defs/identifier"
+              },
+              "cron": {
+                "$ref": "https://dpf.dev/contracts/common.v1.json#/$defs/cron"
+              },
+              "brd_requirement_id": {
+                "$ref": "https://dpf.dev/contracts/common.v1.json#/$defs/requirement_ids"
+              },
+              "implements": {
+                "$ref": "https://dpf.dev/contracts/common.v1.json#/$defs/platform_capability"
+              }
+            }
+          }
+        }
+      }
+    },
+    "observability": {
+      "$ref": "https://dpf.dev/contracts/observability-policy.v1.json#/$defs/policy_body"
+    },
+    "governance": {
+      "type": "object",
+      "required": [
+        "register",
+        "registered_via"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "register": {
+          "type": "string",
+          "enum": [
+            "knowledge_catalog"
+          ]
+        },
+        "registered_via": {
+          "type": "string"
+        },
+        "fallback": {
+          "type": "string"
+        },
+        "catalog": {
+          "type": "object",
+          "description": "Knowledge Catalog Data Product, Data Domain binding, Glossary, and shared enterprise Taxonomy settings.",
+          "additionalProperties": false,
+          "properties": {
+            "data_product_id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{0,62}$"
+            },
+            "display_name": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "domain_id": {
+              "type": "string",
+              "description": "Existing Knowledge Catalog Data Domain ID or full resource name (overrides registry/domains.yaml)."
+            },
+            "create_domain_if_missing": {
+              "type": "boolean",
+              "description": "Default false (bind into an existing enterprise Data Domain); set true only for greenfield sandboxes."
+            },
+            "owner_email_var": {
+              "type": "string",
+              "description": "Terraform variable name holding the Data Product owner email (defaults to product_owner_email)."
+            },
+            "publish_data_product": {
+              "type": "boolean",
+              "description": "Emit Knowledge Catalog Data Product and Data Asset resources in catalog.tf (default true for governed products)."
+            },
+            "publish_glossary": {
+              "type": "boolean",
+              "description": "Emit Knowledge Catalog Glossary and Term resources gated behind var.manage_glossary (default true when terms are bound)."
+            },
+            "glossary_id": {
+              "type": "string",
+              "description": "Knowledge Catalog Business Glossary ID (overrides registry/domains.yaml)."
+            },
+            "taxonomy_ref": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Existing enterprise Data Catalog taxonomy resource ID to attach policy tags to instead of creating a per-product taxonomy."
+            }
+          }
+        },
+        "access": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "role",
+              "principal_var"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "role": {
+                "type": "string"
+              },
+              "principal_var": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "datasets": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Dataset keys from deployment.datasets the grant applies to."
+              }
+            }
+          }
+        },
+        "policy_tags": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "model",
+              "columns",
+              "tag",
+              "masking"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "model": {
+                "type": "string"
+              },
+              "columns": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "tag": {
+                "type": "string"
+              },
+              "masking": {
+                "type": "string",
+                "enum": [
+                  "always_null",
+                  "sha256",
+                  "default_masking_value"
+                ]
+              },
+              "masked_readers": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "fine_grained_readers": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "brd_requirement_id": {
+                "$ref": "https://dpf.dev/contracts/common.v1.json#/$defs/requirement_ids"
+              },
+              "implements": {
+                "$ref": "https://dpf.dev/contracts/common.v1.json#/$defs/platform_capability"
+              }
+            }
+          }
+        },
+        "agf": {
+          "type": "object",
+          "description": "Optional symbiotic binding to the Agentic Data Governance Framework (ADG-00, ADR-019) via Knowledge Catalog aspects and glossary contracts.",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "glossary_ref": {
+              "type": "string",
+              "description": "Knowledge Catalog Business Glossary resource name shared with ADG-02."
+            },
+            "purpose_codes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Authorised CDMC C8 business purpose codes for ADG-03 access mediation."
+            },
+            "cde_terms": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Critical Data Element (ADG DC-2) glossary term IDs subject to pooled quality and GL reconciliation."
+            },
+            "retention_years": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "CDMC C11 / ADG DL-1 retention period in years before cryptographic tombstone eligibility."
+            },
+            "legal_hold_default": {
+              "type": "boolean"
+            },
+            "allowed_regions": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              },
+              "description": "Authorised Google Cloud deployment regions enforced at G1 (CDMC C1/C10)."
+            },
+            "classified_columns": {
+              "type": "object",
+              "description": "Column sensitivity classifications (<model>.<column> -> tier) imported from ADG-01 T=0 birth scan (sensitivity-classification-v1).",
+              "additionalProperties": {
+                "type": "string",
+                "enum": [
+                  "PUBLIC",
+                  "INTERNAL",
+                  "CONFIDENTIAL",
+                  "RESTRICTED"
+                ]
+              }
+            },
+            "brd_requirement_id": {
+              "$ref": "https://dpf.dev/contracts/common.v1.json#/$defs/requirement_ids"
+            },
+            "implements": {
+              "$ref": "https://dpf.dev/contracts/common.v1.json#/$defs/platform_capability"
+            }
+          }
+        }
+      }
+    },
+    "semantic_layer": {
+      "type": "object",
+      "required": [
+        "targets"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "targets": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "enum": [
+              "cube",
+              "metricflow",
+              "atscale",
+              "osi",
+              "lookml"
+            ]
+          }
+        },
+        "metrics": {
+          "type": "array",
+          "items": {
+            "$ref": "https://dpf.dev/contracts/semantic-layer.v1.json#/$defs/metric"
+          }
+        },
+        "looker": {
+          "$ref": "https://dpf.dev/contracts/semantic-layer.v1.json#/$defs/looker_config"
+        },
+        "explores": {
+          "type": "array",
+          "items": {
+            "$ref": "https://dpf.dev/contracts/semantic-layer.v1.json#/$defs/explore"
+          }
+        },
+        "dashboards": {
+          "type": "array",
+          "items": {
+            "$ref": "https://dpf.dev/contracts/semantic-layer.v1.json#/$defs/dashboard"
+          }
+        },
+        "brd_requirement_id": {
+          "$ref": "https://dpf.dev/contracts/common.v1.json#/$defs/requirement_ids"
+        },
+        "implements": {
+          "$ref": "https://dpf.dev/contracts/common.v1.json#/$defs/platform_capability"
+        }
+      }
+    },
+    "conversational_agent": {
+      "$ref": "https://dpf.dev/contracts/conversational-agent.v1.json#/$defs/manifest_config"
+    }
+  },
+  "additionalProperties": false
+}

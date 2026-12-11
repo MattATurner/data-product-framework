@@ -1,0 +1,378 @@
+{
+  "entry_ref": "bigquery.googleapis.com/projects/data-product-framework/datasets/gold_sales",
+  "aspects": {
+    "owner": "sales-operations",
+    "domain": "sales",
+    "classification": "INTERNAL-COMMERCIAL",
+    "service_levels": {
+      "freshness": [
+        {
+          "id": "OB-1",
+          "model": "sales_performance_monthly",
+          "max_staleness": "PT1H30M",
+          "calendar": {
+            "days": [
+              "MON",
+              "TUE",
+              "WED",
+              "THU",
+              "FRI"
+            ],
+            "start": "08:00",
+            "end": "18:00",
+            "timezone": "Australia/Perth"
+          },
+          "check_every": "PT15M",
+          "brd_requirement_id": [
+            "R-10"
+          ]
+        },
+        {
+          "id": "OB-2",
+          "model": "sales_performance_partner_extract",
+          "max_staleness": "P32D",
+          "check_every": "P1D",
+          "brd_requirement_id": [
+            "R-13"
+          ]
+        }
+      ],
+      "slo": {
+        "objective": 0.99,
+        "window": "P28D"
+      }
+    },
+    "grain": {
+      "sales_performance_monthly": {
+        "statement": "one row per month per customer segment per product category per region",
+        "columns": [
+          "year_month",
+          "customer_segment",
+          "product_category",
+          "region"
+        ]
+      },
+      "sales_order_line_detail": {
+        "statement": "one row per order line at its latest amended values",
+        "columns": [
+          "order_id",
+          "order_line_no"
+        ]
+      },
+      "sales_performance_partner_extract": {
+        "statement": "one row per closed month per product category per region",
+        "columns": [
+          "year_month",
+          "product_category",
+          "region"
+        ]
+      },
+      "sales_performance_explore": {
+        "statement": "one row per order line at its latest amended values",
+        "columns": [
+          "order_id",
+          "order_line_no"
+        ]
+      }
+    },
+    "refresh_cadence": "hourly: 10 * * * * (Australia/Perth); monthly: 0 7 2 * * (Australia/Perth)",
+    "status": "draft",
+    "assumptions": [],
+    "glossary_bindings": {
+      "dim_customer": {
+        "customer_segment": "customer_segment",
+        "region": "region",
+        "customer_name": "customer"
+      },
+      "dim_date": {
+        "month": "month",
+        "year_month": "month"
+      },
+      "dim_product": {
+        "product_category": "product_category"
+      },
+      "fct_order_line": {
+        "order_date": "order_date",
+        "quantity": "units_sold",
+        "net_amount": "net_sales",
+        "order_status": "order_status"
+      },
+      "sales_order_line_detail": {
+        "order_date": "order_date",
+        "year_month": "month",
+        "customer_name": "customer",
+        "customer_segment": "customer_segment",
+        "region": "region",
+        "product_category": "product_category",
+        "order_status": "order_status",
+        "quantity": "units_sold",
+        "net_amount": "net_sales"
+      },
+      "sales_performance_monthly": {
+        "year_month": "month",
+        "customer_segment": "customer_segment",
+        "product_category": "product_category",
+        "region": "region",
+        "net_sales": "net_sales",
+        "units_sold": "units_sold"
+      },
+      "sales_performance_partner_extract": {
+        "year_month": "month",
+        "product_category": "product_category",
+        "region": "region",
+        "net_sales": "net_sales",
+        "units_sold": "units_sold"
+      }
+    },
+    "data_product": {
+      "product_id": "sales_performance",
+      "version": "1.2.0",
+      "brd": "BRD-SALES-002@1.2.0"
+    }
+  },
+  "glossary_terms": [
+    "customer",
+    "customer_segment",
+    "month",
+    "net_sales",
+    "order_date",
+    "order_status",
+    "product_category",
+    "region",
+    "units_sold"
+  ],
+  "steward": "data-analytics",
+  "lineage_edges": [
+    "dim_customer -> fct_order_line",
+    "dim_customer -> sales_order_line_detail",
+    "dim_customer -> sales_performance_monthly",
+    "dim_customer -> sales_performance_partner_extract",
+    "dim_date -> fct_order_line",
+    "dim_date -> sales_order_line_detail",
+    "dim_date -> sales_performance_monthly",
+    "dim_date -> sales_performance_partner_extract",
+    "dim_product -> fct_order_line",
+    "dim_product -> sales_order_line_detail",
+    "dim_product -> sales_performance_monthly",
+    "dim_product -> sales_performance_partner_extract",
+    "fct_order_line -> sales_order_line_detail",
+    "fct_order_line -> sales_performance_monthly",
+    "fct_order_line -> sales_performance_partner_extract",
+    "raw_customers -> stg_customers",
+    "raw_order_lines -> stg_order_lines",
+    "raw_orders -> stg_order_lines",
+    "raw_products -> stg_products",
+    "stg_customers -> dim_customer",
+    "stg_order_lines -> fct_order_line",
+    "stg_products -> dim_product"
+  ],
+  "quality_scan_ref": "projects/data-product-framework/locations/us-central1/dataScans/dpf-sales-performance-fct-order-line, projects/data-product-framework/locations/us-central1/dataScans/dpf-sales-performance-sales-performance-monthly",
+  "brd_link": "examples/sales_performance/specs/brd/spec.md",
+  "tdd_link": "examples/sales_performance/specs/tdd/spec.md",
+  "semantics_link": "examples/sales_performance/specs/tdd/semantics.md",
+  "registered_via": "knowledge-catalog-mcp",
+  "data_domain": {
+    "id": "sales",
+    "display_name": "Sales",
+    "knowledge_catalog_domain_id": "sales",
+    "resource_name": "projects/data-product-framework/locations/us-central1/dataDomains/sales",
+    "owner": "sales-operations",
+    "steward": "data-analytics",
+    "create_if_missing": false
+  },
+  "data_product": {
+    "data_product_id": "sales-performance",
+    "display_name": "Sales Performance",
+    "description": "Sales Performance governed data product (domain: sales, owner: sales-operations, version: 1.2.0).",
+    "location": "us-central1",
+    "owner": "sales-operations",
+    "owner_email_var": "product_owner_email",
+    "resource_name": "projects/data-product-framework/locations/us-central1/dataProducts/sales-performance"
+  },
+  "data_assets": [
+    {
+      "data_asset_id": "sales-performance-monthly",
+      "port_name": "sales_performance_monthly",
+      "model": "sales_performance_monthly",
+      "dataset": "gold",
+      "resource": "//bigquery.googleapis.com/projects/data-product-framework/datasets/gold_sales/tables/sales_performance_monthly",
+      "access": "dataset_grant",
+      "access_groups": [
+        "consumer-group",
+        "analyst-group"
+      ]
+    },
+    {
+      "data_asset_id": "sales-order-line-detail",
+      "port_name": "sales_order_line_detail",
+      "model": "sales_order_line_detail",
+      "dataset": "gold",
+      "resource": "//bigquery.googleapis.com/projects/data-product-framework/datasets/gold_sales/tables/sales_order_line_detail",
+      "access": "authorized_view",
+      "access_groups": [
+        "consumer-group",
+        "analyst-group"
+      ]
+    },
+    {
+      "data_asset_id": "sales-performance-partner-extract",
+      "port_name": "sales_performance_partner_extract",
+      "model": "sales_performance_partner_extract",
+      "dataset": "share",
+      "resource": "//bigquery.googleapis.com/projects/data-product-framework/datasets/share_sales_partner/tables/sales_performance_partner_extract",
+      "access": "sharing_listing",
+      "access_groups": []
+    }
+  ],
+  "access_groups": [
+    {
+      "id": "consumer-group",
+      "group_id": "consumer-group",
+      "display_name": "Consumer Group",
+      "description": "Sales leadership, Sales Operations and Finance (customer contact details masked)",
+      "principal_var": "consumer_group",
+      "iam_roles": [
+        "roles/bigquery.dataViewer"
+      ],
+      "datasets": [
+        "gold"
+      ]
+    },
+    {
+      "id": "analyst-group",
+      "group_id": "analyst-group",
+      "display_name": "Analyst Group",
+      "description": "General analysts; customer contact details are masked",
+      "principal_var": "analyst_group",
+      "iam_roles": [
+        "roles/bigquery.dataViewer"
+      ],
+      "datasets": [
+        "gold"
+      ]
+    }
+  ],
+  "glossary": {
+    "glossary_id": "sales-glossary",
+    "resource_name": "projects/data-product-framework/locations/us-central1/glossaries/sales-glossary",
+    "terms": [
+      {
+        "term_id": "customer",
+        "label": "Customer",
+        "definition": "A party that places orders, identified by its customer number and name.",
+        "owner": "sales",
+        "columns": [
+          "dim_customer.customer_name",
+          "sales_order_line_detail.customer_name"
+        ]
+      },
+      {
+        "term_id": "customer-segment",
+        "label": "Customer segment",
+        "definition": "Commercial segment a customer belongs to (for example SMB or Enterprise).",
+        "owner": "sales",
+        "columns": [
+          "dim_customer.customer_segment",
+          "sales_order_line_detail.customer_segment",
+          "sales_performance_monthly.customer_segment"
+        ]
+      },
+      {
+        "term_id": "month",
+        "label": "Month",
+        "definition": "Calendar month of the order date, written YYYY-MM.",
+        "owner": "finance",
+        "columns": [
+          "dim_date.month",
+          "dim_date.year_month",
+          "sales_order_line_detail.year_month",
+          "sales_performance_monthly.year_month",
+          "sales_performance_partner_extract.year_month"
+        ]
+      },
+      {
+        "term_id": "net-sales",
+        "label": "Net sales",
+        "definition": "Gross amount less discount, excluding tax, for order lines that are not cancelled.",
+        "owner": "finance",
+        "columns": [
+          "fct_order_line.net_amount",
+          "sales_order_line_detail.net_amount",
+          "sales_performance_monthly.net_sales",
+          "sales_performance_partner_extract.net_sales"
+        ]
+      },
+      {
+        "term_id": "order-date",
+        "label": "Order date",
+        "definition": "Date the order was placed.",
+        "owner": "sales",
+        "columns": [
+          "fct_order_line.order_date",
+          "sales_order_line_detail.order_date"
+        ]
+      },
+      {
+        "term_id": "order-status",
+        "label": "Order status",
+        "definition": "Lifecycle state of an order - placed, fulfilled or cancelled.",
+        "owner": "sales",
+        "columns": [
+          "fct_order_line.order_status",
+          "sales_order_line_detail.order_status"
+        ]
+      },
+      {
+        "term_id": "product-category",
+        "label": "Product category",
+        "definition": "Category in the Merchandising product range to which a product belongs.",
+        "owner": "merchandising",
+        "columns": [
+          "dim_product.product_category",
+          "sales_order_line_detail.product_category",
+          "sales_performance_monthly.product_category",
+          "sales_performance_partner_extract.product_category"
+        ]
+      },
+      {
+        "term_id": "region",
+        "label": "Region",
+        "definition": "Sales region of the customer (Australian state or territory code).",
+        "owner": "sales",
+        "columns": [
+          "dim_customer.region",
+          "sales_order_line_detail.region",
+          "sales_performance_monthly.region",
+          "sales_performance_partner_extract.region"
+        ]
+      },
+      {
+        "term_id": "units-sold",
+        "label": "Units sold",
+        "definition": "Number of units on order lines that are not cancelled.",
+        "owner": "sales",
+        "columns": [
+          "fct_order_line.quantity",
+          "sales_order_line_detail.quantity",
+          "sales_performance_monthly.units_sold",
+          "sales_performance_partner_extract.units_sold"
+        ]
+      }
+    ]
+  },
+  "brd_requirement_id": [
+    "R-1",
+    "R-2",
+    "R-3",
+    "R-4",
+    "R-5",
+    "R-6",
+    "R-7",
+    "R-8",
+    "R-9",
+    "R-10",
+    "R-11",
+    "R-12",
+    "R-13"
+  ]
+}

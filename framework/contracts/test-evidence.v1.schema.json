@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dpf.dev/contracts/test-evidence.v1.json",
+  "title": "Test evidence",
+  "description": "Outcome of running a product's test specification against a deployed build, or a recorded attestation. Bound to the artefact digest it was produced against so stale evidence is detectable.",
+  "type": "object",
+  "required": [
+    "product_id",
+    "artefact_digest",
+    "run_id",
+    "environment",
+    "recorded_at",
+    "results"
+  ],
+  "properties": {
+    "product_id": {
+      "type": "string"
+    },
+    "artefact_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "environment": {
+      "type": "string",
+      "enum": [
+        "dev",
+        "sandbox",
+        "test",
+        "staging",
+        "prod",
+        "production"
+      ]
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "decision_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Optional DPF Control Plane decision ledger identifier (ADR-021)."
+    },
+    "workflow_execution_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Optional Cloud Workflows execution ID that orchestrated this attestation or run."
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "test_id",
+          "status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "test_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "passed",
+              "failed",
+              "skipped"
+            ]
+          },
+          "failing_rows": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "attested_by": {
+            "type": "string"
+          },
+          "authored_by": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Optional author principal recorded for G4 separation-of-duties verification."
+          },
+          "decision_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "auth_provider": {
+            "type": "string",
+            "enum": [
+              "iap_oidc",
+              "github_sso",
+              "chat_verified",
+              "cli_local"
+            ]
+          },
+          "note": {
+            "type": "string"
+          },
+          "links": {
+            "type": "array",
+            "description": "Optional URLs or references to supporting artefacts, emails or wiki pages.",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "finished_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

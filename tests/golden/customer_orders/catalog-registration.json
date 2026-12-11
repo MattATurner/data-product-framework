@@ -1,0 +1,197 @@
+{
+  "entry_ref": "bigquery.googleapis.com/projects/data-product-framework/datasets/gold_orders",
+  "aspects": {
+    "owner": "sales-operations",
+    "domain": "sales",
+    "classification": "INTERNAL",
+    "service_levels": {
+      "freshness": [
+        {
+          "id": "OB-1",
+          "model": "customer_orders",
+          "max_staleness": "PT13H",
+          "calendar": {
+            "days": [
+              "MON",
+              "TUE",
+              "WED",
+              "THU",
+              "FRI",
+              "SAT",
+              "SUN"
+            ],
+            "start": "07:00",
+            "end": "18:00",
+            "timezone": "Australia/Perth"
+          },
+          "check_every": "PT1H",
+          "brd_requirement_id": [
+            "R-6"
+          ]
+        }
+      ],
+      "slo": {
+        "objective": 0.99,
+        "window": "P28D"
+      }
+    },
+    "grain": {
+      "customer_orders": {
+        "statement": "one row per customer order, with its lines nested",
+        "columns": [
+          "order_id"
+        ]
+      }
+    },
+    "refresh_cadence": "daily: 0 6 * * * (Australia/Perth)",
+    "status": "draft",
+    "assumptions": [],
+    "glossary_bindings": {
+      "customer_orders": {
+        "customer_name": "customer",
+        "order_date": "order_date",
+        "order_status": "order_status",
+        "order_value": "order_value",
+        "counted_order_value": "order_value"
+      }
+    },
+    "data_product": {
+      "product_id": "customer_orders",
+      "version": "1.1.0",
+      "brd": "BRD-SALES-001@1.1.0"
+    }
+  },
+  "glossary_terms": [
+    "customer",
+    "order_date",
+    "order_status",
+    "order_value"
+  ],
+  "steward": "data-analytics",
+  "lineage_edges": [
+    "raw_customers -> stg_customers",
+    "raw_order_lines -> stg_order_lines",
+    "raw_orders -> stg_orders",
+    "stg_customers -> customer_orders",
+    "stg_order_lines -> customer_orders",
+    "stg_orders -> customer_orders"
+  ],
+  "quality_scan_ref": null,
+  "brd_link": "examples/customer_orders/specs/brd/spec.md",
+  "tdd_link": "examples/customer_orders/specs/tdd/spec.md",
+  "semantics_link": "examples/customer_orders/specs/tdd/semantics.md",
+  "registered_via": "knowledge-catalog-mcp",
+  "data_domain": {
+    "id": "sales",
+    "display_name": "Sales",
+    "knowledge_catalog_domain_id": "sales",
+    "resource_name": "projects/data-product-framework/locations/us-central1/dataDomains/sales",
+    "owner": "sales-operations",
+    "steward": "data-analytics",
+    "create_if_missing": false
+  },
+  "data_product": {
+    "data_product_id": "customer-orders",
+    "display_name": "Customer Orders",
+    "description": "Customer Orders governed data product (domain: sales, owner: sales-operations, version: 1.1.0).",
+    "location": "us-central1",
+    "owner": "sales-operations",
+    "owner_email_var": "product_owner_email",
+    "resource_name": "projects/data-product-framework/locations/us-central1/dataProducts/customer-orders"
+  },
+  "data_assets": [
+    {
+      "data_asset_id": "customer-orders",
+      "port_name": "customer_orders",
+      "model": "customer_orders",
+      "dataset": "gold",
+      "resource": "//bigquery.googleapis.com/projects/data-product-framework/datasets/gold_orders/tables/customer_orders",
+      "access": "dataset_grant",
+      "access_groups": [
+        "sales-ops-group",
+        "data-analytics-group"
+      ]
+    }
+  ],
+  "access_groups": [
+    {
+      "id": "sales-ops-group",
+      "group_id": "sales-ops-group",
+      "display_name": "Sales Ops Group",
+      "description": "Sales Operations",
+      "principal_var": "sales_ops_group",
+      "iam_roles": [
+        "roles/bigquery.dataViewer"
+      ],
+      "datasets": [
+        "gold"
+      ]
+    },
+    {
+      "id": "data-analytics-group",
+      "group_id": "data-analytics-group",
+      "display_name": "Data Analytics Group",
+      "description": "Data Analytics",
+      "principal_var": "data_analytics_group",
+      "iam_roles": [
+        "roles/bigquery.dataViewer"
+      ],
+      "datasets": [
+        "gold"
+      ]
+    }
+  ],
+  "glossary": {
+    "glossary_id": "sales-glossary",
+    "resource_name": "projects/data-product-framework/locations/us-central1/glossaries/sales-glossary",
+    "terms": [
+      {
+        "term_id": "customer",
+        "label": "Customer",
+        "definition": "A party that places orders, identified by its customer number and name.",
+        "owner": "sales",
+        "columns": [
+          "customer_orders.customer_name"
+        ]
+      },
+      {
+        "term_id": "order-date",
+        "label": "Order date",
+        "definition": "Date the order was placed.",
+        "owner": "sales",
+        "columns": [
+          "customer_orders.order_date"
+        ]
+      },
+      {
+        "term_id": "order-status",
+        "label": "Order status",
+        "definition": "Lifecycle state of an order - placed, fulfilled or cancelled.",
+        "owner": "sales",
+        "columns": [
+          "customer_orders.order_status"
+        ]
+      },
+      {
+        "term_id": "order-value",
+        "label": "Order value",
+        "definition": "Sum of line amounts on an order. Cancelled orders count as zero in totals.",
+        "owner": "sales",
+        "columns": [
+          "customer_orders.counted_order_value",
+          "customer_orders.order_value"
+        ]
+      }
+    ]
+  },
+  "brd_requirement_id": [
+    "R-1",
+    "R-2",
+    "R-3",
+    "R-4",
+    "R-5",
+    "R-6",
+    "R-7",
+    "R-8"
+  ]
+}

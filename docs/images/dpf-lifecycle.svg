@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="565" viewBox="0 0 1480 565">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="114%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0F172A" flood-opacity="0.05"/>
+    </filter>
+    <marker id="arrNavy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1E3A8A"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1480" height="565" rx="14" fill="#FAF9F6" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="38" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.11em" fill="#1E3A8A">OPERATING MODEL  ·  6 HUMAN-GATED STEPS</text>
+  <text x="36" y="64" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="19.5" font-weight="800" letter-spacing="-0.02em" fill="#0F172A">One-Time Opportunity Funnel Feeds a Continuous Delivery Flywheel</text>
+
+  <!-- Minimal Legend -->
+  <g transform="translate(852, 26)">
+    <rect x="0" y="0" width="600" height="42" rx="9" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <rect x="14" y="10" width="22" height="22" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/>
+    <text x="42" y="25" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.8" font-weight="700" fill="#1E293B">Stage Output</text>
+
+    <text x="148" y="25" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="800" fill="#B45309">G0–G4</text>
+    <text x="174" y="25" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.8" font-weight="700" fill="#475569">Automated Gate</text>
+
+    <g transform="translate(284, 4) scale(0.88)">
+      
+    <rect x="0" y="0" width="32" height="34" rx="8" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.2"/>
+    <circle cx="16" cy="12" r="4.2" fill="#B45309"/>
+    <path d="M 9 25.5 C 9 19.5, 23 19.5, 23 25.5 Z" fill="#B45309"/>
+    
+    </g>
+    <text x="318" y="25" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.8" font-weight="700" fill="#92400E">Human Sign-Off (HITL)</text>
+
+    <line x1="460" y1="21" x2="484" y2="21" stroke="#059669" stroke-width="2.8"/>
+    <text x="492" y="25" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.8" font-weight="700" fill="#065F46">Virtuous Loop</text>
+  </g>
+
+  <!-- LEFT: ONE-TIME PORTFOLIO ENTRY (x=28..296, w=268) -->
+  <rect x="28" y="92" width="268" height="442" rx="14" fill="#F3F2EC" stroke="#D6D3C9" stroke-width="1.4"/>
+  <text x="48" y="120" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.09em" fill="#57534E">ONE-TIME PORTFOLIO ENTRY</text>
+
+  <!-- Clean Converging Funnel Shape -->
+  <polygon points="44,144 280,144 236,226 88,226" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text x="162" y="172" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Workshops &amp; Business Ideas</text>
+  <text x="162" y="192" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="500" fill="#475569">Revenue · Cost Savings · Risk</text>
+  <text x="162" y="214" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9.5" font-weight="800" letter-spacing="0.08em" fill="#1E3A8A">OPPORTUNITY FUNNEL</text>
+  <line x1="162" y1="226" x2="162" y2="258" stroke="#1E3A8A" stroke-width="2.2" marker-end="url(#arrNavy)"/>
+
+  
+  <g>
+    <rect x="40" y="264" width="244" height="144" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" filter="url(#shadow)"/>
+    <rect x="40" y="264" width="244" height="4" rx="2" fill="#1E3A8A"/>
+
+    <rect x="58" y="286" width="32" height="24" rx="6" fill="#F1F5F9"/>
+    <text x="74" y="302" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="800" fill="#1E3A8A">01</text>
+    <text x="100" y="303" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="800" fill="#0F172A">Prioritise</text>
+
+    <text x="58" y="333" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.2" font-weight="500" fill="#475569">Score 2-page brief on Value &amp; Ease</text>
+
+    <!-- Output Deliverable Pill (Bottom Left) -->
+    <rect x="58" y="356" width="166" height="34" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/>
+    <text x="141.0" y="377" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.1" font-weight="700" fill="#1E293B">Funded Use-Case Brief</text>
+
+    <!-- HITL Human Icon Badge (Bottom Right) -->
+    
+    <rect x="234" y="356" width="32" height="34" rx="8" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.2"/>
+    <circle cx="250" cy="368" r="4.2" fill="#B45309"/>
+    <path d="M 243 381.5 C 243 375.5, 257 375.5, 257 381.5 Z" fill="#B45309"/>
+    
+  </g>
+
+
+  <text x="162" y="454" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" fill="#57534E">Funds high-return Quick Wins;</text>
+  <text x="162" y="471" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" fill="#57534E">parks low-value requests early</text>
+
+  <!-- RIGHT: CONTINUOUS PRODUCT FLYWHEEL (x=408..1452, w=1044) -->
+  <rect x="408" y="92" width="1044" height="442" rx="14" fill="#EFF5FB" stroke="#BFDBFE" stroke-width="1.5"/>
+  <text x="430" y="120" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.09em" fill="#1E3A8A">CONTINUOUS PRODUCT LIFECYCLE  ·  DAYS TO SHIP, HOURS TO EVOLVE</text>
+
+  <!-- Top Row: 02 Describe -> 03 Design -> 04 Build -->
+  
+  <g>
+    <rect x="428" y="148" width="258" height="144" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" filter="url(#shadow)"/>
+    <rect x="428" y="148" width="258" height="4" rx="2" fill="#1E3A8A"/>
+
+    <rect x="446" y="170" width="32" height="24" rx="6" fill="#F1F5F9"/>
+    <text x="462" y="186" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="800" fill="#1E3A8A">02</text>
+    <text x="488" y="187" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="800" fill="#0F172A">Describe</text>
+
+    <text x="446" y="217" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.2" font-weight="500" fill="#475569">Plain-English rules; zero tech jargon</text>
+
+    <!-- Output Deliverable Pill (Bottom Left) -->
+    <rect x="446" y="240" width="180" height="34" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/>
+    <text x="536.0" y="261" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.1" font-weight="700" fill="#1E293B">Business Requirements Doc</text>
+
+    <!-- HITL Human Icon Badge (Bottom Right) -->
+    
+    <rect x="636" y="240" width="32" height="34" rx="8" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.2"/>
+    <circle cx="652" cy="252" r="4.2" fill="#B45309"/>
+    <path d="M 645 265.5 C 645 259.5, 659 259.5, 659 265.5 Z" fill="#B45309"/>
+    
+  </g>
+
+
+  
+  <g>
+    <rect x="800" y="148" width="258" height="144" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" filter="url(#shadow)"/>
+    <rect x="800" y="148" width="258" height="4" rx="2" fill="#1E3A8A"/>
+
+    <rect x="818" y="170" width="32" height="24" rx="6" fill="#F1F5F9"/>
+    <text x="834" y="186" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="800" fill="#1E3A8A">03</text>
+    <text x="860" y="187" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="800" fill="#0F172A">Design</text>
+
+    <text x="818" y="217" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.2" font-weight="500" fill="#475569">Ground in shared glossary &amp; limits</text>
+
+    <!-- Output Deliverable Pill (Bottom Left) -->
+    <rect x="818" y="240" width="180" height="34" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/>
+    <text x="908.0" y="261" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.1" font-weight="700" fill="#1E293B">Design &amp; 1-Page Playback</text>
+
+    <!-- HITL Human Icon Badge (Bottom Right) -->
+    
+    <rect x="1008" y="240" width="32" height="34" rx="8" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.2"/>
+    <circle cx="1024" cy="252" r="4.2" fill="#B45309"/>
+    <path d="M 1017 265.5 C 1017 259.5, 1031 259.5, 1031 265.5 Z" fill="#B45309"/>
+    
+  </g>
+
+
+  
+  <g>
+    <rect x="1172" y="148" width="258" height="144" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" filter="url(#shadow)"/>
+    <rect x="1172" y="148" width="258" height="4" rx="2" fill="#1E3A8A"/>
+
+    <rect x="1190" y="170" width="32" height="24" rx="6" fill="#F1F5F9"/>
+    <text x="1206" y="186" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="800" fill="#1E3A8A">04</text>
+    <text x="1232" y="187" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="800" fill="#0F172A">Build</text>
+
+    <text x="1190" y="217" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.2" font-weight="500" fill="#475569">Compile all 4 cloud layers in seconds</text>
+
+    <!-- Output Deliverable Pill (Bottom Left) -->
+    <rect x="1190" y="240" width="180" height="34" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/>
+    <text x="1280.0" y="261" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.1" font-weight="700" fill="#1E293B">Compiled Pipelines &amp; BI</text>
+
+    <!-- HITL Human Icon Badge (Bottom Right) -->
+    
+    <rect x="1380" y="240" width="32" height="34" rx="8" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.2"/>
+    <circle cx="1396" cy="252" r="4.2" fill="#B45309"/>
+    <path d="M 1389 265.5 C 1389 259.5, 1403 259.5, 1403 265.5 Z" fill="#B45309"/>
+    
+  </g>
+
+
+  <!-- Bottom Row: 06 Monitor & Evolve (left) and 05 Accept (right) -->
+  
+  <g>
+    <rect x="428" y="366" width="320" height="144" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" filter="url(#shadow)"/>
+    <rect x="428" y="366" width="320" height="4" rx="2" fill="#059669"/>
+
+    <rect x="446" y="388" width="32" height="24" rx="6" fill="#F1F5F9"/>
+    <text x="462" y="404" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="800" fill="#059669">06</text>
+    <text x="488" y="405" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="800" fill="#0F172A">Monitor &amp; Evolve</text>
+
+    <text x="446" y="435" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.2" font-weight="500" fill="#475569">Watch working hours &amp; trace changes</text>
+
+    <!-- Output Deliverable Pill (Bottom Left) -->
+    <rect x="446" y="458" width="242" height="34" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/>
+    <text x="567.0" y="479" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.1" font-weight="700" fill="#1E293B">Live SLA Status &amp; Change Brief</text>
+
+    <!-- HITL Human Icon Badge (Bottom Right) -->
+    
+    <rect x="698" y="458" width="32" height="34" rx="8" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.2"/>
+    <circle cx="714" cy="470" r="4.2" fill="#B45309"/>
+    <path d="M 707 483.5 C 707 477.5, 721 477.5, 721 483.5 Z" fill="#B45309"/>
+    
+  </g>
+
+
+  
+  <g>
+    <rect x="1110" y="366" width="320" height="144" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" filter="url(#shadow)"/>
+    <rect x="1110" y="366" width="320" height="4" rx="2" fill="#0F766E"/>
+
+    <rect x="1128" y="388" width="32" height="24" rx="6" fill="#F1F5F9"/>
+    <text x="1144" y="404" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="800" fill="#0F766E">05</text>
+    <text x="1170" y="405" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="800" fill="#0F172A">Accept</text>
+
+    <text x="1128" y="435" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.2" font-weight="500" fill="#475569">Verify live data &amp; reconcile ledger</text>
+
+    <!-- Output Deliverable Pill (Bottom Left) -->
+    <rect x="1128" y="458" width="242" height="34" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/>
+    <text x="1249.0" y="479" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.1" font-weight="700" fill="#1E293B">Attested Live Data Product</text>
+
+    <!-- HITL Human Icon Badge (Bottom Right) -->
+    
+    <rect x="1380" y="458" width="32" height="34" rx="8" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.2"/>
+    <circle cx="1396" cy="470" r="4.2" fill="#B45309"/>
+    <path d="M 1389 483.5 C 1389 477.5, 1403 477.5, 1403 483.5 Z" fill="#B45309"/>
+    
+  </g>
+
+
+  <!-- Clean Flow Arrows + Unboxed Gate Labels (Code above line, Action below line) -->
+  <path d="M 284 336 L 306 336 L 306 220 L 424 220" fill="none" stroke="#1E3A8A" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#arrNavy)"/>
+  
+  <g>
+    <text x="357.0" y="210.0" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="800" letter-spacing="0.06em" fill="#B45309">PORTFOLIO</text>
+    <text x="357.0" y="238.0" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.2" font-weight="600" fill="#475569">Value &amp; Ease</text>
+  </g>
+
+
+  <line x1="686" y1="220" x2="796" y2="220" stroke="#1E3A8A" stroke-width="2.4" marker-end="url(#arrNavy)"/>
+  
+  <g>
+    <text x="741.0" y="210.0" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="800" letter-spacing="0.06em" fill="#B45309">G0</text>
+    <text x="741.0" y="238.0" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.2" font-weight="600" fill="#475569">Validate Rubric</text>
+  </g>
+
+
+  <line x1="1058" y1="220" x2="1168" y2="220" stroke="#1E3A8A" stroke-width="2.4" marker-end="url(#arrNavy)"/>
+  
+  <g>
+    <text x="1113.0" y="210.0" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="800" letter-spacing="0.06em" fill="#B45309">G1</text>
+    <text x="1113.0" y="238.0" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.2" font-weight="600" fill="#475569">Verify Playback</text>
+  </g>
+
+
+  <line x1="1295" y1="292" x2="1295" y2="362" stroke="#1E3A8A" stroke-width="2.4" marker-end="url(#arrNavy)"/>
+  <text x="1310" y="323" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="800" letter-spacing="0.06em" fill="#B45309">G2–G3</text>
+  <text x="1310" y="339" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.2" font-weight="600" fill="#475569">Deterministic Build</text>
+
+  <line x1="1110" y1="438" x2="753" y2="438" stroke="#0F766E" stroke-width="2.4" marker-end="url(#arrGreen)"/>
+  
+  <g>
+    <text x="931.0" y="428.0" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="800" letter-spacing="0.06em" fill="#0F766E">G4 · PUBLISHED LIVE</text>
+    <text x="931.0" y="456.0" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.2" font-weight="600" fill="#475569">Live Checks &amp; Attestation</text>
+  </g>
+
+
+  <line x1="472" y1="366" x2="472" y2="297" stroke="#059669" stroke-width="3.2" marker-end="url(#arrGreen)"/>
+  <text x="488" y="326" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.06em" fill="#059669">VIRTUOUS LOOP</text>
+  <text x="488" y="342" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.2" font-weight="600" fill="#065F46">Amendments &#8594; Step 02</text>
+</svg>

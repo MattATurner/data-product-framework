@@ -1,0 +1,41 @@
+# Governance roles, authority bindings, and separation-of-duties rules (ADR-021).
+# Ships with empty principal/group bindings by design: populate for your organisation
+# (or sync with the DPF Control Plane Firestore `role_bindings` collection).
+
+separation_of_duties:
+  enforce: true
+  author_cannot_approve_gates:
+    - G0
+    - G1
+    - G4
+
+roles:
+  - id: portfolio_panel
+    description: Scores candidate use cases and authorises funding at the Portfolio Gate.
+    gates: [PORTFOLIO]
+  - id: business_analyst
+    description: Facilitates SME discovery and drafts plain-English BRDs (no modelling terms).
+    gates: [G0]
+  - id: business_owner
+    description: Accountable domain SME who approves the BRD (G0) and signs playback semantics (G1).
+    gates: [G0, G1]
+  - id: data_steward
+    description: Consulted on glossary definitions, sensitivity, and Knowledge Catalog stewardship.
+    gates: [G0, G1, G4]
+  - id: data_architect
+    description: Resolves TDD, methodology, grain, history, and feasibility trade-offs.
+    gates: [G1, G2]
+  - id: data_engineer
+    description: Implements source SQL bodies, reviews compiled pipelines, and runs live G4 tests.
+    gates: [G2, G3, G4]
+  - id: platform_secops
+    description: Reviews generated Terraform IAM, policy tags, sharing ports, and golden PR diffs.
+    gates: [G3]
+  - id: finance
+    description: Domain attestor for financial and General Ledger reconciliation checks at G4.
+    gates: [G4]
+  - id: merchandising
+    description: Domain attestor for product taxonomy and category alignment checks at G4.
+    gates: [G4]
+
+bindings: []

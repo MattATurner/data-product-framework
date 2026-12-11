@@ -1,0 +1,20 @@
+# Business owner approval on BRD (contract brd-signoff.v1), written by `dpf brd signoff`.
+# Bound to brd_digest: editing spec.md or brd.yaml invalidates this approval until signed again.
+product_id: customer_orders
+signed_by: sales-operations@example.com
+role: business_owner
+date: '2026-10-05'
+brd: BRD-SALES-001@1.1.0
+brd_digest: sha256:1599dd7d6b60e9d5c6e779eaa9cef17e404ea3b251232db5513e8dc3f1d285e1
+covers_requirements:
+- R-1
+- R-2
+- R-3
+- R-4
+- R-5
+- R-6
+- R-7
+- R-8
+auth_provider: cli_local
+authored_by: business-analyst@example.com
+note: Example G0 digest-bound BRD approval for reference implementation.

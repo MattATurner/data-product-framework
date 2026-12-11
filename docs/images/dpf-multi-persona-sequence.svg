@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="1105" viewBox="0 0 1480 1105">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="114%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.05"/>
+    </filter>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1E3A8A"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#B45309"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrPurple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#6D28D9"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1480" height="1105" rx="14" fill="#FAF9F6" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="34" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.11em" fill="#1E3A8A">MULTI-PERSONA DEMO SEQUENCE  ·  NON-LINEAR HANDOFFS, SEPARATION OF DUTIES &amp; IMMUTABLE AUDIT</text>
+  <text x="36" y="61" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="19.5" font-weight="800" letter-spacing="-0.02em" fill="#0F172A">Five Personas Delivering sales_performance Across Gemini Enterprise, Control Plane &amp; Antigravity</text>
+
+  <!-- 3-Plane Grouping Ribbons -->
+  <rect x="38" y="80" width="544" height="26" rx="7" fill="#EFF5FB" stroke="#BFDBFE" stroke-width="1.2"/>
+  <text x="310" y="97" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="800" letter-spacing="0.08em" fill="#1E3A8A">PLANE 1 · GEMINI ENTERPRISE (BUSINESS GLASS)</text>
+
+  <rect x="602" y="80" width="276" height="26" rx="7" fill="#FEFCE8" stroke="#FDE68A" stroke-width="1.2"/>
+  <text x="740" y="97" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="800" letter-spacing="0.08em" fill="#B45309">PLANE 2 · DESIGN &amp; CONTROL</text>
+
+  <rect x="896" y="80" width="276" height="26" rx="7" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.2"/>
+  <text x="1034" y="97" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="800" letter-spacing="0.08em" fill="#065F46">PLANE 3 · ANTIGRAVITY (ENGINEERING)</text>
+
+  <rect x="1190" y="80" width="254" height="26" rx="7" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1.2"/>
+  <text x="1317" y="97" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="800" letter-spacing="0.08em" fill="#6D28D9">PLANE 1 · GEMINI ENTERPRISE (G4)</text>
+
+  <!-- Actor Header Cards -->
+  
+  <g>
+    <rect x="46" y="114" width="248" height="62" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" filter="url(#shadow)"/>
+    <rect x="46" y="114" width="248" height="4" rx="2" fill="#1E3A8A"/>
+    <text x="170" y="142" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13.5" font-weight="800" fill="#0F172A">Alex · Business Analyst</text>
+    <text x="170" y="162" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.8" font-weight="600" fill="#475569">Use-Case &amp; BRD Facilitator</text>
+  </g>
+
+  
+  <g>
+    <rect x="326" y="114" width="248" height="62" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" filter="url(#shadow)"/>
+    <rect x="326" y="114" width="248" height="4" rx="2" fill="#1E3A8A"/>
+    <text x="450" y="142" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13.5" font-weight="800" fill="#0F172A">Sarah · Sales Ops SME</text>
+    <text x="450" y="162" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.8" font-weight="600" fill="#475569">Business Owner · Approvals</text>
+  </g>
+
+  
+  <g>
+    <rect x="612" y="114" width="256" height="62" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" filter="url(#shadow)"/>
+    <rect x="612" y="114" width="256" height="4" rx="2" fill="#B45309"/>
+    <text x="740" y="142" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13.5" font-weight="800" fill="#0F172A">DPF Control Plane</text>
+    <text x="740" y="162" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.8" font-weight="600" fill="#475569">Workflows · Firestore · BQ · Goldfish</text>
+  </g>
+
+  
+  <g>
+    <rect x="906" y="114" width="256" height="62" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" filter="url(#shadow)"/>
+    <rect x="906" y="114" width="256" height="4" rx="2" fill="#0F766E"/>
+    <text x="1034" y="142" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13.5" font-weight="800" fill="#0F172A">Priya · Data Architect</text>
+    <text x="1034" y="162" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.8" font-weight="600" fill="#475569">Antigravity · dpf CLI · MCP</text>
+  </g>
+
+  
+  <g>
+    <rect x="1200" y="114" width="234" height="62" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" filter="url(#shadow)"/>
+    <rect x="1200" y="114" width="234" height="4" rx="2" fill="#6D28D9"/>
+    <text x="1317" y="142" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13.5" font-weight="800" fill="#0F172A">David &amp; Mei · Domain</text>
+    <text x="1317" y="162" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.8" font-weight="600" fill="#475569">Finance (AT-5) &amp; Merch (AT-8)</text>
+  </g>
+
+
+  <!-- Stage Band Backgrounds (behind lifelines) -->
+  <rect x="28" y="194" width="1424" height="196" rx="10" fill="#EFF5FB" fill-opacity="0.42" stroke="#DBEAFE" stroke-width="1"/>
+  <rect x="28" y="402" width="1424" height="292" rx="10" fill="#FEFCE8" fill-opacity="0.52" stroke="#FDE68A" stroke-width="1.2"/>
+  <rect x="28" y="706" width="1424" height="94" rx="10" fill="#ECFDF5" fill-opacity="0.5" stroke="#A7F3D0" stroke-width="1"/>
+  <rect x="28" y="812" width="1424" height="222" rx="10" fill="#F5F3FF" fill-opacity="0.45" stroke="#DDD6FE" stroke-width="1.2"/>
+
+  <!-- Vertical Lifelines -->
+  <line x1="170" y1="176" x2="170" y2="1048" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <line x1="450" y1="176" x2="450" y2="1048" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <line x1="740" y1="176" x2="740" y2="1048" stroke="#D97706" stroke-width="1.6" stroke-dasharray="5 5"/>
+  <line x1="1034" y1="176" x2="1034" y2="1048" stroke="#0F766E" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <line x1="1317" y1="176" x2="1317" y2="1048" stroke="#7C3AED" stroke-width="1.5" stroke-dasharray="5 5"/>
+
+  <!-- Opaque Band Title Badges (drawn ABOVE lifelines so zero dashed lines cross text) -->
+  
+  <g>
+    <rect x="40" y="202" width="525" height="22" rx="6" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+    <text x="52" y="217" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9.8" font-weight="800" letter-spacing="0.07em" fill="#1E3A8A">STAGES 1–2 · DISCOVER &amp; DESCRIBE (GATE G0 · SEPARATION OF DUTIES: ALEX &#8800; SARAH)</text>
+  </g>
+
+  
+  <g>
+    <rect x="40" y="410" width="589" height="22" rx="6" fill="#FEF9C3" stroke="#FDE047" stroke-width="1"/>
+    <text x="52" y="425" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9.8" font-weight="800" letter-spacing="0.07em" fill="#92400E">STAGE 3 · DESIGN (GATE G1 · NON-LINEAR FEASIBILITY BOUNCE LOOP &amp; BLIND GOLDFISH PLAYBACK)</text>
+  </g>
+
+  
+  <g>
+    <rect x="40" y="714" width="595" height="22" rx="6" fill="#ECFDF5" stroke="#86EFAC" stroke-width="1"/>
+    <text x="52" y="729" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9.8" font-weight="800" letter-spacing="0.07em" fill="#065F46">STAGE 4 · DETERMINISTIC MULTI-PLANE BUILD (GATES G2–G3 · ZERO DRIFT ACROSS 4 CLOUD LAYERS)</text>
+  </g>
+
+  
+  <g>
+    <rect x="40" y="820" width="506" height="22" rx="6" fill="#F3E8FF" stroke="#D8B4FE" stroke-width="1"/>
+    <text x="52" y="835" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9.8" font-weight="800" letter-spacing="0.07em" fill="#6D28D9">STAGES 5–6 · PARALLEL DOMAIN ATTESTATIONS (GATE G4) &amp; LIVE DAY-2 CONSUMPTION</text>
+  </g>
+
+
+  <!-- Sequence Messages: Band A (Stages 1-2 / Gate G0) -->
+  
+  <g>
+    <line x1="170" y1="256" x2="734" y2="256" stroke="#1E3A8A" stroke-width="2.2" marker-end="url(#arrBlue)"/>
+    <circle cx="170" cy="256" r="3.5" fill="#1E3A8A"/>
+    <rect x="225" y="231" width="460" height="21" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="455" y="245" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.8" font-weight="700" fill="#0F172A">
+      <tspan fill="#1E3A8A" font-weight="800">1. </tspan>Draft plain-English BRD &amp; submit (brd_digest) &#8594; runs Goldfish G0
+    </text>
+  </g>
+
+  
+  <g>
+    <line x1="740" y1="302" x2="456" y2="302" stroke="#B45309" stroke-width="2.2" marker-end="url(#arrAmber)"/>
+    <circle cx="740" cy="302" r="3.5" fill="#B45309"/>
+    <rect x="407" y="277" width="376" height="21" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="595" y="291" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.8" font-weight="700" fill="#0F172A">
+      <tspan fill="#B45309" font-weight="800">2. </tspan>Open APPROVE_BRD (wi-example-001) &amp; pause workflow
+    </text>
+  </g>
+
+  
+  <g>
+    <line x1="450" y1="348" x2="734" y2="348" stroke="#1E3A8A" stroke-width="2.2" marker-end="url(#arrBlue)"/>
+    <circle cx="450" cy="348" r="3.5" fill="#1E3A8A"/>
+    <rect x="430" y="323" width="331" height="21" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="595" y="337" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.8" font-weight="700" fill="#0F172A">
+      <tspan fill="#1E3A8A" font-weight="800">3. </tspan>Confirm APPROVED (require_confirmation=True)
+    </text>
+  </g>
+
+  
+  <g>
+    <rect x="500" y="357" width="480" height="26" rx="7" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.2"/>
+    <text x="740" y="374" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.6" font-weight="700" fill="#92400E">ACID Firestore + Eventarc &#8594; BQ decision_ledger + specs/brd/signoff.yaml</text>
+  </g>
+
+
+  <!-- Sequence Messages: Band B (Stage 3 / Gate G1 + Bounce) -->
+  
+  <g>
+    <line x1="740" y1="462" x2="1028" y2="462" stroke="#B45309" stroke-width="2.2" marker-end="url(#arrAmber)"/>
+    <circle cx="740" cy="462" r="3.5" fill="#B45309"/>
+    <rect x="715" y="437" width="344" height="21" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="887" y="451" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.8" font-weight="700" fill="#0F172A">
+      <tspan fill="#B45309" font-weight="800">4. </tspan>Dispatch RESOLVE_TDD via dpf-control-plane-mcp
+    </text>
+  </g>
+
+  
+  <g>
+    <line x1="1034" y1="506" x2="746" y2="506" stroke="#0F766E" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arrTeal)"/>
+    <circle cx="1034" cy="506" r="3.5" fill="#0F766E"/>
+    <rect x="706" y="481" width="363" height="21" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="887" y="495" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.8" font-weight="700" fill="#0F172A">
+      <tspan fill="#0F766E" font-weight="800">5. </tspan>On-prem NAT blocks CDC &#8594; bounce_feasibility_to_g0
+    </text>
+  </g>
+
+  
+  <g>
+    <line x1="740" y1="550" x2="456" y2="550" stroke="#B45309" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arrAmber)"/>
+    <circle cx="740" cy="550" r="3.5" fill="#B45309"/>
+    <rect x="414" y="525" width="363" height="21" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="595" y="539" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.8" font-weight="700" fill="#0F172A">
+      <tspan fill="#B45309" font-weight="800">6. </tspan>Route RESOLVE_BOUNCE trade-off (hourly watermark)
+    </text>
+  </g>
+
+  
+  <g>
+    <line x1="450" y1="594" x2="734" y2="594" stroke="#1E3A8A" stroke-width="2.2" marker-end="url(#arrBlue)"/>
+    <circle cx="450" cy="594" r="3.5" fill="#1E3A8A"/>
+    <rect x="407" y="569" width="376" height="21" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="595" y="583" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.8" font-weight="700" fill="#0F172A">
+      <tspan fill="#1E3A8A" font-weight="800">7. </tspan>Accept hourly SLA (BRD v1.2.0) &#8594; resume Antigravity
+    </text>
+  </g>
+
+  
+  <g>
+    <line x1="1034" y1="636" x2="746" y2="636" stroke="#0F766E" stroke-width="2.2" marker-end="url(#arrTeal)"/>
+    <circle cx="1034" cy="636" r="3.5" fill="#0F766E"/>
+    <rect x="706" y="611" width="363" height="21" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="887" y="625" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.8" font-weight="700" fill="#0F172A">
+      <tspan fill="#0F766E" font-weight="800">8. </tspan>submit_tdd_for_playback &#8594; blind Goldfish G1 check
+    </text>
+  </g>
+
+  
+  <g>
+    <line x1="450" y1="678" x2="734" y2="678" stroke="#1E3A8A" stroke-width="2.2" marker-end="url(#arrBlue)"/>
+    <circle cx="450" cy="678" r="3.5" fill="#1E3A8A"/>
+    <rect x="332" y="653" width="466" height="21" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="565" y="667" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.8" font-weight="700" fill="#0F172A">
+      <tspan fill="#1E3A8A" font-weight="800">9. </tspan>Confirm G1 Playback APPROVED (semantic_digest) &#8594; tdd/signoff.yaml
+    </text>
+  </g>
+
+
+  <!-- Sequence Messages: Band C (Stage 4 / Gates G2-G3) -->
+  
+  <g>
+    <line x1="740" y1="758" x2="1028" y2="758" stroke="#0F766E" stroke-width="2.2" marker-end="url(#arrTeal)"/>
+    <circle cx="740" cy="758" r="3.5" fill="#0F766E"/>
+    <rect x="664" y="733" width="447" height="21" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="887" y="747" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.8" font-weight="700" fill="#0F172A">
+      <tspan fill="#0F766E" font-weight="800">10. </tspan>Unlock G2–G3 &#8594; dpf generate (SQL, Terraform, LookML, Catalog)
+    </text>
+  </g>
+
+  
+  <g>
+    <rect x="801" y="767" width="466" height="26" rx="7" fill="#D1FAE5" stroke="#10B981" stroke-width="1.2"/>
+    <text x="1034" y="784" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.6" font-weight="700" fill="#065F46">Peer Golden PR Review &#8594; Deploy BigQuery &amp; Looker &#8594; 41/41 live SQL tests pass</text>
+  </g>
+
+
+  <!-- Sequence Messages: Band D (Stages 5-6 / Parallel G4 & Day-2) -->
+  
+  <g>
+    <line x1="1034" y1="872" x2="746" y2="872" stroke="#0F766E" stroke-width="2.2" marker-end="url(#arrTeal)"/>
+    <circle cx="1034" cy="872" r="3.5" fill="#0F766E"/>
+    <rect x="738" y="847" width="298" height="21" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="887" y="861" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.8" font-weight="700" fill="#0F172A">
+      <tspan fill="#0F766E" font-weight="800">11. </tspan>request_g4_attestations (build_digest)
+    </text>
+  </g>
+
+  
+  <g>
+    <line x1="740" y1="918" x2="1311" y2="918" stroke="#6D28D9" stroke-width="2.2" marker-end="url(#arrPurple)"/>
+    <circle cx="740" cy="918" r="3.5" fill="#6D28D9"/>
+    <rect x="805" y="893" width="447" height="21" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="1028" y="907" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.8" font-weight="700" fill="#0F172A">
+      <tspan fill="#6D28D9" font-weight="800">12. </tspan>Parallel G4 fan-out: David (Finance AT-5) || Mei (Merch AT-8)
+    </text>
+  </g>
+
+  
+  <g>
+    <line x1="1317" y1="964" x2="746" y2="964" stroke="#6D28D9" stroke-width="2.2" marker-end="url(#arrPurple)"/>
+    <circle cx="1317" cy="964" r="3.5" fill="#6D28D9"/>
+    <rect x="818" y="939" width="421" height="21" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="1028" y="953" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.8" font-weight="700" fill="#0F172A">
+      <tspan fill="#6D28D9" font-weight="800">13. </tspan>Both confirm ATTESTED &#8594; evidence/attest-*.json + G4 GREEN
+    </text>
+  </g>
+
+  
+  <g>
+    <line x1="1034" y1="1012" x2="456" y2="1012" stroke="#059669" stroke-width="2.2" marker-end="url(#arrGreen)"/>
+    <circle cx="1034" cy="1012" r="3.5" fill="#059669"/>
+    <rect x="480" y="987" width="524" height="21" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="742" y="1001" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.8" font-weight="700" fill="#0F172A">
+      <tspan fill="#059669" font-weight="800">14. </tspan>Publish Catalog + Day-2 Data Agent &#8594; Sarah queries live sales_performance
+    </text>
+  </g>
+
+
+  <!-- Actor Footer Pills -->
+  
+  <g>
+    <rect x="60" y="1052" width="220" height="32" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <rect x="60" y="1052" width="4" height="32" rx="2" fill="#1E3A8A"/>
+    <text x="172" y="1072" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2" font-weight="700" fill="#1E293B">Alex · Business Analyst</text>
+  </g>
+
+  
+  <g>
+    <rect x="340" y="1052" width="220" height="32" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <rect x="340" y="1052" width="4" height="32" rx="2" fill="#1E3A8A"/>
+    <text x="452" y="1072" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2" font-weight="700" fill="#1E293B">Sarah · Sales Ops SME</text>
+  </g>
+
+  
+  <g>
+    <rect x="624" y="1052" width="232" height="32" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <rect x="624" y="1052" width="4" height="32" rx="2" fill="#B45309"/>
+    <text x="742" y="1072" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2" font-weight="700" fill="#1E293B">DPF Control Plane</text>
+  </g>
+
+  
+  <g>
+    <rect x="922" y="1052" width="224" height="32" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <rect x="922" y="1052" width="4" height="32" rx="2" fill="#0F766E"/>
+    <text x="1036" y="1072" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2" font-weight="700" fill="#1E293B">Priya · Data Architect</text>
+  </g>
+
+  
+  <g>
+    <rect x="1207" y="1052" width="220" height="32" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <rect x="1207" y="1052" width="4" height="32" rx="2" fill="#6D28D9"/>
+    <text x="1319" y="1072" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.2" font-weight="700" fill="#1E293B">David &amp; Mei · Domain</text>
+  </g>
+
+</svg>

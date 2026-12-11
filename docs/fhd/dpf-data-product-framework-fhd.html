@@ -1,0 +1,2046 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DPF — Data Product Framework: Functional Hierarchy Diagram</title>
+  <meta name="description" content="3-Plane Specification-Driven Delivery: Gemini Enterprise, Serverless Control Plane &amp; Antigravity — Interactive Functional Decomposition (DPF-00) with node-level functional specifications, CRUD entity matrices, and AI agent details."/>
+  <meta name="keywords" content="Functional Decomposition, FHD, DPF, Data Product Framework, Gemini Enterprise, Control Plane, Antigravity, BigQuery, Knowledge Catalog, Dataform, Looker, Gemini Platform, Cloud Workflows, Cloud Firestore"/>
+  <meta name="author" content="Matt Turner"/>
+  <style>
+    :root {
+      --bg: #F1F5F9;
+      --surface: #FFFFFF;
+      --surface-alt: #F8FAFC;
+      --border: #CBD5E1;
+      --border-subtle: #E2E8F0;
+      --text: #0F172A;
+      --muted: #475569;
+      --subtle: #64748B;
+      --accent: #1A73E8;
+      --accent-soft: #E8F0FE;
+      --shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+    html[data-theme="dark"] {
+      --bg: #0B1120;
+      --surface: #111827;
+      --surface-alt: #1E293B;
+      --border: #334155;
+      --border-subtle: #1E293B;
+      --text: #F8FAFC;
+      --muted: #CBD5E1;
+      --subtle: #94A3B8;
+      --accent: #38BDF8;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: 'Inter', 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    /* Header Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px 18px;
+      box-shadow: var(--shadow);
+    }
+    .title-block h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .title-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      background: #0F172A;
+      color: #38BDF8;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .title-block p {
+      margin: 3px 0 0 0;
+      font-size: 12px;
+      color: var(--subtle);
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .controls label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .controls select, .controls input, .controls button {
+      font-size: 12px;
+      font-family: inherit;
+      padding: 6px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .controls input {
+      cursor: text;
+      width: 160px;
+    }
+    .controls button:hover {
+      border-color: var(--accent);
+    }
+    /* Subbar: Breadcrumbs + Node Type Legend Filter */
+    .subbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 8px 14px;
+    }
+    .breadcrumbs {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 12px;
+    }
+    .crumb {
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+    }
+    .crumb.active {
+      background: #0F172A;
+      color: #38BDF8;
+      border-color: #0F172A;
+    }
+    .type-filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .type-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .type-chip.active {
+      background: var(--text);
+      color: var(--surface);
+      border-color: var(--text);
+    }
+    .type-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    /* Main Workspace Split Grid: Left Diagram Canvas + Right Detail Card */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 410px;
+      gap: 14px;
+      align-items: start;
+      flex: 1;
+    }
+    .workspace-grid.card-hidden {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .workspace-grid.card-hidden .detail-card {
+      display: none;
+    }
+    @media (max-width: 1100px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .canvas-shell {
+        position: relative !important;
+        top: 0 !important;
+      }
+    }
+    .canvas-shell {
+      position: sticky;
+      top: 16px;
+      min-width: 0;
+    }
+    .zoom-hud {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      z-index: 20;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 4px 7px;
+      border-radius: 999px;
+      background: var(--surface);
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      font-size: 11.5px;
+      user-select: none;
+    }
+    .zoom-hud.hidden {
+      display: none;
+    }
+    .zoom-hud button {
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      min-width: 26px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+      line-height: 1.2;
+      transition: all 0.12s ease;
+    }
+    .zoom-hud button:hover {
+      background: var(--surface-alt);
+      border-color: var(--border);
+      color: var(--accent);
+    }
+    .zoom-hud button.active {
+      background: #1A73E8;
+      color: #FFFFFF;
+      border-color: #1A73E8;
+    }
+    .zoom-pct {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      min-width: 44px;
+      text-align: center;
+      color: var(--text);
+      cursor: pointer;
+      padding: 2px 4px;
+      border-radius: 5px;
+    }
+    .zoom-pct:hover {
+      background: var(--surface-alt);
+      color: var(--accent);
+    }
+    .zoom-sep {
+      width: 1px;
+      height: 15px;
+      background: var(--border);
+      margin: 0 2px;
+    }
+    .zoom-hint {
+      font-size: 10.5px;
+      color: var(--subtle);
+      padding: 0 5px 0 3px;
+      white-space: nowrap;
+    }
+    @media (max-width: 760px) {
+      .zoom-hint { display: none; }
+    }
+    .controls button.btn-active-pill {
+      background: #1A73E8;
+      color: #FFFFFF;
+      border-color: #1A73E8;
+      font-weight: 600;
+    }
+    .btn-card-close {
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--subtle);
+      cursor: pointer;
+    }
+    .btn-card-close:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .floating-show-card {
+      display: none;
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      z-index: 20;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #1A73E8;
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+    }
+    .floating-show-card:hover {
+      background: #1A73E8;
+      color: #FFFFFF;
+    }
+    .workspace-grid.card-hidden .floating-show-card {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .workspace-grid.card-hidden .matrix-summary-bar {
+      padding-right: 235px;
+    }
+    .matrix-summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding: 8px 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    .matrix-table th {
+      text-align: left;
+      padding: 9px 10px;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--subtle);
+      background: var(--surface-alt);
+      border-bottom: 2px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+    .matrix-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: top;
+      color: var(--text);
+    }
+    .matrix-table tr.matrix-row {
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+    .matrix-table tr.matrix-row:hover {
+      background: var(--surface-alt);
+    }
+    .matrix-table tr.matrix-row.selected {
+      background: rgba(37, 99, 235, 0.08);
+    }
+    .ds-mini-pill {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+      margin: 0 4px 3px 0;
+    }
+    [data-theme="dark"] .ds-mini-pill {
+      background: #1E3A8A;
+      color: #BFDBFE;
+      border-color: #2563EB;
+    }
+    .canvas-wrap {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 48px 14px 14px 14px;
+      overflow: auto;
+      overscroll-behavior: contain;
+      box-shadow: var(--shadow);
+      min-height: 520px;
+      max-height: calc(100vh - 32px);
+      cursor: grab;
+    }
+    .canvas-wrap.is-matrix {
+      padding: 14px;
+      cursor: default;
+    }
+    .canvas-wrap.is-panning {
+      cursor: grabbing;
+      user-select: none;
+    }
+    .canvas-wrap::-webkit-scrollbar,
+    .detail-card::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    .canvas-wrap::-webkit-scrollbar-track,
+    .detail-card::-webkit-scrollbar-track {
+      background: var(--surface-alt);
+      border-radius: 8px;
+    }
+    .canvas-wrap::-webkit-scrollbar-thumb,
+    .detail-card::-webkit-scrollbar-thumb {
+      background: #94A3B8;
+      border-radius: 8px;
+      border: 2px solid var(--surface-alt);
+    }
+    [data-theme="dark"] .canvas-wrap::-webkit-scrollbar-thumb,
+    [data-theme="dark"] .detail-card::-webkit-scrollbar-thumb {
+      background: #475569;
+    }
+    .canvas-wrap::-webkit-scrollbar-thumb:hover,
+    .detail-card::-webkit-scrollbar-thumb:hover {
+      background: #64748B;
+    }
+    svg {
+      display: block;
+      margin: 0 auto;
+      max-width: none;
+      flex-shrink: 0;
+    }
+    .fd-node-group {
+      cursor: pointer;
+      transition: opacity 0.18s ease;
+    }
+    .fd-node-group.dimmed {
+      opacity: 0.22;
+    }
+    .fd-node-group:hover rect.main-box {
+      stroke: #1A73E8;
+      stroke-width: 2.25px;
+    }
+    .fd-node-group.selected rect.main-box {
+      stroke: #2563EB;
+      stroke-width: 2.75px;
+      filter: drop-shadow(0 0 6px rgba(37, 99, 235, 0.32));
+    }
+    /* Right-Hand Functional Detail Card */
+    .detail-card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 16px;
+      max-height: calc(100vh - 32px);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .detail-header {
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 12px;
+    }
+    .detail-badges {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .uid-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: #0F172A;
+      color: #38BDF8;
+    }
+    .ntype-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .detail-title {
+      margin: 0 0 4px 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .detail-Path {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--subtle);
+    }
+    .detail-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .btn-primary, .btn-secondary {
+      flex: 1;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      text-align: center;
+      border: 1px solid transparent;
+    }
+    .btn-primary {
+      background: #1A73E8;
+      color: #FFFFFF;
+    }
+    .btn-primary:hover {
+      background: #1557B0;
+    }
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover {
+      border-color: var(--accent);
+    }
+    .detail-section {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .detail-section h3 {
+      margin: 0;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--subtle);
+    }
+    .detail-section p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text);
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 10px;
+    }
+    .meta-item span {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--subtle);
+      text-transform: uppercase;
+    }
+    .meta-item strong {
+      font-size: 12px;
+      color: var(--text);
+    }
+    .detail-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--text);
+    }
+    .detail-list li {
+      margin-bottom: 4px;
+    }
+    /* CRUD Table Matrix */
+    .crud-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .crud-table th, .crud-table td {
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--border-subtle);
+      text-align: left;
+    }
+    .crud-table th {
+      background: var(--surface-alt);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      color: var(--subtle);
+    }
+    .crud-op {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      line-height: 20px;
+      text-align: center;
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      margin-right: 3px;
+    }
+    .crud-op.on-C { background: #D1FAE5; color: #065F46; }
+    .crud-op.on-R { background: #DBEAFE; color: #1E40AF; }
+    .crud-op.on-U { background: #FEF3C7; color: #92400E; }
+    .crud-op.on-D { background: #FEE2E2; color: #991B1B; }
+    .crud-op.off { background: var(--surface-alt); color: var(--subtle); opacity: 0.4; }
+    /* Agent Spec Box */
+    .agent-box {
+      background: var(--surface-alt);
+      border-left: 3px solid #7C3AED;
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .skill-pill {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      background: #EDE9FE;
+      color: #5B21B6;
+      padding: 2px 7px;
+      border-radius: 4px;
+      margin: 2px 4px 2px 0;
+    }
+    .child-pill-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .child-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-alt);
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .child-item:hover {
+      border-color: var(--accent);
+    }
+    .atomic-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      line-height: 1.45;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-alt);
+    }
+    .atomic-banner.is-atomic {
+      border-left: 3px solid #F59E0B;
+      background: rgba(245, 158, 11, 0.08);
+    }
+    .atomic-banner.is-composite {
+      border-left: 3px solid #3B82F6;
+    }
+    .atomic-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .ds-bar {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 8px 14px;
+    }
+    .ds-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .ds-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .ds-chip.active {
+      background: #0F172A;
+      color: #F8FAFC;
+      border-color: #0F172A;
+    }
+    .ds-row-box {
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid #2563EB;
+      border-radius: 7px;
+      padding: 8px 10px;
+      background: var(--surface-alt);
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      margin-bottom: 6px;
+    }
+    .impl-box {
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid #2563EB;
+      border-radius: 9px;
+      padding: 10px 12px;
+      background: var(--surface-alt);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .impl-summary {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--text);
+    }
+    .impl-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+    .impl-cell {
+      padding: 7px 9px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      font-size: 11.5px;
+      line-height: 1.4;
+    }
+    .impl-cell span {
+      display: block;
+      font-size: 9.8px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--subtle);
+      margin-bottom: 2px;
+    }
+    .impl-cell strong {
+      color: var(--text);
+      font-weight: 600;
+      word-break: break-word;
+    }
+    .impl-cmd {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 7px 10px;
+      border-radius: 6px;
+      background: #0F172A;
+      color: #E2E8F0;
+      border: 1px solid #334155;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Header Toolbar -->
+  <div class="toolbar">
+    <div class="title-block">
+      <h1>
+        <span class="title-pill">DPF-00</span>
+        <span id="hdr-title">Data Product Framework</span>
+      </h1>
+      <p>3-Plane Specification-Driven Delivery: Gemini Enterprise, Serverless Control Plane &amp; Antigravity</p>
+    </div>
+    <div class="controls">
+      <input type="text" id="inp-search" placeholder="Search UID, terraform, cli..."/>
+      <label for="sel-lens">Color Lens:</label>
+      <select id="sel-lens">
+        <option value="type">Architecture Node Type</option>
+        <option value="impl">Implementation (How It's Built)</option>
+      </select>
+      <label for="sel-root">Start Node:</label>
+      <select id="sel-root"></select>
+      <label for="sel-depth">Depth:</label>
+      <select id="sel-depth">
+        <option value="99">All Levels</option>
+        <option value="1">1 Level Down</option>
+        <option value="2">2 Levels Down</option>
+        <option value="3">3 Levels Down</option>
+      </select>
+      <button id="btn-collapse-sub" title="Collapse Level-2+ subtrees (−)">− Collapse</button>
+      <button id="btn-expand-all" title="Expand all nodes (+)">+ Expand All</button>
+      <label for="sel-layout">Layout:</label>
+      <select id="sel-layout">
+        <option value="pillar">Hybrid Pillar Tree</option>
+        <option value="tree">Classic Org-Chart Tree</option>
+        <option value="matrix">Process ↔ Dataset Matrix</option>
+      </select>
+      <button id="btn-matrix" title="Toggle Process-to-Dataset Matrix Table (Shortcut: M)">Matrix (M)</button>
+      <button id="btn-toggle-card" title="Hide or Show Right-Hand Specification Card (Shortcut: D)">Hide Card (D)</button>
+      <button id="btn-reset" title="Reset to Top-Level Capability Root">Reset Root</button>
+      <button id="btn-theme" title="Toggle Light/Dark Mode (Shortcut: T)">Theme (T)</button>
+    </div>
+  </div>
+
+  <!-- Subbar: Breadcrumbs + Node Type Legend Filter -->
+  <div class="subbar">
+    <div class="breadcrumbs" id="crumb-bar"></div>
+    <div class="type-filters" id="type-filter-bar"></div>
+  </div>
+
+  <!-- Optional Dataset Overlay Filter Bar -->
+  <div class="ds-bar" id="ds-bar">
+    <div class="ds-bar-left" id="ds-filter-bar"></div>
+  </div>
+
+  <!-- Split Workspace: Left Interactive FHD Canvas + Right Functional Specification Card -->
+  <div class="workspace-grid" id="workspace-grid">
+    <div class="canvas-shell">
+      <div class="zoom-hud" id="zoom-hud" role="toolbar" aria-label="Diagram Zoom Controls">
+        <button type="button" id="btn-zoom-out" title="Zoom Out Diagram (Shortcut: −)">−</button>
+        <span class="zoom-pct" id="zoom-pct-label" title="Current diagram scale — click to toggle Fit vs 100%">100%</span>
+        <button type="button" id="btn-zoom-in" title="Zoom In Diagram (Shortcut: +)">+</button>
+        <span class="zoom-sep"></span>
+        <button type="button" id="btn-zoom-fit" class="active" title="Fit diagram width to left pane (Shortcut: 0)">Fit</button>
+        <button type="button" id="btn-zoom-100" title="100% actual readable size with scroll/pan (Shortcut: 1)">100%</button>
+        <span class="zoom-hint" title="Pinch or hold Ctrl/Cmd + Scroll over diagram to zoom; drag background to pan">Ctrl+Scroll / Drag</span>
+      </div>
+      <button id="btn-floating-show-card" class="floating-show-card" onclick="toggleDetailCard(true)" title="Show Right-Hand Specification Card (Shortcut: D)"></button>
+      <div class="canvas-wrap" id="svg-container"></div>
+    </div>
+    <aside class="detail-card" id="detail-panel"></aside>
+  </div>
+
+<script>
+const TREE_DATA = {"acronym": "DPF", "capability_name": "Data Product Framework", "subtitle": "3-Plane Specification-Driven Delivery: Gemini Enterprise, Serverless Control Plane & Antigravity", "tags": ["Functional Decomposition", "FHD", "DPF", "Data Product Framework", "Gemini Enterprise", "Control Plane", "Antigravity", "BigQuery", "Knowledge Catalog", "Dataform", "Looker", "Gemini Platform", "Cloud Workflows", "Cloud Firestore"], "root": {"uid": "DPF-00", "label": "Data Product Framework", "node_type": "capability", "description": "Delivers governed enterprise data products across 3 operating planes and 6 human-gated stages.", "details": {"purpose": "End-to-end delivery framework pairing Gemini Enterprise (business glass for Discover, Describe, Approvals, and Day-2 Consumption), a Serverless Control Plane spine (Cloud Workflows, Cloud Firestore Native, BigQuery Decision Ledger, Eventarc, and Approval Workbench per ADR-021), and Antigravity (engineering factory compiling deterministic Dataform/dbt, Terraform, LookML, and Knowledge Catalog artefacts) with symbiotic Agentic Data Governance (ADG-00).", "owner": "Data Platform & Domain Product Engineering", "status": "Production-Verified Reference Implementation (ADR-021 Live)", "sla": "Offline Gates G0-G3 < 10s · ACID Multi-Role Approvals · Byte-Identical Builds", "platform_service": "Gemini Enterprise, Cloud Workflows, Firestore, BigQuery, Dataform, Looker, Knowledge Catalog & Gemini Platform", "inputs": ["Candidate use-case briefs and plain-English Business Requirement Documents (BRDs) authored in Gemini Enterprise", "Organisational context registries (glossary.yaml, source_systems.yaml, foundations.yaml, roles.yaml, platform-defaults.yaml)", "Concise authored SQL bodies, Antigravity engineering handoffs via MCP, and runtime AGF governance feedback events"], "outputs": ["Deterministic Dataform or dbt projects, Terraform IAM/masking modules, and governed LookML Explores & Dashboards", "ACID Who/What/Where/When decision records in Firestore & BigQuery plus signed Git YAML (brd-signoff.v1, signoff.v1, test-evidence.v1)", "BigQuery Knowledge Catalog registrations (7 ADG-00 aspects) and Day-2 Conversational Data Agents in Gemini Enterprise"], "business_rules": ["3-Plane Operating Boundary (ADR-021): Business roles interact through Gemini Enterprise and the Approval Workbench; engineers build in Antigravity; the Serverless Control Plane owns durable handoffs and the immutable Decision Ledger.", "Plain-English & SoD Boundary (Gate G0): BRDs contain zero modelling jargon and require verified business owner sign-off (author != approver) bound to canonical brd_digest.", "Signed Semantics Invariant (Gate G1): Any change to grain, history, or metric definitions invalidates signoff.yaml until re-signed.", "Deterministic Multi-Plane Build (Gate G3): Building the same manifest twice produces byte-identical SQL, Terraform, LookML, and Catalog artefacts."], "delivery_unit": "Composite Capability / Framework (6 chronological lifecycle pillars + Control Plane & Audit spine)", "implementation": {"mode": "multi_stack", "summary": "Combines a zero-daemon Python compiler (dpf CLI & Antigravity skills) with a live serverless Control Plane (Cloud Run, Cloud Workflows, Firestore Native, Eventarc, BigQuery) and 3 registered Gemini Enterprise A2A agents.", "provisioned_via": "dpf init <workspace> + Terraform generated modules + dpf-control-plane Cloud Run/Workflows", "runtime": "Gemini Enterprise A2A, Cloud Run, Cloud Workflows, Firestore, BigQuery, Dataform/dbt & Looker", "trigger": "Gemini Enterprise Chat · Antigravity MCP · Cloud Workflows · Pull Request CI · Scheduled Monitor", "entrypoint": "dpf/cli.py · framework/skills/ · dpf-control-plane/src/dpf_control_plane/", "command": "dpf check --all --gate G3 && dpf eval"}}, "children": [{"uid": "DPF-01", "label": "1. Discover & Prioritise", "node_type": "capability", "description": "Evaluates candidate business ideas and ranks Value vs Ease before engineering starts.", "details": {"purpose": "Stage 1 inception pillar ensuring teams invest engineering capacity only in concrete, business-sponsored use cases reviewed in Gemini Enterprise and scored fairly by the portfolio panel.", "owner": "Business Sponsor & Data Portfolio Panel", "status": "Implemented & Live in Gemini Enterprise", "sla": "Single-Session Portfolio Scoring", "platform_service": "Gemini Enterprise (DPF Use-Case Readiness A2A Agent) & DPF Scoring Rubric", "inputs": ["Two-page candidate use-case submission (1-use-case.pdf, YAML, or Gemini Enterprise conversation)"], "outputs": ["Readiness assessment report, 11-criterion scorecard, and APPROVE_USE_CASE portfolio gate decision"], "business_rules": ["Candidate submissions must state the commercial decision, measurable value, and believed sources in plain language.", "Readiness review assesses completeness without pre-scoring; the human portfolio panel owns final scoring and funding."], "delivery_unit": "Composite Stage Pillar (3 sub-modules)", "implementation": {"mode": "multi_stack", "summary": "Combines a live Gemini Enterprise A2A readiness agent with the 11-criterion scoring rubric and Control Plane portfolio gate routing.", "provisioned_via": "dpf-control-plane/agents/use_case_readiness + framework/templates/define/ & .agents/skills/assess-use-case/", "runtime": "Gemini Enterprise A2A Agent + Cloud Run Control Plane + Scorecard Forms", "trigger": "New Use-Case Submission in Gemini Enterprise or CLI", "entrypoint": "dpf-control-plane/src/dpf_control_plane/agents/use_case_readiness/agent.py · .agents/skills/assess-use-case/", "command": "python3 framework/templates/src/render.py"}}, "children": [{"uid": "DPF-01-01", "label": "Use-Case Readiness Agent", "node_type": "agent", "description": "Reviews candidate submissions in Gemini Enterprise against the 11-criterion rubric.", "is_atomic": true, "details": {"purpose": "Live Gemini Enterprise A2A agent (and local skill) that checks every section of a candidate use case for specificity, plain business language, and honest unknowns, then routes ready briefs into the Control Plane APPROVE_USE_CASE queue.", "owner": "Data Product Portfolio Lead", "status": "Live & ENABLED in Gemini Enterprise", "sla": "< 2m Automated Readiness Check", "platform_service": "Gemini Enterprise A2A Agent on Gemini Platform (dpf-control-plane-api)", "inputs": ["Candidate use-case answers or 1-use-case.pdf / YAML", "framework/templates/scoring.yaml 11-criterion rubric"], "outputs": ["Structured readiness verdict, gap questions, and Control Plane APPROVE_USE_CASE work item"], "business_rules": ["Never rewrites, invents answers, or assigns numeric scores on behalf of the human scoring panel."], "implementation": {"mode": "adk_agent", "summary": "ADK agent served over A2A v0.3/v1.0 from Cloud Run and registered in Gemini Enterprise (DPF Use-Case Readiness).", "provisioned_via": "dpf-control-plane/scripts/publish_gemini_enterprise.sh · .agents/skills/assess-use-case/", "runtime": "Gemini Platform (gemini-3-flash-preview) via Cloud Run A2A", "trigger": "Business Sponsor chat in Gemini Enterprise", "entrypoint": "dpf-control-plane/src/dpf_control_plane/agents/use_case_readiness/agent.py", "command": "curl -sS https://<YOUR_CONTROL_PLANE_API_URL>/a2a/use_case_readiness/.well-known/agent-card.json"}, "agent_config": {"model": "gemini-3-flash-preview", "hitl_mode": "Advisory Pre-Gate Review -> Portfolio Gate Submission", "skills": ["assess-use-case", "check_use_case_completeness", "submit_to_portfolio_gate"]}}, "children": []}, {"uid": "DPF-01-02", "label": "11-Criterion Scoring Engine", "node_type": "business_function", "description": "Calculates weighted Value (3.05) and Ease (3.33) scores across eleven portfolio criteria.", "is_atomic": true, "details": {"purpose": "Deterministic weighting rubric across Value (decision impact, strategic alignment, breadth) and Ease (source readiness, definition clarity, sponsorship).", "owner": "Data Portfolio Office", "status": "Implemented in DPF v0.4", "sla": "Deterministic Instant Calculation", "platform_service": "DPF Scoring Specification (framework/templates/scoring.yaml)", "inputs": ["Panel criterion scores (1-5 scale) across 11 dimensions"], "outputs": ["Weighted Value score, Ease score, total points (/170), and quadrant placement"], "business_rules": ["Weights and anchors are version-controlled in framework/templates/scoring.yaml so all domains are scored on identical terms."], "implementation": {"mode": "cli_batch", "summary": "Declarative YAML rubric rendered into interactive fillable scorecards.", "provisioned_via": "framework/templates/scoring.yaml", "runtime": "Python Template Builder & Scorecard Forms", "trigger": "Prioritisation Panel Session", "entrypoint": "framework/templates/scoring.yaml", "command": "python3 framework/templates/src/render.py"}}, "children": []}, {"uid": "DPF-01-03", "label": "Portfolio Gate Workbench", "node_type": "ui_workbench", "description": "Presents Quick Win vs Strategic Bet matrix for recorded portfolio panel sign-off.", "is_atomic": true, "details": {"purpose": "Human-in-the-loop portfolio gate where leadership compares scored candidates and records funding approval in the Control Plane Decision Ledger to unlock Stage 2 (Describe).", "owner": "Executive Sponsor & Domain Leads", "status": "Implemented in DPF v0.4", "sla": "Portfolio Cadence Gate", "platform_service": "Control Plane Approval Workbench & Fillable Portfolio Matrix (2-scorecard.pdf & 3-prioritisation.pdf)", "inputs": ["Scored candidate use cases and APPROVE_USE_CASE work item"], "outputs": ["Approved UC-<DOMAIN>-<NNN> charter recorded in Firestore & authorised for Step 2 (Describe)"], "business_rules": ["No engineering design or pipeline work starts without Portfolio Gate selection or explicit prototype fast-path status."], "implementation": {"mode": "chat_ui", "summary": "Fillable PDF scorecard and 2x2 matrix paired with Control Plane portfolio approval recording.", "provisioned_via": "framework/templates/define/ · dpf-control-plane/src/dpf_control_plane/api/static/workbench.html", "runtime": "Gemini Enterprise / Approval Workbench UI", "trigger": "Scheduled or Ad-Hoc Portfolio Gate", "entrypoint": "framework/templates/define/", "command": "ls framework/templates/define/"}}, "children": []}]}, {"uid": "DPF-02", "label": "2. Describe (Gate G0)", "node_type": "capability", "description": "Captures plain-English business requirements, enforces SoD, and hashes G0 sign-off.", "details": {"purpose": "Stage 2 pillar turning a funded use case into an unambiguous, jargon-free Business Requirement Document (BRD) drafted in Gemini Enterprise and cryptographically signed by a verified business owner at Gate G0.", "owner": "Business Owner & Business Analyst", "status": "Implemented & Live in Gemini Enterprise (ADR-021)", "sla": "Gate G0 Validation < 1s · Digest-Bound SME Sign-Off", "platform_service": "Gemini Enterprise (DPF BRD Facilitator), Control Plane & DPF CLI (dpf brd validate)", "inputs": ["Approved use case, registry/glossary.yaml, registry/brd-rubric.yaml, registry/brd-vocabulary.yaml, and registry/roles.yaml"], "outputs": ["Approved brd/spec.md, brd.yaml, and digest-bound brd/signoff.yaml (brd-signoff.v1) passing Gate G0"], "business_rules": ["All 11 rubric groups (A-K) must be answered or explicitly deferred.", "Modelling and cloud terms (fact table, SCD, partition, BigQuery) fail Gate G0 immediately.", "Separation of Duties (ADR-021): The BRD author cannot self-approve their own BRD; a verified business_owner signs canonical brd_digest."], "delivery_unit": "Composite Stage Pillar (5 sub-modules)", "implementation": {"mode": "multi_stack", "summary": "Pairs the live Gemini Enterprise BRD Facilitator agent and sandbox importer with deterministic Gate G0 rubric, anti-jargon, SoD, and SHA-256 brd_digest validation.", "provisioned_via": "dpf-control-plane/agents/brd_facilitator + dpf/brd.py + framework/contracts/brd-signoff.v1.schema.json", "runtime": "Gemini Enterprise A2A + Control Plane + Python CLI", "trigger": "Gemini Enterprise BRD session · dpf brd validate / dpf brd signoff", "entrypoint": "dpf/brd.py · dpf-control-plane/src/dpf_control_plane/agents/brd_facilitator/agent.py", "command": "dpf check --all --gate describe"}}, "children": [{"uid": "DPF-02-01", "label": "Plain-English BRD Facilitator", "node_type": "agent", "description": "Interviews business SMEs in Gemini Enterprise with zero SQL or schema tool access.", "is_atomic": true, "details": {"purpose": "Live Gemini Enterprise A2A agent (and author-brd skill) that conducts structured business interviews across rubric groups A-K, runs anti-jargon scans, computes canonical brd_digest, triggers Goldfish G0, and submits APPROVE_BRD to the SME.", "owner": "Business Analyst & Product Owner", "status": "Live & ENABLED in Gemini Enterprise", "sla": "Interactive 30-60m Authoring Session", "platform_service": "Gemini Enterprise A2A Agent on Gemini Platform (dpf-control-plane-api)", "inputs": ["Approved use case", "registry/brd-rubric.yaml", "registry/glossary.yaml"], "outputs": ["products/<id>/specs/brd/spec.md & brd.yaml + APPROVE_BRD work item with canonical brd_digest"], "business_rules": ["Tool-isolated from BigQuery schemas, SQL, and Terraform so modelling jargon never leaks into business requirements.", "Records unknown business rules as [NEEDS-DECISION: id] rather than inventing answers."], "implementation": {"mode": "adk_agent", "summary": "ADK agent served over A2A from Cloud Run and registered in Gemini Enterprise (DPF BRD Facilitator).", "provisioned_via": "dpf-control-plane/scripts/publish_gemini_enterprise.sh · framework/skills/author-brd/", "runtime": "Gemini Platform (gemini-3-flash-preview) via Cloud Run A2A", "trigger": "Business Analyst / SME chat in Gemini Enterprise", "entrypoint": "dpf-control-plane/src/dpf_control_plane/agents/brd_facilitator/agent.py", "command": "dpf brd gaps sales_performance"}, "agent_config": {"model": "gemini-3-flash-preview", "hitl_mode": "Co-Drafted with BA/SME -> Routed to Verified Business Owner", "skills": ["author-brd", "scan_brd_vocabulary", "compute_canonical_brd_digest", "submit_brd_for_sme_approval"]}}, "children": []}, {"uid": "DPF-02-02", "label": "Gate G0 Rubric & SoD Validator", "node_type": "business_function", "description": "Verifies groups A-K, glossary alignment, zero jargon, brd_digest, and SoD rules.", "is_atomic": true, "details": {"purpose": "Deterministic Gate G0 checker verifying brd.v1 and brd-signoff.v1 schema conformance, spec-to-YAML version parity, scenario coverage, glossary bindings, banned technical vocabulary, SHA-256 brd_digest match, and Separation of Duties against registry/roles.yaml.", "owner": "Data Platform Engineering", "status": "Implemented in DPF v0.4 (ADR-021)", "sla": "< 1s Offline Execution", "platform_service": "DPF CLI (dpf/brd.py & dpf/core.py)", "inputs": ["brd/spec.md, brd/brd.yaml, brd/signoff.yaml", "registry/brd-rubric.yaml, registry/brd-vocabulary.yaml, registry/roles.yaml"], "outputs": ["Pass/Fail Gate G0 report and plain-English gaps.md question list"], "business_rules": ["Editing one character of spec.md or brd.yaml changes canonical brd_digest and invalidates specs/brd/signoff.yaml automatically.", "Fails Gate G0 if approved_by matches authored_by (Separation of Duties) or lacks an authorized business_owner role binding."], "implementation": {"mode": "cli_batch", "summary": "Deterministic Python validator invoked via CLI, CI, and Control Plane gate runner.", "provisioned_via": "dpf/brd.py · framework/contracts/brd.v1.schema.json · framework/contracts/brd-signoff.v1.schema.json", "runtime": "Python CLI", "trigger": "dpf brd validate / dpf check --gate describe", "entrypoint": "dpf/brd.py", "command": "dpf brd validate sales_performance --no-write"}}, "children": []}, {"uid": "DPF-02-03", "label": "BRD Sign-Off Ledger", "node_type": "crud_module", "description": "Persists SHA-256 brd_digest approvals and SoD provenance in brd/signoff.yaml.", "is_atomic": true, "details": {"purpose": "Single-ledger Git contract projection (brd-signoff.v1) written by the Control Plane (or dpf brd signoff) binding the business owner's verified identity, role, decision_id, and workflow_execution_id to the exact canonical brd_digest.", "owner": "Data Platform Governance", "status": "Implemented in DPF v0.4 (ADR-021)", "sla": "Immutable Git-Tracked G0 Signature", "platform_service": "DPF G0 Sign-Off Contract (brd-signoff.v1) + Control Plane Git Projection", "inputs": ["Canonical SHA-256 brd_digest", "Verified business_owner principal, authored_by, and Control Plane decision_id"], "outputs": ["products/<id>/specs/brd/signoff.yaml"], "business_rules": ["Any substantive BRD change voids brd/signoff.yaml until the business owner re-signs the updated brd_digest."], "implementation": {"mode": "cli_batch", "summary": "Projected automatically from Firestore decisions into Git YAML or stamped locally via dpf brd signoff.", "provisioned_via": "dpf/cli.py · framework/contracts/brd-signoff.v1.schema.json · dpf-control-plane/git_projection.py", "runtime": "Control Plane Git Projection & Python CLI", "trigger": "Control Plane G0 Approval or dpf brd signoff <product>", "entrypoint": "examples/sales_performance/specs/brd/signoff.yaml", "command": "dpf brd signoff sales_performance --by 'Sales Ops' --role business_owner"}, "crud_entities": [{"entity": "brd_signoff_ledger (specs/brd/signoff.yaml)", "operations": "CRUD", "notes": "Primary owned G0 ledger binding business owner approval to canonical brd_digest and Control Plane decision_id"}, {"entity": "brd_specification (specs/brd/spec.md & brd.yaml)", "operations": "R", "notes": "Read-only input hashed into canonical SHA-256 brd_digest"}]}, "children": []}, {"uid": "DPF-02-04", "label": "Business Need Sign-Off", "node_type": "ui_workbench", "description": "Presents plain-English BRD and Goldfish G0 findings for explicit SME sign-off.", "is_atomic": true, "details": {"purpose": "Human Business Need Gate surfaced inside Gemini Enterprise (DPF Approvals & Attestations) and the Approval Workbench so the verified business owner approves commercial rules, timeliness, and privacy boundaries with zero Git or CLI friction.", "owner": "Named Business Owner (SME)", "status": "Live in Gemini Enterprise & Cloud Run Workbench", "sla": "Human Gate G0 Sign-Off (3-day SLA with automated nudges)", "platform_service": "Gemini Enterprise (DPF Approvals & Attestations) & Cloud Run Approval Workbench", "inputs": ["OPEN APPROVE_BRD work item, plain-English BRD preview, canonical brd_digest, and Goldfish G0 report"], "outputs": ["Committed G0 APPROVED or CHANGES_REQUESTED decision resuming dpf-lifecycle Cloud Workflow"], "business_rules": ["Protected by ADK require_confirmation=True and server-side RBAC + Separation of Duties checks."], "implementation": {"mode": "chat_ui", "summary": "Interactive Gemini Enterprise approval conversation and Approval Workbench card committing to Firestore + BigQuery.", "provisioned_via": "dpf-control-plane/agents/approval_concierge + api/static/workbench.html", "runtime": "Gemini Enterprise A2A & Cloud Run Web UI", "trigger": "Cloud Workflows G0 callback pause or BRD Facilitator submission", "entrypoint": "dpf-control-plane/src/dpf_control_plane/api/static/workbench.html", "command": "gcloud run services proxy dpf-control-plane-api --region=us-central1 --project=dpf-control-plane"}}, "children": []}, {"uid": "DPF-02-05", "label": "Prototype Sandbox Importer", "node_type": "integration", "description": "Imports existing Dataform or LookML repositories into fast-path prototype mode.", "is_atomic": true, "details": {"purpose": "Reverse-onboarding adapter that ingests brownfield Dataform SQLX or Looker LookML projects (including shadow assets flagged by AGF ADG-05) into status: prototype manifests.", "owner": "Data Engineering", "status": "Implemented in DPF v0.4", "sla": "< 5s Repository Import", "platform_service": "DPF Prototype Fast-Path (ADR-016, ADR-017, ADR-018)", "inputs": ["Existing Dataform repository or LookML project directory"], "outputs": ["Scaffolded products/<id>/product.yaml in prototype mode ready for dpf proto promote"], "business_rules": ["Prototype products pass structural --gate proto checks immediately but cannot pass G1 until promoted with a signed BRD and TDD."], "implementation": {"mode": "cli_batch", "summary": "CLI importers parsing SQLX config blocks and LookML views/explores/dashboards.", "provisioned_via": "dpf/dataform_import.py · dpf/looker_import.py", "runtime": "Python CLI in Antigravity", "trigger": "dpf proto import-dataform / dpf proto import-looker", "entrypoint": "dpf/dataform_import.py · dpf/looker_import.py", "command": "dpf check <product> --gate proto"}}, "children": []}]}, {"uid": "DPF-03", "label": "3. Design (Gate G1)", "node_type": "capability", "description": "Resolves TDD in Antigravity, handles G1-to-G0 bounces, and locks playback sign-off.", "details": {"purpose": "Stage 3 engineering pillar inside Antigravity translating the approved BRD into a justified TDD + product.yaml, raising infeasible source constraints back to the SME via Control Plane MCP, running blind Goldfish G1 verification, and capturing signed playback approval in Gemini Enterprise.", "owner": "Lead Data Architect (Antigravity) & Business Owner (Gemini Enterprise)", "status": "Implemented & Wired via Control Plane MCP (ADR-021)", "sla": "Gate G1 Verification < 2s · Non-Linear G1->G0 Bounce Supported", "platform_service": "Antigravity (dpf-control-plane-mcp & dpf/design.py), Methodology Packs & Goldfish Verifier", "inputs": ["G0-approved BRD, registry/source_systems.yaml, registry/foundations.yaml, framework/methodologies/"], "outputs": ["Validated tdd/spec.md, product.yaml, plain-English playback.md/semantics.md, and signed tdd/signoff.yaml"], "business_rules": ["Every requirement must be realised by a design element, and every design element must cite a requirement or platform capability (zero orphans).", "Infeasible source SLAs bounce explicitly back to the SME in Gemini Enterprise (RESOLVE_BOUNCE) instead of being silently downgraded.", "Departures from default direct methodology or Looker no-PDT rules require an Architecture Decision Record (ADR)."], "delivery_unit": "Composite Stage Pillar (5 sub-modules)", "implementation": {"mode": "multi_stack", "summary": "Combines Antigravity TDD resolution + Control Plane MCP handoffs, deterministic Gate G1 + AGF C6/C10 checks, zero-context Goldfish blind playback, and SHA-256 semantic digest signing in Gemini Enterprise.", "provisioned_via": "dpf/design.py · dpf/methodology.py · framework/skills/resolve-tdd/ · dpf-control-plane/mcp_server.py", "runtime": "Antigravity CLI/MCP + Zero-Context Goldfish + Gemini Enterprise", "trigger": "Control Plane RESOLVE_TDD handoff / dpf tdd resolve / dpf check --gate G1", "entrypoint": "dpf/design.py · framework/methodologies/ · .agents/skills/goldfish-verify/", "command": "dpf check --all --gate G1"}}, "children": [{"uid": "DPF-03-01", "label": "TDD & Feasibility Resolver", "node_type": "agent", "description": "Resolves methodology in Antigravity and bounces infeasible SLAs back to Gate G0.", "is_atomic": true, "details": {"purpose": "Antigravity engineering agent that picks up G0-approved work items via dpf-control-plane-mcp, checks source capture modes in registry/source_systems.yaml, bounces infeasible requirements back to the SME via bounce_feasibility_to_g0, and submits playback.md via submit_tdd_for_playback.", "owner": "Data Architect (Antigravity)", "status": "Implemented in DPF v0.4 (ADR-021)", "sla": "Interactive Design Session in Antigravity", "platform_service": "Antigravity Agent Skill (resolve-tdd) + dpf-control-plane-mcp + dpf/methodology.py", "inputs": ["G0-approved BRD & RESOLVE_TDD work item", "registry/source_systems.yaml", "framework/methodologies/direct & kimball"], "outputs": ["tdd/spec.md, tdd/playback.md (semantics.md), products/<id>/product.yaml, and APPROVE_PLAYBACK or RESOLVE_BOUNCE work item"], "business_rules": ["Unachievable source SLAs (such as inbound CDC behind corporate NAT) trigger bounce_feasibility_to_g0 to obtain a formal business trade-off decision."], "implementation": {"mode": "adk_agent", "summary": "Guided TDD resolution skill inside Antigravity wired to dpf-control-plane-mcp stdio tools.", "provisioned_via": "framework/skills/resolve-tdd/SKILL.md · dpf-control-plane/mcp_server.py", "runtime": "Antigravity + Python CLI + MCP", "trigger": "list_engineering_tasks / dpf tdd resolve <product>", "entrypoint": "framework/skills/resolve-tdd/SKILL.md", "command": "dpf tdd resolve sales_performance"}, "agent_config": {"model": "gemini-3-flash-preview", "hitl_mode": "Architect Design -> SME Bounce or Playback Gate", "skills": ["resolve-tdd", "design-bus-matrix", "bounce_feasibility_to_g0", "submit_tdd_for_playback"]}}, "children": []}, {"uid": "DPF-03-02", "label": "Gate G1 & AGF Privacy Engine", "node_type": "business_function", "description": "Enforces grain parity, SCD2 joins, Looker rules, SoD, and AGF C6/C10 privacy gates.", "is_atomic": true, "details": {"purpose": "Deterministic design gate checking 100% requirement realisation, Kimball/direct pack rules, zero silent staging WHERE drops, Stephen Few zero-baseline charts, policy-tag coverage on AGF RESTRICTED columns, zero RESTRICTED leaks on external BigQuery sharing ports, and G1 SoD role checks.", "owner": "Data Platform Engineering", "status": "Implemented in DPF v0.4 (ADR-021)", "sla": "< 2s Offline Verification", "platform_service": "DPF Design Gate (dpf/design.py, ADR-018, ADR-019, ADR-021)", "inputs": ["product.yaml, authored SQL bodies, tdd/spec.md, tdd/signoff.yaml, and registry/roles.yaml"], "outputs": ["Deterministic Gate G1 pass/fail verdict"], "business_rules": ["Any AGF C6 RESTRICTED column lacking a policy tag or exposed on a sharing_listing port fails Gate G1 immediately.", "Checks signoff.yaml semantic_digest parity and verifies signed_by != authored_by."], "implementation": {"mode": "cli_batch", "summary": "Core static verifier across SQL ASTs, schemas, LookML, AGF governance bindings, and SoD provenance.", "provisioned_via": "dpf/design.py · framework/methodologies/*/rules/", "runtime": "Python CLI", "trigger": "dpf check <product> --gate G1", "entrypoint": "dpf/design.py", "command": "dpf check sales_performance --gate G1"}}, "children": []}, {"uid": "DPF-03-03", "label": "Zero-Context Goldfish Critic", "node_type": "agent", "description": "Audits BRD, SQL, and manifests blind (include_contents=none) to catch silent drift.", "is_atomic": true, "details": {"purpose": "Stateless zero-context ADK verifier (and Antigravity subagent skill) running with include_contents='none' and zero tool side effects across G0 (cold BRD ambiguity check), G1 (blind playback from product.yaml + SQL alone), and G3 (offline SQL/LookML/Terraform trap audit).", "owner": "Data Engineering Reviewer", "status": "Implemented in DPF v0.4 (ADR-021)", "sla": "< 60s Blind Verification Pass", "platform_service": "Control Plane Goldfish ADK Agent & Subagent Skill (goldfish-verify)", "inputs": ["Permitted gate artefacts only (never upstream chat transcripts; at G1 never the BRD or author playback)"], "outputs": ["Hashed Goldfish critique (goldfish_digest) attached automatically to Control Plane approval packets"], "business_rules": ["Enforces hard ADK isolation (include_contents='none', disallow_transfer_to_parent=True, tools=[]) so authoring assumptions never contaminate verification."], "implementation": {"mode": "adk_agent", "summary": "Zero-context ADK verifier invoked automatically via POST /api/gates/goldfish and locally via goldfish-verify.", "provisioned_via": "dpf-control-plane/agents/goldfish_verifier/agent.py · .agents/skills/goldfish-verify/SKILL.md", "runtime": "Isolated Stateless Agent on Gemini Platform (gemini-3-flash-preview)", "trigger": "Pre-Signoff G0, G1, and G3 Gate Reviews", "entrypoint": "dpf-control-plane/src/dpf_control_plane/agents/goldfish_verifier/agent.py", "command": "dpf check sales_performance --gate G1"}, "agent_config": {"model": "gemini-3-flash-preview", "hitl_mode": "Zero-Context Pre-Signoff Drift Check", "skills": ["goldfish-verify"]}}, "children": []}, {"uid": "DPF-03-04", "label": "Playback Sign-Off Ledger", "node_type": "crud_module", "description": "Persists SHA-256 semantic digest signatures and ledger provenance in signoff.yaml.", "is_atomic": true, "details": {"purpose": "Single-ledger Git contract projection (signoff.v1) recording the business owner's cryptographic signature over grain, history, filters, measures, and scenarios alongside Control Plane decision_id, auth_provider, goldfish_digest, and authored_by.", "owner": "Data Platform Governance", "status": "Implemented in DPF v0.4 (ADR-021)", "sla": "Immutable Git-Tracked Signature", "platform_service": "DPF Sign-Off Contract (signoff.v1) + Control Plane Git Projection", "inputs": ["Computed SHA-256 semantic_digest", "Verified business_owner identity, role, decision_id, and scenario list"], "outputs": ["products/<id>/specs/tdd/signoff.yaml"], "business_rules": ["Editing semantics.md, grain_columns, history_semantics, or LookML metric filters changes semantic_digest and automatically invalidates signoff.yaml."], "implementation": {"mode": "cli_batch", "summary": "Projected from Firestore decisions into Git YAML or written via dpf signoff.", "provisioned_via": "dpf/cli.py · framework/contracts/signoff.v1.schema.json · dpf-control-plane/git_projection.py", "runtime": "Control Plane Git Projection + Python CLI + Git", "trigger": "Gemini Enterprise G1 Playback Sign-Off or dpf signoff <product>", "entrypoint": "examples/sales_performance/specs/tdd/signoff.yaml", "command": "dpf signoff sales_performance --by 'Sales Ops' --role business_owner"}, "crud_entities": [{"entity": "tdd_signoff_ledger (specs/tdd/signoff.yaml)", "operations": "CRUD", "notes": "Primary owned ledger binding business approval to SHA-256 semantic_digest and Control Plane provenance"}, {"entity": "product_manifest (product.yaml)", "operations": "R", "notes": "Read-only input used to compute canonical semantic_digest"}]}, "children": []}, {"uid": "DPF-03-05", "label": "Business Playback Gate", "node_type": "ui_workbench", "description": "Presents one-page playback.md and Goldfish findings in Gemini Enterprise for sign-off.", "is_atomic": true, "details": {"purpose": "Human Playback Sign-Off Gate delivered via Gemini Enterprise (DPF Approvals & Attestations) and the Approval Workbench so the business owner confirms inclusions, exclusions, history rules, privacy masking, and known limitations in plain English.", "owner": "Named Business Owner (SME)", "status": "Live in Gemini Enterprise & Cloud Run Workbench", "sla": "Human Gate G1 Sign-Off", "platform_service": "Gemini Enterprise (DPF Approvals & Attestations) & Cloud Run Approval Workbench", "inputs": ["OPEN APPROVE_PLAYBACK work item, plain-English playback.md/semantics.md, semantic_digest, and Goldfish G1 report"], "outputs": ["Authorised G1 business sign-off unlocking Step 4 (Build) in Cloud Workflows"], "business_rules": ["Business owners never review SQL or YAML; they sign plain-English behaviour backed by a machine-checked SHA-256 digest and explicit confirmation."], "implementation": {"mode": "chat_ui", "summary": "One-page business playback presented conversationally in Gemini Enterprise and in the Approval Workbench.", "provisioned_via": "dpf signoff <product> · optional companion ADR-021 Control Plane", "runtime": "Python CLI or optional Gemini Enterprise A2A & Workbench", "trigger": "Antigravity submit_tdd_for_playback MCP call or CLI dpf signoff", "entrypoint": "examples/sales_performance/specs/tdd/semantics.md", "command": "dpf signoff sales_performance --by sales-operations@example.com --role business_owner --authored-by data-architect@example.com"}}, "children": []}]}, {"uid": "DPF-04", "label": "4. Build (Gates G2-G3)", "node_type": "capability", "description": "Composes stage skills and compiles deterministic SQL, Terraform, Catalog, and LookML.", "details": {"purpose": "Stage 4 engineering pillar inside Antigravity composing the typed skill DAG (Gate G2) and deterministically compiling one product manifest into synchronised Dataform/dbt, Terraform, Knowledge Catalog, and Looker artefacts (Gate G3).", "owner": "Data Engineering (Antigravity)", "status": "Implemented", "sla": "Full Multi-Plane Compile < 3s", "platform_service": "Antigravity + DPF Multi-Plane Compiler (dpf/compose.py & dpf/generate/)", "inputs": ["Signed product.yaml, authored SQL bodies, engine adapters, and methodology templates"], "outputs": ["Byte-identical generated/<product>/ bundle verified against tests/golden/<product>/"], "business_rules": ["Every generated artefact is stamped in MANIFEST.json with a SHA-256 build_digest.", "Two consecutive in-memory builds must be 100% byte-identical (zero nondeterministic timestamps or unordered sets)."], "delivery_unit": "Composite Stage Pillar (5 sub-modules)", "implementation": {"mode": "multi_stack", "summary": "Offline deterministic compiler emitting Dataform/dbt SQL, Terraform HCL, LookML views/dashboards, GEMINI.md agent guardrails, and 7 ADG-00 Knowledge Catalog aspects.", "provisioned_via": "dpf/compose.py · dpf/generate/*.py · framework/engines/", "runtime": "Antigravity Offline Compiler + Dataform/dbt/Terraform Toolchains", "trigger": "dpf compose / dpf generate / Pull Request CI", "entrypoint": "dpf/compose.py · dpf/generate/", "command": "dpf generate --all --check --no-write"}}, "children": [{"uid": "DPF-04-01", "label": "Gate G2 Pipeline Composer", "node_type": "business_function", "description": "Selects stage skills and type-checks contract handoffs and engine support across the DAG.", "is_atomic": true, "details": {"purpose": "Deterministic DAG composer matching source capture modes, layer roles, quality gates, and output ports to registered skills and verifying every input/output JSON Schema handoff.", "owner": "Data Platform Engineering", "status": "Implemented in DPF v0.4", "sla": "< 1s DAG Composition", "platform_service": "DPF Composer (dpf/compose.py)", "inputs": ["product.yaml", "framework/skills/*/SKILL.md", "framework/engines/*/adapter.yaml", "acceptance.yaml"], "outputs": ["dag.json, dag.md, and verified AX-to-AT acceptance coverage"], "business_rules": ["Fails immediately if a model requests a role or streaming/batch engine combination not implemented by an adapter."], "implementation": {"mode": "cli_batch", "summary": "Static skill selector and contract type-checker.", "provisioned_via": "dpf/compose.py · framework/skills/compose-pipeline/", "runtime": "Python CLI", "trigger": "dpf compose <product> / dpf check --gate G2", "entrypoint": "dpf/compose.py", "command": "dpf compose sales_performance --no-write"}}, "children": []}, {"uid": "DPF-04-02", "label": "Bounded Dataform SQL Agent", "node_type": "agent", "description": "Assists messy source SQL wrangling inside deterministic GEMINI.md guardrails.", "is_atomic": true, "details": {"purpose": "Tier-3 leaf worker integration (ADR-017) allowing Google Cloud's native Dataform Data Engineering Agent to assist with source SQL cleansing while keeping grain, quarantine, and release schedules locked by DPF.", "owner": "Data Engineering", "status": "Implemented in DPF v0.4", "sla": "Interactive Authoring Leaf Worker", "platform_service": "BigQuery Dataform Agent on Gemini Platform (ADR-017)", "inputs": ["Generated dataform/GEMINI.md guardrails and raw source schemas"], "outputs": ["Authored staging/gold SQL bodies compliant with engine-neutral ref/var rules"], "business_rules": ["Governed Dataform builds disable unreviewed console auto-releases so all changes pass Gate G1 and Gate G3."], "implementation": {"mode": "adk_agent", "summary": "Emits deterministic dataform/GEMINI.md context and disables unmanaged hourly releases.", "provisioned_via": "dpf/generate/dataform.py (ADR-017)", "runtime": "Dataform Agent on Gemini Platform", "trigger": "Developer SQL Authoring or Troubleshooting", "entrypoint": "dpf/generate/dataform.py", "command": "dpf generate sales_performance"}, "agent_config": {"model": "gemini-3-flash-preview", "hitl_mode": "Bounded by GEMINI.md + Golden Copy PR", "skills": ["render-engine-artefacts"]}}, "children": []}, {"uid": "DPF-04-03", "label": "Gate G3 Multi-Plane Compiler", "node_type": "business_function", "description": "Compiles Dataform/dbt SQL, Terraform IAM, LookML, and 7 ADG-00 Catalog aspects.", "is_atomic": true, "details": {"purpose": "Single-manifest deterministic compiler rendering SQLX/SQL models, SCD2 history & point-in-time joins, Terraform datasets/policy tags/BigQuery sharing/quality scans, LookML Explores & Stephen Few dashboards, and catalog-registration.json.", "owner": "Data Platform Engineering", "status": "Implemented in DPF v0.4", "sla": "< 3s Deterministic Multi-Plane Render", "platform_service": "DPF Generators (dataform.py, dbt.py, terraform.py, lookml.py, docs.py)", "inputs": ["Composed RenderPlan, ProductGraph, and signed product.yaml"], "outputs": ["50-110 deterministic files stamped in MANIFEST.json"], "business_rules": ["Validates every emitted JSON contract against Draft 2020-12 JSON Schemas and checks full R -> D -> Artefact -> Test traceability."], "implementation": {"mode": "cli_batch", "summary": "Pure-Python deterministic multi-plane code generator.", "provisioned_via": "dpf/generate/", "runtime": "Python CLI + CI Toolchain Validation (Terraform, Dataform, dbt)", "trigger": "dpf generate <product> / dpf check --gate G3", "entrypoint": "dpf/generate/__init__.py", "command": "dpf check --all --gate G3"}}, "children": []}, {"uid": "DPF-04-04", "label": "Watermark Control Ledger", "node_type": "crud_module", "description": "Maintains atomic high-watermark and batch manifest rows in dpf_watermark_log.", "is_atomic": true, "details": {"purpose": "Single-table operational control ledger provisioned by Terraform to track high-watermarks, lookback windows, row counts, and load status per source entity.", "owner": "Data Platform Operations", "status": "Implemented in DPF v0.4", "sla": "Transactional Per-Batch Commit", "platform_service": "BigQuery Control Dataset (dpf_control.dpf_watermark_log)", "inputs": ["Completed outbound source extraction batches"], "outputs": ["Atomic watermark checkpoint row advancing the next incremental extract window"], "business_rules": ["Raw rows and the watermark control row commit together so failed loads never advance the watermark."], "implementation": {"mode": "terraform_iac", "summary": "Provisioned via generated Terraform control table resource and written atomically by the watermark extractor.", "provisioned_via": "dpf/generate/terraform.py", "runtime": "BigQuery Table + Outbound Extractor", "trigger": "Scheduled Incremental Source Extract", "entrypoint": "dpf/generate/terraform.py", "command": "terraform -chdir=tests/golden/sales_performance/terraform validate"}, "crud_entities": [{"entity": "dpf_control.dpf_watermark_log", "operations": "CRUD", "notes": "Primary owned control table storing per-entity high-watermark checkpoints"}]}, "children": []}, {"uid": "DPF-04-05", "label": "Golden Copy PR Review", "node_type": "ui_workbench", "description": "Surfaces byte-identical SQL, Terraform, and LookML diffs for peer PR approval.", "is_atomic": true, "details": {"purpose": "Human engineering gate in Git (coordinated with Control Plane REVIEW_GOLDEN_PR work items and Separation of Duties) where a peer engineer inspects exact diffs across SQL, IAM masking, LookML, and Knowledge Catalog contracts before merge.", "owner": "Peer Lead Data Engineer", "status": "Implemented in DPF v0.4", "sla": "Pull Request Review Gate", "platform_service": "GitHub Pull Request + CI Golden Copy Check + Control Plane SoD", "inputs": ["Committed tests/golden/<product>/ snapshot vs fresh dpf generate build + Goldfish G3 critique"], "outputs": ["Approved merge to main triggering controlled deployment"], "business_rules": ["CI blocks any pull request whose generated output drifts from tests/golden/ or fails real-tool compilation; PR author cannot self-approve."], "implementation": {"mode": "chat_ui", "summary": "Standard Git diff review over committed golden snapshots backed by GitHub Actions and Control Plane callback.", "provisioned_via": ".github/workflows/ci.yml · tests/golden/", "runtime": "GitHub Pull Request UI & Actions CI", "trigger": "git push / Pull Request", "entrypoint": "tests/golden/", "command": "dpf generate --all --check --no-write"}}, "children": []}]}, {"uid": "DPF-05", "label": "5. Accept & Publish (Gate G4)", "node_type": "capability", "description": "Runs live SQL checks, parallel G4 attestations, Catalog publish, and Day-2 Data Agent.", "details": {"purpose": "Stage 5 pillar proving the deployed build on real cloud data: landing incremental extracts, quarantining bad rows, running digest-bound BigQuery SQL tests, fanning out parallel domain attestations (Finance || Merchandising) in Gemini Enterprise, publishing to Knowledge Catalog, and activating the Day-2 Conversational Data Agent (ADR-020).", "owner": "Data Engineering, Finance & Domain Stewards", "status": "Implemented & Sandbox-Verified (ADR-020 & ADR-021)", "sla": "100% Blocking SQL Test & Parallel Attestation Pass Required Before Publish", "platform_service": "BigQuery, Dataform/dbt, Cloud Workflows, Gemini Enterprise & Knowledge Catalog MCP", "inputs": ["Deployed BigQuery datasets/models, test-spec.json, and parallel domain reviewer work items"], "outputs": ["Digest-bound test-evidence.v1 records, published Knowledge Catalog Data Product, and live Day-2 Conversational Data Agent"], "business_rules": ["Evidence recorded against an older build_digest is rejected as stale at Gate G4.", "Non-SQL business truths (such as GL reconciliation AT-5 and category alignment AT-8) fan out in parallel to independent domain roles in Gemini Enterprise."], "delivery_unit": "Composite Stage Pillar (6 sub-modules)", "implementation": {"mode": "multi_stack", "summary": "Combines outbound extraction, staging reject quarantine, live BigQuery SQL acceptance execution, parallel Gemini Enterprise attestations, Knowledge Catalog MCP registration, and Conversational Data Agent deployment.", "provisioned_via": "dpf/testing.py · framework/skills/register-knowledge-catalog/ · framework/skills/deploy-conversational-agent/", "runtime": "BigQuery + Cloud Workflows + Gemini Enterprise + Knowledge Catalog MCP", "trigger": "dpf test run --live / request_g4_attestations / dpf check --gate accept", "entrypoint": "dpf/testing.py · framework/skills/register-knowledge-catalog/", "command": "dpf check sales_performance --gate accept"}}, "children": [{"uid": "DPF-05-01", "label": "Outbound Watermark Extractor", "node_type": "integration", "description": "Extracts incremental source rows with lookback safety into append-only raw BigQuery.", "is_atomic": true, "details": {"purpose": "Tier-5 outbound source connector (ADR-015) for on-premises databases without inbound cloud routes, reading watermark windows with a configurable lookback overlap into raw BigQuery tables.", "owner": "Data Ingestion Engineering", "status": "Implemented in DPF v0.4", "sla": "15-Minute or Scheduled Cron Cadence", "platform_service": "Start/Stop GCE Appliance or On-Premises Runner -> BigQuery Load + Transaction", "inputs": ["On-premises PostgreSQL / RDBMS tables", "dpf_control.extract_watermark"], "outputs": ["Append-only raw_<entity> BigQuery rows + landing-manifest.v1"], "business_rules": ["Applies lookback_minutes behind the last watermark to capture late-committing transactions safely."], "implementation": {"mode": "cli_batch", "summary": "Outbound Python extractor carrying mandatory ADR-015 bespoke-code governance markers, paired with a start/stop PostgreSQL 16 OLTP simulator.", "provisioned_via": "examples/sales_performance/extract/extract_postgres.py (ADR-015)", "runtime": "Python Batch Job / Start-Stop GCE Appliance / Docker", "trigger": "Cron / Systemd Schedule (e.g. */15 * * * *)", "entrypoint": "examples/sales_performance/extract/extract_postgres.py", "command": "dpf lint"}}, "children": []}, {"uid": "DPF-05-02", "label": "Quarantine Reject Ledger", "node_type": "crud_module", "description": "Routes invalid staging rows to _rejects relations and blocks partial publication.", "is_atomic": true, "details": {"purpose": "Single-relation staging quarantine gate separating unusable source rows with explicit rule failure reasons while halting downstream refreshes when gate_behaviour is block.", "owner": "Data Engineering & Source Stewards", "status": "Implemented in DPF v0.4", "sla": "Per-Run Row-Level Quarantine", "platform_service": "BigQuery Staging Dataset (<model>_rejects + Blocking Assertion)", "inputs": ["Deduplicated staging candidate rows and quality.rules (on_fail: quarantine)"], "outputs": ["<model>_rejects relation with failed rule IDs and blocking assertion status"], "business_rules": ["Top-level WHERE filters in staging SQL are blocked at G1 so bad rows are quarantined visibly rather than silently dropped."], "implementation": {"mode": "sql_pipeline", "summary": "Compiled automatically into Dataform SQLX or dbt staging wrappers and reject assertions.", "provisioned_via": "dpf/generate/plan.py · framework/skills/transform-raw-to-staging/", "runtime": "BigQuery via Dataform or dbt", "trigger": "Every Pipeline Schedule Run", "entrypoint": "framework/skills/transform-raw-to-staging/SKILL.md", "command": "dpf eval --id reject-gate-required"}, "crud_entities": [{"entity": "stg_<domain>.<model>_rejects", "operations": "CRUD", "notes": "Primary owned quarantine relation holding rejected source rows and failure rule IDs"}, {"entity": "raw_<source>.raw_<entity>", "operations": "R", "notes": "Read-only append-only landed source relation"}]}, "children": []}, {"uid": "DPF-05-03", "label": "Live Acceptance Test Runner", "node_type": "business_function", "description": "Executes automated BigQuery SQL assertions and static checks bound to build_digest.", "is_atomic": true, "details": {"purpose": "Gate G4 test runner executing grain uniqueness, SCD2 non-overlap, foreign-key integrity, LookML explore dry-runs, and business scenario SQL queries against the deployed sandbox or prod project.", "owner": "Data Engineering", "status": "Implemented in DPF v0.4", "sla": "< 30s Live Sandbox Suite Execution", "platform_service": "DPF Test Harness (dpf/testing.py) + BigQuery + Looker", "inputs": ["Generated test-spec.json and live BigQuery datasets"], "outputs": ["Timestamped run-<UTC>.json evidence bound to artefact_digest"], "business_rules": ["Any mismatch between the deployed build_digest and recorded evidence fails Gate G4 automatically."], "implementation": {"mode": "cli_batch", "summary": "Executes SQL and static checks from test-spec.json and records schema-valid evidence.", "provisioned_via": "dpf/testing.py · framework/contracts/test-spec.v1.schema.json", "runtime": "Python CLI + BigQuery Client", "trigger": "dpf test run <product> --live", "entrypoint": "dpf/testing.py", "command": "dpf test plan sales_performance"}}, "children": []}, {"uid": "DPF-05-04", "label": "Parallel Attestation Gate", "node_type": "ui_workbench", "description": "Captures parallel Finance and domain attestations in Gemini Enterprise at Gate G4.", "is_atomic": true, "details": {"purpose": "Human Outcome Attestation Gate fanned out in parallel by Cloud Workflows (e.g., Finance AT-5 GL reconciliation || Merchandising AT-8 product category alignment) through Gemini Enterprise (DPF Approvals & Attestations) and the Approval Workbench.", "owner": "Finance & Domain Business Reviewers", "status": "Live in Gemini Enterprise & Cloud Workflows (ADR-021)", "sla": "Parallel Pre-Publication Human Gate G4", "platform_service": "Gemini Enterprise (DPF Approvals & Attestations), Cloud Workflows & dpf test attest", "inputs": ["Parallel ATTEST_TEST work items bound to active build_digest, Looker outputs, and AGF C12 GL reconciliation reports"], "outputs": ["ACID Firestore + BigQuery attestation records projected into evidence/<product>/attest-<AT-n>-<UTC>.json"], "business_rules": ["Each domain reviewer sees ONLY their role-scoped attestation items; Gate G4 stays red until every required attestation matches the current build_digest."], "implementation": {"mode": "chat_ui", "summary": "Parallel role-scoped attestations captured in Gemini Enterprise or Workbench and projected to test-evidence.v1 JSON.", "provisioned_via": "dpf-control-plane/workflows/dpf-lifecycle.yaml · dpf/testing.py · framework/contracts/test-evidence.v1.schema.json", "runtime": "Gemini Enterprise A2A, Cloud Workflows & Approval Workbench", "trigger": "Antigravity request_g4_attestations MCP call", "entrypoint": "dpf-control-plane/workflows/dpf-lifecycle.yaml", "command": "dpf check sales_performance --gate accept"}}, "children": []}, {"uid": "DPF-05-05", "label": "Knowledge Catalog Publisher", "node_type": "agent", "description": "Registers published ports, glossary EntryLinks, and 7 ADG-00 aspects in Catalog.", "is_atomic": true, "details": {"purpose": "Tier-1 MCP publication worker registering authoritative output ports, attaching Business Glossary terms, and writing all 7 canonical ADG-00 Single-Writer Aspects to BigQuery Knowledge Catalog.", "owner": "Data Platform & Stewardship", "status": "Implemented in DPF v0.4", "sla": "Immediate Post-G4 Publication", "platform_service": "BigQuery Knowledge Catalog MCP Server & BigQuery Sharing", "inputs": ["catalog-registration.json, data-product.json, and green Gate G4 evidence"], "outputs": ["Published Knowledge Catalog Data Product and Metadata Change Feed events for AGF"], "business_rules": ["Refuses to flip status to published without signed semantics and complete Gate G4 evidence."], "implementation": {"mode": "adk_agent", "summary": "Tier-1 MCP skill publishing catalog entries, aspects, and glossary links.", "provisioned_via": "framework/skills/register-knowledge-catalog/ · framework/skills/publish-data-product/", "runtime": "Knowledge Catalog Managed MCP Server", "trigger": "Green Gate G4 (Accept)", "entrypoint": "framework/skills/register-knowledge-catalog/SKILL.md", "command": "dpf generate sales_performance --no-write"}, "agent_config": {"model": "gemini-3-flash-preview", "hitl_mode": "Gated on Green G4 Attestation", "skills": ["register-knowledge-catalog", "publish-data-product"]}}, "children": []}, {"uid": "DPF-05-06", "label": "Conversational Data Agent", "node_type": "agent", "description": "Answers Day-2 business questions in Gemini Enterprise over governed BigQuery & LookML.", "is_atomic": true, "details": {"purpose": "Tier-3 Day-2 consumption agent (ADR-020) provisioned from compiled conversational-agent.json over the product's governed BigQuery Gold ports, LookML Explore, and Knowledge Catalog Business Glossary inside Gemini Enterprise.", "owner": "Business Owner & Analytics Consumers", "status": "Implemented in DPF v0.4 (ADR-020)", "sla": "Interactive Natural-Language Analytics with Zero PII Leaks", "platform_service": "Gemini Enterprise + Conversational Analytics API (geminidataanalytics)", "inputs": ["Compiled conversational-agent.json, governed LookML Explore, and Knowledge Catalog glossary bindings"], "outputs": ["Verified SQL-backed business answers and charts respecting row/column policy tags"], "business_rules": ["Deployed strictly after Gate G4 turns green so business consumers only query attested, masked, and catalogued data."], "implementation": {"mode": "adk_agent", "summary": "Managed Conversational Analytics data agent grounded in DPF's compiled semantic layer and registered in Gemini Enterprise.", "provisioned_via": "framework/skills/deploy-conversational-agent/SKILL.md (ADR-020)", "runtime": "Gemini Enterprise + Conversational Analytics API", "trigger": "Green Gate G4 Publication -> Day-2 Business Queries", "entrypoint": "framework/skills/deploy-conversational-agent/SKILL.md", "command": "dpf generate sales_performance --no-write"}, "agent_config": {"model": "gemini-3-flash-preview", "hitl_mode": "Read-Only Governed Business Q&A", "skills": ["deploy-conversational-agent"]}}, "children": []}]}, {"uid": "DPF-06", "label": "6. Monitor (Day 2 Loop)", "node_type": "capability", "description": "Evaluates business-calendar SLOs and AGF estate alerts to open traced change proposals.", "details": {"purpose": "Stage 6 Day-2 operational pillar watching freshness, volume, quality scans, and AGF runtime drift strictly inside working-hour calendars and routing breaches into requirement-traced Change Proposals.", "owner": "Product Owner & Data Operations", "status": "Implemented", "sla": "15m Business-Hours Freshness Watch · Zero Weekend False Alarms", "platform_service": "DPF Monitor (dpf/monitor.py), Cloud Monitoring & AGF Estate Feedback", "inputs": ["observability-policy.json, live BigQuery/AGF run-evidence.v1 telemetry"], "outputs": ["Targeted operational alerts and pre-populated changes/ breach briefs"], "business_rules": ["Freshness SLOs evaluate only inside the consuming team's business calendar (e.g. Mon-Fri 08:00-18:00 Australia/Perth).", "Every runtime breach maps directly back to the exact BRD requirement ID placed at risk."], "delivery_unit": "Composite Stage Pillar (4 sub-modules)", "implementation": {"mode": "multi_stack", "summary": "Evaluates runtime evidence against business-calendar SLOs and auto-scaffolds structured change briefs under changes/ naming the breached requirement.", "provisioned_via": "dpf/monitor.py · framework/skills/monitor-data-product/", "runtime": "Scheduled CLI / Cloud Run Check + Git Change Loop", "trigger": "Scheduled 15m Watch or AGF Metadata Change Feed Alert", "entrypoint": "dpf/monitor.py · framework/skills/monitor-data-product/", "command": "dpf eval --id monitor-breach"}}, "children": [{"uid": "DPF-06-01", "label": "Business-Calendar Monitor", "node_type": "business_function", "description": "Evaluates freshness, volume, and schema drift strictly during business working hours.", "is_atomic": true, "details": {"purpose": "Deterministic SLO evaluator comparing table build timestamps, row-volume bands, and schema drift events against the product's business calendar and runbook.", "owner": "Data Operations", "status": "Implemented in DPF v0.4", "sla": "Every 15m Inside Working Hours", "platform_service": "DPF Monitor Engine (dpf/monitor.py)", "inputs": ["observability-policy.json", "run-evidence.v1 payload"], "outputs": ["Requirement-traced SLO pass/breach verdict and runbook pointer"], "business_rules": ["Suppresses staleness noise outside declared working days/hours while immediately flagging breaking schema drift."], "implementation": {"mode": "cli_batch", "summary": "Calendar-aware Python SLO evaluator.", "provisioned_via": "dpf/monitor.py · framework/contracts/observability-policy.v1.schema.json", "runtime": "Python CLI / Scheduled Monitor", "trigger": "dpf monitor <product> --evidence <file>", "entrypoint": "dpf/monitor.py", "command": "dpf eval --id monitor-breach"}}, "children": []}, {"uid": "DPF-06-02", "label": "AGF & Catalog Breach Feed", "node_type": "integration", "description": "Ingests AGF lineage, ledger, and Knowledge Catalog scan alerts as run-evidence.v1.", "is_atomic": true, "details": {"purpose": "Symbiotic feedback connector (ADR-019) translating AGF ADG-02 OpenLineage drift, ADG-03 GL reconciliation variances, and Knowledge Catalog Auto-DQ failures into DPF run-evidence.v1 records.", "owner": "Enterprise Data Governance & Platform Ops", "status": "Implemented in DPF v0.4", "sla": "Event-Driven Breach Ingestion", "platform_service": "BigQuery Knowledge Catalog Scans & AGF Telemetry -> DPF", "inputs": ["Knowledge Catalog DataScan results and AGF ADG-02/03/05 alerts"], "outputs": ["Standardised run-evidence.v1 JSON events"], "business_rules": ["Keeps DPF decoupled from runtime daemons via the versioned run-evidence.v1 schema."], "implementation": {"mode": "cloud_service", "summary": "Typed JSON contract bridging Knowledge Catalog and AGF runtime guardians back to DPF.", "provisioned_via": "framework/contracts/run-evidence.v1.schema.json (ADR-019)", "runtime": "Event Adapter / CLI Feed", "trigger": "Runtime Drift, Quality Scan, or GL Variance Event", "entrypoint": "framework/contracts/run-evidence.v1.schema.json", "command": "dpf validate"}}, "children": []}, {"uid": "DPF-06-03", "label": "Build & Run Evidence Ledger", "node_type": "crud_module", "description": "Stores immutable test, attestation, and runtime health evidence per build digest.", "is_atomic": true, "details": {"purpose": "Single-ledger audit trail storing timestamped test-evidence.v1 and run-evidence.v1 records keyed by product_id and SHA-256 build_digest (with Control Plane decision_id provenance on human attestations).", "owner": "Data Governance & Audit", "status": "Implemented in DPF v0.4", "sla": "Immutable Per-Build Audit Retention", "platform_service": "DPF Evidence Store (evidence/<product>/)", "inputs": ["Automated test runs, Control Plane human attestation projections, and runtime monitor snapshots"], "outputs": ["Auditable evidence/<product>/run-*.json & attest-*.json files"], "business_rules": ["Append-only evidence files never overwrite prior runs; Gate G4 evaluates the latest result matching the active build_digest."], "implementation": {"mode": "cli_batch", "summary": "Append-only JSON evidence ledger validated against test-evidence.v1.", "provisioned_via": "dpf/testing.py · evidence/", "runtime": "Git / Object Evidence Store", "trigger": "dpf test run / Control Plane G4 attestation projection", "entrypoint": "examples/sales_performance/evidence/", "command": "dpf trace sales_performance"}, "crud_entities": [{"entity": "evidence_ledger (evidence/<product>/*.json)", "operations": "CRUD", "notes": "Primary owned audit ledger of digest-bound test and attestation records"}, {"entity": "build_manifest (MANIFEST.json)", "operations": "R", "notes": "Read-only SHA-256 build_digest reference"}]}, "children": []}, {"uid": "DPF-06-04", "label": "Change Proposal Workbench", "node_type": "ui_workbench", "description": "Opens requirement-traced change briefs for human review when breaches arise.", "is_atomic": true, "details": {"purpose": "Human Change Proposal Gate closing the Day-2 loop: drafts pre-populated change briefs under changes/ naming the affected BRD requirement and distinguishes zero-reapproval plumbing fixes from semantic BRD amendments.", "owner": "Business Owner & Product Engineer", "status": "Implemented in DPF v0.4", "sla": "Hours-to-Outcome Fast-Track Loop", "platform_service": "DPF Change Proposal Generator (dpf monitor --open-change)", "inputs": ["Detected runtime SLO/AGF breach or new stakeholder metric request"], "outputs": ["changes/<change-id>.md breach brief ready to re-run Gates G0-G4"], "business_rules": ["TDD-only plumbing fixes that leave semantic_digest unchanged need zero business re-approval; business rule changes loop cleanly back to Stage 02."], "implementation": {"mode": "chat_ui", "summary": "Scaffolds structured change proposals linking operational alerts straight back to business requirements.", "provisioned_via": "dpf/monitor.py · changes/", "runtime": "CLI + Pull Request Review", "trigger": "dpf monitor <product> --evidence <file> --open-change", "entrypoint": "dpf/monitor.py", "command": "dpf eval --id monitor-breach"}}, "children": []}]}, {"uid": "DPF-07", "label": "7. Control Plane & Audit", "node_type": "capability", "description": "Orchestrates non-linear role handoffs and records immutable decisions across planes.", "details": {"purpose": "Cross-cutting serverless Control Plane spine (ADR-021, GCP project dpf-control-plane in us-central1) connecting Gemini Enterprise (Business Glass) and Antigravity (Engineering Factory) via durable Cloud Workflows, ACID Cloud Firestore Native collections, Eventarc + BigQuery Decision Ledger mirroring, and dpf-control-plane-mcp while keeping the dpf compiler pure and zero-daemon.", "owner": "Data Platform Governance & Reliability", "status": "Live on Cloud Run, Workflows, Firestore & Gemini Enterprise", "sla": "Zero-Idle Serverless · 7-Day PITR · ACID Append-Only Decision Ledger", "platform_service": "Cloud Workflows, Cloud Firestore Native, Cloud Run, Eventarc, BigQuery & Gemini Enterprise A2A", "inputs": ["Work-item handoffs from Gemini Enterprise agents, Antigravity MCP calls, and human approval decisions"], "outputs": ["Durable workflow state transitions, immutable Who/What/Where/When audit rows in Firestore & BigQuery, and projected Git sign-off YAML"], "business_rules": ["Every binding decision commits atomically in one Firestore transaction: work item must be OPEN, expected_digest must match artifact_digest, caller must hold the assigned role, and author != approver.", "The decisions collection is strictly append-only (no updates or deletes)."], "delivery_unit": "Composite Cross-Cutting Spine Pillar (6 sub-modules)", "implementation": {"mode": "multi_stack", "summary": "Optional companion serverless GCP architecture (ADR-021, deployed separately outside this repository) hosting REST API, Approval Workbench, 3 A2A ADK agents, Cloud Workflows state machine, Firestore Native, Eventarc trigger, BigQuery mirror, and stdio MCP bridge.", "provisioned_via": "Optional companion ADR-021 Control Plane (deployed outside this repository)", "runtime": "Cloud Run + Cloud Workflows + Cloud Firestore Native + Eventarc + BigQuery", "trigger": "Gemini Enterprise A2A · Antigravity MCP · Eventarc Firestore Trigger · Cloud Workflows Callbacks", "entrypoint": "docs/adr/ADR-021-multi-role-orchestration-and-decision-ledger.md", "command": "curl -sS https://<YOUR_CONTROL_PLANE_API_URL>/health"}}, "children": [{"uid": "DPF-07-01", "label": "Lifecycle Workflow Engine", "node_type": "business_function", "description": "Orchestrates callbacks, SLA nudges, G1-to-G0 bounces, and parallel G4 attestations.", "is_atomic": true, "details": {"purpose": "Durable serverless Cloud Workflows state machine (dpf-lifecycle) that pauses at zero compute cost on events.await_callback for human approvals, fires automatic SLA nudges, loops G1 feasibility bounces back to G0, and fans out parallel G4 domain attestations.", "owner": "Data Platform Engineering", "status": "Optional Companion Architecture (ADR-021 · Cloud Workflows)", "sla": "Durable Callback Pause up to 1 Year · Zero Idle Compute Cost", "platform_service": "Google Cloud Workflows (dpf-lifecycle in us-central1)", "inputs": ["Product lifecycle trigger JSON and HTTP callback resumes from /api/work-items/{id}/decide"], "outputs": ["Role-targeted work items, automated SLA nudges, non-linear G1->G0 bounce routes, and LIVE product state transition"], "business_rules": ["Never forces linear-only execution: CHANGES_REQUESTED loops back to the author, BOUNCED_TO_G0 returns to the SME, and G4 executes automated SQL checks in parallel with multi-role human attestations."], "implementation": {"mode": "cloud_service", "summary": "Declarative Cloud Workflows YAML deployed with keyless OIDC service account dpf-workflow-orchestrator.", "provisioned_via": "dpf-control-plane/workflows/dpf-lifecycle.yaml", "runtime": "Google Cloud Workflows (us-central1)", "trigger": "New Product Lifecycle Start or Amendment Execution", "entrypoint": "dpf-control-plane/workflows/dpf-lifecycle.yaml", "command": "gcloud workflows describe dpf-lifecycle --project=<YOUR_CONTROL_PLANE_PROJECT> --location=us-central1"}}, "children": []}, {"uid": "DPF-07-02", "label": "Approval & Attestation Agent", "node_type": "agent", "description": "Guides role-scoped G0, G1, and G4 sign-offs in Gemini Enterprise with hard guards.", "is_atomic": true, "details": {"purpose": "Live Gemini Enterprise A2A concierge (DPF Approvals & Attestations) that shows each business stakeholder only their role-assigned work items, walks through plain-English packets + Goldfish findings, and guards binding decisions with ADK require_confirmation=True.", "owner": "Data Platform Governance", "status": "Optional Companion Architecture (ADR-021 · Gemini Enterprise)", "sla": "Interactive Multi-Role Approval Concierge", "platform_service": "Gemini Enterprise A2A Agent on Gemini Platform (dpf-control-plane-api)", "inputs": ["Approver identity, OPEN Firestore work items, plain-English previews, and canonical sha256 digests"], "outputs": ["Explicitly confirmed decisions committed to the Control Plane API and audit trail answers"], "business_rules": ["Defense-in-depth safety: refuses casual chat prose via FunctionTool(..., require_confirmation=True), explicit_user_confirmation=True code check, sha256 digest lock, and server-side SoD/RBAC."], "implementation": {"mode": "adk_agent", "summary": "ADK agent with async non-blocking Control Plane API tools served over A2A v0.3/v1.0 on Cloud Run.", "provisioned_via": "dpf-control-plane/scripts/publish_gemini_enterprise.sh", "runtime": "Gemini Platform (gemini-3-flash-preview) via Cloud Run A2A", "trigger": "SME, Business Owner, Finance, or Merchandising chat in Gemini Enterprise", "entrypoint": "dpf-control-plane/src/dpf_control_plane/agents/approval_concierge/agent.py", "command": "curl -sS https://<YOUR_CONTROL_PLANE_API_URL>/a2a/approval_concierge/.well-known/agent-card.json"}, "agent_config": {"model": "gemini-3-flash-preview", "hitl_mode": "Mandatory Explicit Confirmation (require_confirmation=True)", "skills": ["list_my_pending_approvals", "get_approval_packet", "record_confirmed_decision", "get_product_decision_history"]}}, "children": []}, {"uid": "DPF-07-03", "label": "Work Item & Role Inbox Ledger", "node_type": "crud_module", "description": "Tracks open role-targeted handoffs, SLA timers, and callbacks in Firestore.", "is_atomic": true, "details": {"purpose": "Single-collection ACID operational inbox in Cloud Firestore Native (work_items) tracking every pending cross-role handoff (APPROVE_BRD, RESOLVE_TDD, RESOLVE_BOUNCE, APPROVE_PLAYBACK, REVIEW_GOLDEN_PR, ATTEST_TEST), its assigned role, SLA deadline, nudge count, and Cloud Workflows callback URL.", "owner": "Data Platform Operations", "status": "Optional Companion Architecture (ADR-021 · Firestore Native)", "sla": "Sub-100ms Role Inbox Queries · 7-Day PITR", "platform_service": "Cloud Firestore Native (work_items collection + composite indexes)", "inputs": ["Work-item creation payloads from Gemini Enterprise, Antigravity MCP, and Cloud Workflows"], "outputs": ["Role-filtered open work-item queues and closed work-item state links"], "business_rules": ["A work item can transition out of OPEN exactly once inside an ACID transaction, preventing double approvals or stale-digest races."], "implementation": {"mode": "cloud_service", "summary": "Optional companion Firestore Native work_items collection (ADR-021, deployed outside this repository).", "provisioned_via": "Optional companion ADR-021 Control Plane (deployed outside this repository)", "runtime": "Cloud Firestore Native (us-central1)", "trigger": "POST/GET /api/work-items & /api/work-items/{id}/nudge", "entrypoint": "docs/adr/ADR-021-multi-role-orchestration-and-decision-ledger.md", "command": "pytest tests/unit/test_control_plane_gates.py"}, "crud_entities": [{"entity": "firestore.work_items", "operations": "CRUD", "notes": "Primary owned collection storing open/closed role-targeted handoffs, SLA deadlines, and callback URLs"}, {"entity": "firestore.role_bindings", "operations": "R", "notes": "Read-only role-to-principal/delegate authorization directory"}, {"entity": "firestore.products", "operations": "R", "notes": "Read-only current lifecycle state and active digest pointers"}]}, "children": []}, {"uid": "DPF-07-04", "label": "Immutable Decision Ledger", "node_type": "crud_module", "description": "Commits append-only Who/What/Where/When approvals atomically in Firestore.", "is_atomic": true, "details": {"purpose": "Single-collection append-only audit ledger in Cloud Firestore Native (decisions) recording WHO (verified principal, role, delegate, auth provider), WHAT (product, gate, brd/tdd ref, scope_ids, sha256 artifact_digest, git_commit_sha, goldfish_digest), WHERE (surface, environment, workflow_execution_id), WHEN (server UTC), and WHY (rationale & links).", "owner": "Data Governance & Compliance", "status": "Optional Companion Architecture (ADR-021 · Firestore Native)", "sla": "ACID Append-Only Insert · Zero Mutation or Delete Allowed", "platform_service": "Cloud Firestore Native (decisions collection + Security Rules)", "inputs": ["Authorized SubmitDecisionRequest matching work_item artifact_digest"], "outputs": ["Immutable decisions/{decision_id} document triggering Eventarc mirror"], "business_rules": ["Uses transaction.create() + Firestore security rules denying update/delete so committed governance decisions can never be altered retroactively."], "implementation": {"mode": "cloud_service", "summary": "Optional companion ACID Firestore transaction committing DecisionRecord and closing the work item simultaneously (ADR-021).", "provisioned_via": "Optional companion ADR-021 Control Plane (deployed outside this repository)", "runtime": "Cloud Firestore Native (us-central1)", "trigger": "POST /api/work-items/{id}/decide", "entrypoint": "docs/adr/ADR-021-multi-role-orchestration-and-decision-ledger.md", "command": "pytest tests/unit/test_control_plane_gates.py"}, "crud_entities": [{"entity": "firestore.decisions", "operations": "CR", "notes": "Primary owned append-only audit collection storing Who/What/Where/When/Why governance records"}, {"entity": "firestore.work_items", "operations": "R", "notes": "Read-only verification of OPEN status and SHA-256 artifact_digest match prior to commit"}]}, "children": []}, {"uid": "DPF-07-05", "label": "Decision Mirror & Git Sync", "node_type": "integration", "description": "Streams Firestore decisions via Eventarc to BigQuery and signed Git YAML.", "is_atomic": true, "details": {"purpose": "Event-driven audit projection connector triggered by Eventarc (dpf-decision-created on google.cloud.firestore.document.v1.created) that idempotently mirrors every decision row into BigQuery (<YOUR_CONTROL_PLANE_PROJECT>.dpf_control.decision_ledger) and renders canonical Git contract files (brd-signoff.v1, signoff.v1, test-evidence.v1).", "owner": "Data Platform Operations & Audit", "status": "Optional Companion Architecture (ADR-021 · Eventarc + BigQuery)", "sla": "Near-Real-Time Event-Driven Mirror (< 5s)", "platform_service": "Eventarc, BigQuery (dpf_control.decision_ledger) & Git Projection Renderer", "inputs": ["Firestore document.v1.created CloudEvents (ce-subject: documents/decisions/<id>)"], "outputs": ["Partitioned BigQuery audit rows (row_ids deduped by decision_id) and Git YAML/JSON sign-off contracts"], "business_rules": ["Handles binary application/protobuf Firestore CloudEvents cleanly and deduplicates BigQuery inserts by decision_id so retries never create duplicate audit rows."], "implementation": {"mode": "cloud_service", "summary": "Optional companion Eventarc trigger targeting /api/events/decision-created on Cloud Run plus BigQuery ledger mirror and Git projection (ADR-021).", "provisioned_via": "Optional companion ADR-021 Control Plane (deployed outside this repository)", "runtime": "Eventarc + Cloud Run + BigQuery", "trigger": "Firestore document created in decisions/{decisionId}", "entrypoint": "docs/adr/ADR-021-multi-role-orchestration-and-decision-ledger.md", "command": "gcloud eventarc triggers describe dpf-decision-created --project=<YOUR_CONTROL_PLANE_PROJECT> --location=us-central1"}}, "children": []}, {"uid": "DPF-07-06", "label": "Antigravity MCP & Workbench", "node_type": "ui_workbench", "description": "Bridges Antigravity engineering via MCP and hosts the Approval Workbench UI.", "is_atomic": true, "details": {"purpose": "Dual-surface human & agent boundary: exposes 6 stdio JSON-RPC 2.0 MCP tools (dpf-control-plane-mcp) to Antigravity coding agents for TDD/bounce/G4 handoffs and serves the Cloud Run Approval Workbench web UI for one-click business approvals and ledger inspection.", "owner": "Data Platform Engineering", "status": "Optional Companion Architecture (ADR-021 · Cloud Run + Stdio MCP)", "sla": "Interactive Web UI & Stdio MCP Server", "platform_service": "Cloud Run Approval Workbench & dpf-control-plane-mcp (JSON-RPC 2.0)", "inputs": ["Antigravity MCP tool calls (list_engineering_tasks, bounce_feasibility_to_g0, submit_tdd_for_playback, request_g4_attestations) and browser approvals"], "outputs": ["Cross-plane handoff work items, deep-linked Workbench approval packets, and real-time decision audit history"], "business_rules": ["Enforces the 3-plane boundary: Antigravity never writes fake approvals or edits signoff.yaml by hand; all human decisions route through the Control Plane."], "implementation": {"mode": "cloud_service", "summary": "Optional companion FastAPI static Approval Workbench UI on Cloud Run paired with local stdio MCP client server (ADR-021).", "provisioned_via": "Optional companion ADR-021 Control Plane (deployed outside this repository)", "runtime": "Cloud Run Web App + Antigravity Local Stdio MCP", "trigger": "Antigravity coding session or Browser / Proxy navigation", "entrypoint": "docs/adr/ADR-021-multi-role-orchestration-and-decision-ledger.md", "command": "gcloud run services proxy dpf-control-plane-api --region=us-central1 --project=<YOUR_CONTROL_PLANE_PROJECT>"}}, "children": []}]}]}};
+const TYPE_META = {"capability": {"badge": "DOMAIN", "full_name": "Capability / Functional Domain", "accent": "#1A73E8", "badge_bg": "#E8F0FE", "badge_text": "#174EA6", "dark_badge_bg": "#1E3A8A", "dark_badge_text": "#93C5FD"}, "business_function": {"badge": "BIZ FN", "full_name": "Business Function Module", "accent": "#2563EB", "badge_bg": "#DBEAFE", "badge_text": "#1E40AF", "dark_badge_bg": "#1E3A8A", "dark_badge_text": "#BFDBFE"}, "crud_module": {"badge": "CRUD", "full_name": "CRUD / Data Persistence Module", "accent": "#059669", "badge_bg": "#D1FAE5", "badge_text": "#065F46", "dark_badge_bg": "#064E3B", "dark_badge_text": "#6EE7B7"}, "agent": {"badge": "AGENT", "full_name": "AI Agent / Autonomous Evaluator", "accent": "#7C3AED", "badge_bg": "#EDE9FE", "badge_text": "#5B21B6", "dark_badge_bg": "#4C1D95", "dark_badge_text": "#DDD6FE"}, "integration": {"badge": "INGEST", "full_name": "Integration / Ingestion Module", "accent": "#0891B2", "badge_bg": "#CFFAFE", "badge_text": "#155E75", "dark_badge_bg": "#164E63", "dark_badge_text": "#A5F3FC"}, "ui_workbench": {"badge": "UI / HITL", "full_name": "UI Dashboard / HITL Workbench", "accent": "#D97706", "badge_bg": "#FEF3C7", "badge_text": "#92400E", "dark_badge_bg": "#78350F", "dark_badge_text": "#FDE68A"}};
+const IMPL_META = {"terraform_iac": {"badge": "TERRAFORM", "full_name": "Terraform / Infrastructure-as-Code", "accent": "#0F766E", "badge_bg": "#CCFBF1", "badge_text": "#115E59", "dark_badge_bg": "#134E4A", "dark_badge_text": "#99F6E4"}, "cloud_service": {"badge": "CLOUD RUN", "full_name": "Event-Driven Service / REST API", "accent": "#2563EB", "badge_bg": "#DBEAFE", "badge_text": "#1E40AF", "dark_badge_bg": "#1E3A8A", "dark_badge_text": "#BFDBFE"}, "adk_agent": {"badge": "ADK AGENT", "full_name": "AI Agent (Gemini Platform ADK)", "accent": "#7C3AED", "badge_bg": "#EDE9FE", "badge_text": "#5B21B6", "dark_badge_bg": "#4C1D95", "dark_badge_text": "#DDD6FE"}, "cli_batch": {"badge": "CLI / CRON", "full_name": "CLI Command / Scheduled Batch Job", "accent": "#EA580C", "badge_bg": "#FFEDD5", "badge_text": "#9A3412", "dark_badge_bg": "#7C2D12", "dark_badge_text": "#FED7AA"}, "sql_pipeline": {"badge": "SQL / ELT", "full_name": "SQL / Dataform / Native Platform Rule", "accent": "#059669", "badge_bg": "#D1FAE5", "badge_text": "#065F46", "dark_badge_bg": "#064E3B", "dark_badge_text": "#6EE7B7"}, "chat_ui": {"badge": "CHAT / UI", "full_name": "Human UI / 1-Click Chat Card", "accent": "#D97706", "badge_bg": "#FEF3C7", "badge_text": "#92400E", "dark_badge_bg": "#78350F", "dark_badge_text": "#FDE68A"}, "multi_stack": {"badge": "MULTI-MODE", "full_name": "Multi-Module Pillar (IaC + Services + Agents + UI)", "accent": "#1A73E8", "badge_bg": "#E8F0FE", "badge_text": "#174EA6", "dark_badge_bg": "#1E3A8A", "dark_badge_text": "#93C5FD"}};
+let currentRootUid = "DPF-00";
+let selectedUid = "DPF-00";
+let currentMaxDepth = 99;
+const _initLensParam = (new URLSearchParams(window.location.search).get('lens') || '').toLowerCase();
+let currentLens = (_initLensParam === 'impl' || _initLensParam === 'implementation') ? 'impl' : 'type';
+const _initViewParam = (new URLSearchParams(window.location.search).get('view') || new URLSearchParams(window.location.search).get('layout') || '').toLowerCase();
+let currentLayout = (_initViewParam === 'matrix' || _initViewParam === 'tree' || _initViewParam === 'pillar') ? _initViewParam : "pillar";
+let lastDiagramLayout = "pillar";
+let activeTypeFilter = 'all';
+let activeImplFilter = 'all';
+let activeDatasetFilter = 'all';
+let searchQuery = '';
+let collapsedUids = new Set();
+const _initCardParam = (new URLSearchParams(window.location.search).get('card') || '').toLowerCase();
+let showDetailCard = !(_initCardParam === '0' || _initCardParam === 'hide' || _initCardParam === 'false');
+const _initZoomParam = (new URLSearchParams(window.location.search).get('zoom') || '').toLowerCase();
+let zoomMode = 'fit';
+let zoomScale = 1.0;
+if (_initZoomParam && _initZoomParam !== 'fit') {
+  const _pz = parseFloat(_initZoomParam);
+  if (!isNaN(_pz) && _pz > 0) {
+    zoomMode = 'manual';
+    zoomScale = Math.max(0.2, Math.min(3.0, _pz > 5 ? _pz / 100 : _pz));
+  }
+}
+let lastNaturalW = 880;
+let lastNaturalH = 400;
+let preserveScrollOnRender = false;
+const DATASET_CATALOG = TREE_DATA.dataset_catalog || [];
+const DS_BY_ID = Object.fromEntries(DATASET_CATALOG.map(d => [d.id, d]));
+
+function isNodeAtomic(n) {
+  if (typeof n.is_atomic === 'boolean') return n.is_atomic;
+  if (n.details && typeof n.details.is_atomic === 'boolean') return n.details.is_atomic;
+  return !(n.children && n.children.length > 0);
+}
+
+function resolveImpl(n) {
+  const d = (n && n.details) || {};
+  const raw = (d.implementation && typeof d.implementation === 'object') ? d.implementation : {};
+  const atomic = isNodeAtomic(n || {});
+  const chCount = (n && n.children) ? n.children.length : 0;
+  const plat = d.platform_service || 'Google Cloud';
+  const platL = plat.toLowerCase();
+  const lblL = `${(n && n.label) || ''} ${(n && n.description) || ''}`.toLowerCase();
+  const ac = d.agent_config || {};
+  let defMode = 'cloud_service';
+  if (!atomic && (((n && n.abs_depth) || 0) <= 1 || chCount >= 3)) defMode = 'multi_stack';
+  else if (n && n.node_type === 'agent') defMode = 'adk_agent';
+  else if (n && n.node_type === 'ui_workbench') defMode = 'chat_ui';
+  else if (platL.includes('terraform') || platL.includes('org policy') || platL.includes('taxonomy')) defMode = 'terraform_iac';
+  else if (platL.includes('cli') || platL.includes('scheduler') || platL.includes('cron') || platL.includes('cloud run job') || lblL.includes('cli')) defMode = 'cli_batch';
+  else if (platL.includes('dataform') || platL.includes('sqlx') || platL.includes('auto-dq') || (n && n.node_type === 'crud_module' && platL.includes('bigquery') && !platL.includes('api') && !platL.includes('cloud run'))) defMode = 'sql_pipeline';
+
+  const mode = (raw.mode && IMPL_META[raw.mode]) ? raw.mode : defMode;
+  const meta = IMPL_META[mode] || IMPL_META.cloud_service;
+  return {
+    mode,
+    meta,
+    summary: raw.summary || `Implemented on ${plat} as ${meta.full_name}.`,
+    provisioned_via: raw.provisioned_via || (mode === 'terraform_iac' ? 'Terraform Infrastructure-as-Code' : 'Terraform IAM & Service Config'),
+    runtime: raw.runtime || (mode === 'adk_agent' ? (ac.model || `Gemini Platform ADK (${plat})`) : `${meta.full_name} (${plat})`),
+    trigger: raw.trigger || (mode === 'adk_agent' ? (ac.hitl_mode || 'Event-Driven / HITL') : 'Automated Event / Scheduled Trigger'),
+    entrypoint: raw.entrypoint || ((n && n.uid) ? n.uid.toLowerCase().replace(/-/g, '_') : ''),
+    command: raw.command || ''
+  };
+}
+
+const allNodes = [];
+const presentTypes = new Set();
+const presentImpls = new Set();
+function collectNodes(n, ancestors = []) {
+  const copy = { ...n, ancestors };
+  allNodes.push(copy);
+  presentTypes.add(n.node_type || 'business_function');
+  presentImpls.add(resolveImpl(n).mode);
+  (n.children || []).forEach(c => collectNodes(c, [...ancestors, { uid: n.uid, label: n.label }]));
+}
+collectNodes(TREE_DATA.root);
+
+const selLens = document.getElementById('sel-lens');
+if (selLens) {
+  selLens.value = currentLens;
+  selLens.addEventListener('change', () => {
+    currentLens = selLens.value;
+    activeTypeFilter = 'all';
+    activeImplFilter = 'all';
+    renderTypeChips();
+    render();
+  });
+}
+
+// Populate Root Selector
+const selRoot = document.getElementById('sel-root');
+allNodes.forEach(n => {
+  const opt = document.createElement('option');
+  opt.value = n.uid;
+  opt.textContent = `${n.uid} — ${n.label}`;
+  selRoot.appendChild(opt);
+});
+
+// Populate Node Type or Implementation Filter Chips
+const typeBar = document.getElementById('type-filter-bar');
+function renderTypeChips() {
+  typeBar.innerHTML = '';
+  const atomicCount = allNodes.filter(isNodeAtomic).length;
+
+  if (currentLens === 'impl') {
+    const allChip = document.createElement('button');
+    allChip.className = 'type-chip' + (activeImplFilter === 'all' ? ' active' : '');
+    allChip.textContent = `All Modes (${allNodes.length})`;
+    allChip.onclick = () => { activeImplFilter = 'all'; renderTypeChips(); render(); };
+    typeBar.appendChild(allChip);
+
+    const atomChip = document.createElement('button');
+    atomChip.className = 'type-chip' + (activeImplFilter === 'atomic' ? ' active' : '');
+    atomChip.innerHTML = `<span style="color:var(--accent);font-weight:700">◇</span>ATOMIC (${atomicCount})`;
+    atomChip.title = 'Filter to Atomic Delivery Units';
+    atomChip.onclick = () => {
+      activeImplFilter = (activeImplFilter === 'atomic') ? 'all' : 'atomic';
+      renderTypeChips();
+      render();
+    };
+    typeBar.appendChild(atomChip);
+
+    const implOrder = ['terraform_iac', 'cloud_service', 'adk_agent', 'cli_batch', 'sql_pipeline', 'chat_ui', 'multi_stack'];
+    implOrder.filter(k => presentImpls.has(k)).forEach(k => {
+      const meta = IMPL_META[k];
+      const count = allNodes.filter(n => resolveImpl(n).mode === k).length;
+      const chip = document.createElement('button');
+      chip.className = 'type-chip' + (activeImplFilter === k ? ' active' : '');
+      chip.innerHTML = `<span class="type-dot" style="background:${meta.accent}"></span>${meta.badge} (${count})`;
+      chip.title = meta.full_name;
+      chip.onclick = () => {
+        activeImplFilter = (activeImplFilter === k) ? 'all' : k;
+        renderTypeChips();
+        render();
+      };
+      typeBar.appendChild(chip);
+    });
+    return;
+  }
+
+  const allChip = document.createElement('button');
+  allChip.className = 'type-chip' + (activeTypeFilter === 'all' ? ' active' : '');
+  allChip.textContent = `All Types (${allNodes.length})`;
+  allChip.onclick = () => { activeTypeFilter = 'all'; renderTypeChips(); render(); };
+  typeBar.appendChild(allChip);
+
+  const atomChip = document.createElement('button');
+  atomChip.className = 'type-chip' + (activeTypeFilter === 'atomic' ? ' active' : '');
+  atomChip.innerHTML = `<span style="color:var(--accent);font-weight:700">◇</span>ATOMIC (${atomicCount})`;
+  atomChip.title = 'Filter to Atomic Delivery Units (lowest-level modules delivered as a single unit that cannot be decomposed further)';
+  atomChip.onclick = () => {
+    activeTypeFilter = (activeTypeFilter === 'atomic') ? 'all' : 'atomic';
+    renderTypeChips();
+    render();
+  };
+  typeBar.appendChild(atomChip);
+
+  Array.from(presentTypes).forEach(t => {
+    const meta = TYPE_META[t] || { badge: t.toUpperCase(), full_name: t, accent: '#64748B' };
+    const count = allNodes.filter(n => n.node_type === t).length;
+    const chip = document.createElement('button');
+    chip.className = 'type-chip' + (activeTypeFilter === t ? ' active' : '');
+    chip.innerHTML = `<span class="type-dot" style="background:${meta.accent}"></span>${meta.badge} (${count})`;
+    chip.title = meta.full_name;
+    chip.onclick = () => {
+      activeTypeFilter = (activeTypeFilter === t) ? 'all' : t;
+      renderTypeChips();
+      render();
+    };
+    typeBar.appendChild(chip);
+  });
+}
+renderTypeChips();
+
+const dsBarWrap = document.getElementById('ds-bar');
+const dsFilterBar = document.getElementById('ds-filter-bar');
+function nodeHasDataset(n, dsId) {
+  const ovs = (n.details && n.details.dataset_overlays) || [];
+  return ovs.some(o => o.ds_id === dsId);
+}
+function renderDatasetChips() {
+  if (!DATASET_CATALOG.length) {
+    dsBarWrap.style.display = 'none';
+    return;
+  }
+  dsBarWrap.style.display = 'flex';
+  dsFilterBar.innerHTML = '<span style="font-size:11px;font-weight:700;color:var(--subtle);margin-right:4px">DATASET OVERLAY:</span>';
+  const allBtn = document.createElement('button');
+  allBtn.className = 'ds-chip' + (activeDatasetFilter === 'all' ? ' active' : '');
+  allBtn.textContent = `All ${DATASET_CATALOG.length} Datasets (${allNodes.length})`;
+  allBtn.onclick = () => { activeDatasetFilter = 'all'; renderDatasetChips(); render(); };
+  dsFilterBar.appendChild(allBtn);
+  DATASET_CATALOG.forEach(d => {
+    const cnt = allNodes.filter(n => nodeHasDataset(n, d.id)).length;
+    const chip = document.createElement('button');
+    chip.className = 'ds-chip' + (activeDatasetFilter === d.id ? ' active' : '');
+    chip.innerHTML = `<span class="type-dot" style="background:${d.accent || '#2563EB'}"></span>${esc(d.id)} · ${esc(d.short || d.id)} (${cnt})`;
+    chip.title = `${d.bq_schema || d.id} — ${d.source_files || ''}`;
+    chip.onclick = () => {
+      activeDatasetFilter = (activeDatasetFilter === d.id) ? 'all' : d.id;
+      renderDatasetChips();
+      render();
+    };
+    dsFilterBar.appendChild(chip);
+  });
+}
+renderDatasetChips();
+
+const selDepth = document.getElementById('sel-depth');
+const selLayout = document.getElementById('sel-layout');
+selDepth.value = String(currentMaxDepth);
+selLayout.value = currentLayout;
+
+function applyDepthToCollapsed(maxD) {
+  collapsedUids.clear();
+  if (maxD >= 99) return;
+  const rawSub = findNode(TREE_DATA.root, currentRootUid) || TREE_DATA.root;
+  function mark(n, relD) {
+    if (!n) return;
+    const ch = n.children || [];
+    if (ch.length > 0 && relD >= maxD) {
+      collapsedUids.add(n.uid.toUpperCase());
+    }
+    ch.forEach(c => mark(c, relD + 1));
+  }
+  mark(rawSub, 0);
+}
+
+selRoot.addEventListener('change', () => {
+  currentRootUid = selRoot.value;
+  selectedUid = currentRootUid;
+  collapsedUids.clear();
+  preserveScrollOnRender = false;
+  render();
+});
+selDepth.addEventListener('change', () => {
+  currentMaxDepth = parseInt(selDepth.value, 10);
+  applyDepthToCollapsed(currentMaxDepth);
+  render();
+});
+document.getElementById('btn-collapse-sub').addEventListener('click', () => {
+  currentMaxDepth = 2;
+  selDepth.value = '2';
+  applyDepthToCollapsed(2);
+  render();
+});
+document.getElementById('btn-expand-all').addEventListener('click', () => {
+  currentMaxDepth = 99;
+  selDepth.value = '99';
+  collapsedUids.clear();
+  render();
+});
+function syncMatrixBtn() {
+  const mBtn = document.getElementById('btn-matrix');
+  if (selLayout && selLayout.value !== currentLayout) selLayout.value = currentLayout;
+  if (mBtn) {
+    const isMat = currentLayout === 'matrix';
+    mBtn.textContent = isMat ? 'Diagram (M)' : 'Matrix (M)';
+    mBtn.classList.toggle('btn-active-pill', isMat);
+  }
+}
+
+window.toggleMatrixView = function() {
+  if (currentLayout === 'matrix') {
+    currentLayout = lastDiagramLayout || 'pillar';
+  } else {
+    lastDiagramLayout = currentLayout;
+    currentLayout = 'matrix';
+  }
+  syncMatrixBtn();
+  render();
+};
+
+selLayout.addEventListener('change', () => {
+  currentLayout = selLayout.value;
+  if (currentLayout !== 'matrix') lastDiagramLayout = currentLayout;
+  syncMatrixBtn();
+  render();
+});
+document.getElementById('inp-search').addEventListener('input', (e) => {
+  searchQuery = e.target.value.trim().toLowerCase();
+  render();
+});
+document.getElementById('btn-reset').addEventListener('click', () => {
+  currentRootUid = TREE_DATA.root.uid;
+  selectedUid = currentRootUid;
+  currentMaxDepth = 99;
+  activeTypeFilter = 'all';
+  activeImplFilter = 'all';
+  activeDatasetFilter = 'all';
+  searchQuery = '';
+  collapsedUids.clear();
+  zoomMode = 'fit';
+  zoomScale = 1.0;
+  preserveScrollOnRender = false;
+  document.getElementById('inp-search').value = '';
+  selDepth.value = '99';
+  renderTypeChips();
+  renderDatasetChips();
+  render();
+});
+
+function syncViewportHeights() {
+  const wrap = document.getElementById('svg-container');
+  const card = document.getElementById('detail-panel');
+  if (!wrap) return;
+  if (window.innerWidth <= 1100) {
+    wrap.style.maxHeight = '72vh';
+    if (card) card.style.maxHeight = 'none';
+    return;
+  }
+  const rect = wrap.getBoundingClientRect();
+  const topOffset = Math.max(16, rect.top);
+  const availH = Math.max(420, Math.floor(window.innerHeight - topOffset - 16));
+  wrap.style.maxHeight = `${availH}px`;
+  if (card) card.style.maxHeight = `${availH}px`;
+}
+
+function getFitScale() {
+  const wrap = document.getElementById('svg-container');
+  const availW = Math.max(300, (wrap ? wrap.clientWidth : 900) - 32);
+  return Math.max(0.2, Math.min(1.0, availW / Math.max(1, lastNaturalW)));
+}
+
+function getEffectiveScale() {
+  return zoomMode === 'fit' ? getFitScale() : zoomScale;
+}
+
+function updateZoomHud(scaleVal) {
+  const pctEl = document.getElementById('zoom-pct-label');
+  const fitBtn = document.getElementById('btn-zoom-fit');
+  const oneBtn = document.getElementById('btn-zoom-100');
+  if (pctEl) pctEl.textContent = `${Math.round(scaleVal * 100)}%`;
+  if (fitBtn) fitBtn.classList.toggle('active', zoomMode === 'fit');
+  if (oneBtn) oneBtn.classList.toggle('active', zoomMode === 'manual' && Math.abs(scaleVal - 1.0) < 0.01);
+}
+
+function applySvgZoom() {
+  const wrap = document.getElementById('svg-container');
+  const svgEl = wrap ? wrap.querySelector('svg') : null;
+  const s = getEffectiveScale();
+  if (svgEl) {
+    svgEl.style.width = `${Math.round(lastNaturalW * s)}px`;
+    svgEl.style.height = `${Math.round(lastNaturalH * s)}px`;
+  }
+  updateZoomHud(s);
+}
+
+function setDiagramZoom(nextScale, mode = 'manual', clientX = null, clientY = null) {
+  const wrap = document.getElementById('svg-container');
+  const svgEl = wrap ? wrap.querySelector('svg') : null;
+  if (!wrap || !svgEl || currentLayout === 'matrix') return;
+
+  const oldScale = getEffectiveScale();
+  const rect = wrap.getBoundingClientRect();
+  const vx = (typeof clientX === 'number') ? (clientX - rect.left) : (wrap.clientWidth / 2);
+  const vy = (typeof clientY === 'number') ? (clientY - rect.top) : (wrap.clientHeight / 2);
+  const contentX = (wrap.scrollLeft + vx - svgEl.offsetLeft) / oldScale;
+  const contentY = (wrap.scrollTop + vy - svgEl.offsetTop) / oldScale;
+
+  zoomMode = mode;
+  if (mode === 'manual') {
+    zoomScale = Math.max(0.2, Math.min(3.0, nextScale));
+  }
+  const applied = getEffectiveScale();
+  svgEl.style.width = `${Math.round(lastNaturalW * applied)}px`;
+  svgEl.style.height = `${Math.round(lastNaturalH * applied)}px`;
+
+  if (mode === 'fit') {
+    wrap.scrollLeft = 0;
+    wrap.scrollTop = 0;
+  } else {
+    wrap.scrollLeft = Math.max(0, Math.round(contentX * applied + svgEl.offsetLeft - vx));
+    wrap.scrollTop = Math.max(0, Math.round(contentY * applied + svgEl.offsetTop - vy));
+  }
+  updateZoomHud(applied);
+}
+
+function stepDiagramZoom(delta, clientX = null, clientY = null) {
+  const cur = getEffectiveScale();
+  const next = Math.round((cur + delta) * 20) / 20;
+  setDiagramZoom(next, 'manual', clientX, clientY);
+}
+
+function syncCardVisibility() {
+  const grid = document.getElementById('workspace-grid');
+  const btn = document.getElementById('btn-toggle-card');
+  const floatBtn = document.getElementById('btn-floating-show-card');
+  if (grid) grid.classList.toggle('card-hidden', !showDetailCard);
+  if (btn) {
+    btn.textContent = showDetailCard ? 'Hide Card (D)' : 'Show Card (D)';
+    btn.classList.toggle('btn-active-pill', !showDetailCard);
+  }
+  if (floatBtn) {
+    floatBtn.textContent = `📋 ${selectedUid} · Show Spec Card (D)`;
+  }
+}
+
+window.toggleDetailCard = function(force) {
+  showDetailCard = typeof force === 'boolean' ? force : !showDetailCard;
+  syncCardVisibility();
+  requestAnimationFrame(() => {
+    syncViewportHeights();
+    if (zoomMode === 'fit' && currentLayout !== 'matrix') applySvgZoom();
+  });
+};
+
+function toggleTheme() {
+  const htmlEl = document.documentElement;
+  htmlEl.dataset.theme = htmlEl.dataset.theme === 'dark' ? 'light' : 'dark';
+  render();
+}
+document.getElementById('btn-matrix').addEventListener('click', () => toggleMatrixView());
+document.getElementById('btn-toggle-card').addEventListener('click', () => toggleDetailCard());
+document.getElementById('btn-theme').addEventListener('click', toggleTheme);
+document.getElementById('btn-zoom-in').addEventListener('click', () => stepDiagramZoom(0.15));
+document.getElementById('btn-zoom-out').addEventListener('click', () => stepDiagramZoom(-0.15));
+document.getElementById('btn-zoom-fit').addEventListener('click', () => setDiagramZoom(1.0, 'fit'));
+document.getElementById('btn-zoom-100').addEventListener('click', () => setDiagramZoom(1.0, 'manual'));
+document.getElementById('zoom-pct-label').addEventListener('click', () => {
+  if (zoomMode === 'fit') setDiagramZoom(1.0, 'manual');
+  else setDiagramZoom(1.0, 'fit');
+});
+
+(function initCanvasZoomAndPan() {
+  const wrap = document.getElementById('svg-container');
+  if (!wrap) return;
+
+  wrap.addEventListener('wheel', (e) => {
+    if (currentLayout === 'matrix') return;
+    if (e.ctrlKey || e.metaKey) {
+      e.preventDefault();
+      const cur = getEffectiveScale();
+      const clampedDelta = Math.max(-45, Math.min(45, e.deltaY));
+      const factor = Math.exp(-clampedDelta * 0.0045);
+      setDiagramZoom(cur * factor, 'manual', e.clientX, e.clientY);
+    }
+  }, { passive: false });
+
+  let panState = null;
+  let suppressClickAfterPan = false;
+
+  wrap.addEventListener('mousedown', (e) => {
+    if (e.button !== 0 || currentLayout === 'matrix') return;
+    panState = {
+      x: e.clientX,
+      y: e.clientY,
+      sl: wrap.scrollLeft,
+      st: wrap.scrollTop,
+      moved: false
+    };
+  });
+
+  window.addEventListener('mousemove', (e) => {
+    if (!panState) return;
+    const dx = e.clientX - panState.x;
+    const dy = e.clientY - panState.y;
+    if (!panState.moved && Math.hypot(dx, dy) > 5) {
+      panState.moved = true;
+      wrap.classList.add('is-panning');
+    }
+    if (panState.moved) {
+      e.preventDefault();
+      wrap.scrollLeft = panState.sl - dx;
+      wrap.scrollTop = panState.st - dy;
+    }
+  });
+
+  window.addEventListener('mouseup', () => {
+    if (!panState) return;
+    if (panState.moved) {
+      suppressClickAfterPan = true;
+      setTimeout(() => { suppressClickAfterPan = false; }, 50);
+    }
+    panState = null;
+    wrap.classList.remove('is-panning');
+  });
+
+  wrap.addEventListener('click', (e) => {
+    if (suppressClickAfterPan) {
+      e.stopPropagation();
+      e.preventDefault();
+      suppressClickAfterPan = false;
+    }
+  }, true);
+})();
+
+window.addEventListener('scroll', syncViewportHeights, { passive: true });
+window.addEventListener('resize', () => {
+  syncViewportHeights();
+  if (zoomMode === 'fit' && currentLayout !== 'matrix') applySvgZoom();
+});
+
+window.addEventListener('keydown', (e) => {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA') return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === 't' || e.key === 'T') toggleTheme();
+  if (e.key === 'd' || e.key === 'D') toggleDetailCard();
+  if (e.key === 'm' || e.key === 'M') toggleMatrixView();
+  if (e.key === '+' || e.key === '=') { e.preventDefault(); stepDiagramZoom(0.15); }
+  if (e.key === '-' || e.key === '_') { e.preventDefault(); stepDiagramZoom(-0.15); }
+  if (e.key === '0') { e.preventDefault(); setDiagramZoom(1.0, 'fit'); }
+  if (e.key === '1') { e.preventDefault(); setDiagramZoom(1.0, 'manual'); }
+});
+
+function findNode(n, uid, ancestors = []) {
+  if (n.uid.toUpperCase() === uid.toUpperCase()) return { ...n, ancestors };
+  for (const c of (n.children || [])) {
+    const found = findNode(c, uid, [...ancestors, { uid: n.uid, label: n.label }]);
+    if (found) return found;
+  }
+  return null;
+}
+
+function pruneNode(n, relDepth) {
+  const rawChildren = n.children || [];
+  const totalChildren = rawChildren.length;
+  const isCollapsed = collapsedUids.has(n.uid.toUpperCase());
+  const children = (!isCollapsed && totalChildren > 0)
+    ? rawChildren.map(c => pruneNode(c, relDepth + 1))
+    : [];
+  const hiddenCount = isCollapsed ? totalChildren : 0;
+  return { ...n, rel_depth: relDepth, children, totalChildren, isCollapsed, hiddenCount };
+}
+
+window.toggleNodeCollapse = function(ev, uid) {
+  if (ev) ev.stopPropagation();
+  const key = uid.toUpperCase();
+  const targetNode = findNode(TREE_DATA.root, uid);
+  if (collapsedUids.has(key)) {
+    // Expanding (+): reveal ONLY the immediate layer below; keep direct children collapsed
+    collapsedUids.delete(key);
+    if (targetNode && targetNode.children) {
+      targetNode.children.forEach(c => {
+        if (c.children && c.children.length > 0) {
+          collapsedUids.add(c.uid.toUpperCase());
+        }
+      });
+    }
+  } else {
+    // Collapsing (−): collapse this node
+    collapsedUids.add(key);
+  }
+  selectedUid = uid;
+  render();
+};
+
+function wrapTwoLines(text, maxChars) {
+  const words = (text || '').trim().split(/\s+/);
+  if (!words.length) return [''];
+  const lines = [];
+  let curr = words[0];
+  for (let i = 1; i < words.length; i++) {
+    if (curr.length + 1 + words[i].length <= maxChars) curr += ' ' + words[i];
+    else { lines.push(curr); curr = words[i]; }
+  }
+  lines.push(curr);
+  if (lines.length > 2) {
+    let second = lines[1];
+    second = second.length > maxChars - 3 ? second.slice(0, maxChars - 3) + '...' : second + '...';
+    return [lines[0], second];
+  }
+  return lines;
+}
+
+function palette(relDepth, nodeType, isDark, nodeObj) {
+  let tm = TYPE_META[nodeType] || { badge: 'BIZ FN', accent: '#2563EB', badge_bg: '#DBEAFE', badge_text: '#1E40AF', dark_badge_bg: '#1E3A8A', dark_badge_text: '#BFDBFE' };
+  if (currentLens === 'impl' && nodeObj) {
+    tm = resolveImpl(nodeObj).meta;
+  }
+  if (relDepth === 0) {
+    return {
+      fill: '#0F172A', stroke: '#38BDF8', accent: currentLens === 'impl' ? tm.accent : '#38BDF8',
+      uidBg: '#1E293B', uidText: '#38BDF8', label: '#FFFFFF', desc: '#CBD5E1',
+      badge: tm.badge, badgeBg: '#1E293B', badgeText: currentLens === 'impl' ? '#38BDF8' : '#E2E8F0'
+    };
+  }
+  if (isDark) {
+    return {
+      fill: relDepth === 1 ? '#1E293B' : '#111827',
+      stroke: relDepth === 1 ? '#3B82F6' : '#334155',
+      accent: tm.accent,
+      uidBg: '#0F172A', uidText: '#93C5FD', label: '#F8FAFC', desc: '#94A3B8',
+      badge: tm.badge, badgeBg: tm.dark_badge_bg || '#1E3A8A', badgeText: tm.dark_badge_text || '#BFDBFE'
+    };
+  }
+  if (relDepth === 1) {
+    return {
+      fill: '#F8FAFC', stroke: '#1A73E8', accent: tm.accent,
+      uidBg: '#E8F0FE', uidText: '#174EA6', label: '#0F172A', desc: '#475569',
+      badge: tm.badge, badgeBg: tm.badge_bg, badgeText: tm.badge_text
+    };
+  }
+  return {
+    fill: '#FFFFFF', stroke: '#CBD5E1', accent: tm.accent,
+    uidBg: '#F1F5F9', uidText: '#0F172A', label: '#0F172A', desc: '#475569',
+    badge: tm.badge, badgeBg: tm.badge_bg, badgeText: tm.badge_text
+  };
+}
+
+function esc(s) {
+  return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function renderDetailCard(uid) {
+  const node = findNode(TREE_DATA.root, uid) || findNode(TREE_DATA.root, currentRootUid);
+  if (!node) return;
+  const tm = TYPE_META[node.node_type] || { badge: 'MODULE', full_name: node.node_type, accent: '#2563EB', badge_bg: '#DBEAFE', badge_text: '#1E40AF' };
+  const d = node.details || {};
+  const trail = (node.ancestors || []).map(a => a.uid).concat([node.uid]).join(' ▸ ');
+
+  let typeSpecificHtml = '';
+  if (node.node_type === 'crud_module' && d.crud_entities && d.crud_entities.length) {
+    const rows = d.crud_entities.map(ent => {
+      const ops = (ent.operations || 'CRUD').toUpperCase();
+      const badges = ['C', 'R', 'U', 'D'].map(letter =>
+        ops.includes(letter)
+          ? `<span class="crud-op on-${letter}">${letter}</span>`
+          : `<span class="crud-op off">${letter}</span>`
+      ).join('');
+      return `<tr>
+        <td><strong>${esc(ent.entity)}</strong><br/><span style="font-size:11px;color:var(--subtle)">${esc(ent.notes || '')}</span></td>
+        <td style="white-space:nowrap">${badges}</td>
+      </tr>`;
+    }).join('');
+    typeSpecificHtml = `
+      <div class="detail-section">
+        <h3>CRUD Data Entities &amp; Operations</h3>
+        <table class="crud-table">
+          <thead><tr><th>Entity / Table</th><th>C · R · U · D</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>`;
+  } else if (node.node_type === 'agent' && d.agent_config) {
+    const ac = d.agent_config;
+    const skills = (ac.skills || []).map(s => `<span class="skill-pill">${esc(s)}</span>`).join('');
+    typeSpecificHtml = `
+      <div class="detail-section">
+        <h3>AI Agent Configuration &amp; Autonomy</h3>
+        <div class="agent-box">
+          <div><strong>Runtime / Model:</strong> ${esc(ac.model || 'Gemini Platform ADK Agent')}</div>
+          <div><strong>Autonomy / HITL Mode:</strong> ${esc(ac.hitl_mode || 'Autonomous with 1-Click Steward Approval')}</div>
+          ${skills ? `<div><strong>Skills &amp; MCP Tools:</strong><br/>${skills}</div>` : ''}
+        </div>
+      </div>`;
+  }
+
+  const inputsHtml = (d.inputs || []).map(i => `<li>${esc(i)}</li>`).join('');
+  const outputsHtml = (d.outputs || []).map(o => `<li>${esc(o)}</li>`).join('');
+  const rulesHtml = (d.business_rules || []).map(r => `<li>${esc(r)}</li>`).join('');
+
+  const children = node.children || [];
+  const atomic = isNodeAtomic(node);
+  const atomicBadgeHtml = atomic
+    ? `<span class="ntype-badge" style="background:var(--surface-alt);border:1px solid var(--border);color:var(--muted)" title="Atomic Delivery Unit">◇ Atomic</span>`
+    : '';
+
+  let childrenHtml = '';
+  if (children.length) {
+    const items = children.map(c => {
+      const ctm = currentLens === 'impl'
+        ? resolveImpl(c).meta
+        : (TYPE_META[c.node_type] || { badge: 'FN', badge_bg: '#F1F5F9', badge_text: '#334155', accent: '#64748B' });
+      const cAtom = isNodeAtomic(c) ? `<span title="Atomic Delivery Unit" style="display:inline-block;color:${ctm.accent || '#64748B'};font-family:monospace;font-size:12px;margin-right:6px">◇</span>` : '';
+      return `<div class="child-item" onclick="selectNode('${esc(c.uid)}')">
+        <span><strong style="font-family:monospace">${esc(c.uid)}</strong> · ${esc(c.label)}</span>
+        <span>${cAtom}<span class="ntype-badge" style="background:${ctm.badge_bg};color:${ctm.badge_text};font-size:10px">${esc(ctm.badge)}</span></span>
+      </div>`;
+    }).join('');
+    childrenHtml = `
+      <div class="detail-section">
+        <h3>Direct Sub-Functions (${children.length})</h3>
+        <div class="child-pill-list">${items}</div>
+      </div>`;
+  }
+
+  const impl = resolveImpl(node);
+  const implMeta = impl.meta;
+  const implSectionHtml = `
+    <div class="detail-section">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px">
+        <h3 style="margin:0">How It's Built &amp; Run</h3>
+        <span class="ntype-badge" style="background:${implMeta.badge_bg};color:${implMeta.badge_text}" title="${esc(implMeta.full_name)}">${esc(implMeta.badge)} · ${esc(implMeta.full_name)}</span>
+      </div>
+      <div class="impl-box" style="border-left-color:${implMeta.accent}">
+        <p class="impl-summary">${esc(impl.summary)}</p>
+        <div class="impl-grid">
+          <div class="impl-cell">
+            <span>Day-0 Setup (Provisioned Via)</span>
+            <strong>${esc(impl.provisioned_via)}</strong>
+          </div>
+          <div class="impl-cell">
+            <span>Day-2 Runtime (Executes As)</span>
+            <strong>${esc(impl.runtime)}</strong>
+          </div>
+          <div class="impl-cell">
+            <span>How Triggered</span>
+            <strong>${esc(impl.trigger)}</strong>
+          </div>
+          <div class="impl-cell">
+            <span>Source / Entrypoint</span>
+            <strong style="font-family:'JetBrains Mono',monospace;font-size:10.8px">${esc(impl.entrypoint)}</strong>
+          </div>
+        </div>
+        ${impl.command ? `<div class="impl-cmd" title="Runnable CLI / Infrastructure Command">$ ${esc(impl.command)}</div>` : ''}
+      </div>
+    </div>`;
+
+  const isCurrentRoot = node.uid.toUpperCase() === currentRootUid.toUpperCase();
+  const focusBtnHtml = isCurrentRoot
+    ? (node.parent_uid
+        ? `<button class="btn-secondary" onclick="reroot('${esc(node.parent_uid)}')">↑ Climb to Parent (${esc(node.parent_uid)})</button>`
+        : `<button class="btn-secondary" disabled>Viewing Top-Level Root</button>`)
+    : `<button class="btn-primary" onclick="reroot('${esc(node.uid)}')">Focus Subtree Here (${esc(node.uid)})</button>`;
+  const isNodeCollapsed = collapsedUids.has(node.uid.toUpperCase());
+  const collapseBtnHtml = (children.length > 0)
+    ? `<button class="btn-secondary" onclick="toggleNodeCollapse(event, '${esc(node.uid)}')">${isNodeCollapsed ? `+ Expand Layer (${children.length})` : '− Collapse Layer'}</button>`
+    : '';
+
+  document.getElementById('detail-panel').innerHTML = `
+    <div class="detail-header">
+      <div class="detail-badges">
+        <div style="display:flex;align-items:center;gap:6px">
+          <span class="uid-badge">${esc(node.uid)}</span>
+          ${atomicBadgeHtml}
+        </div>
+        <div style="display:flex;align-items:center;gap:6px">
+          <span class="ntype-badge" style="background:${tm.badge_bg};color:${tm.badge_text}">${esc(tm.full_name)}</span>
+          <button class="btn-card-close" onclick="toggleDetailCard(false)" title="Hide Right-Hand Specification Card (Shortcut: D)">✕ Hide</button>
+        </div>
+      </div>
+      <h2 class="detail-title">${esc(node.label)}</h2>
+      <div class="detail-Path">Hierarchy: ${esc(trail)}</div>
+      <div class="detail-actions">
+        ${focusBtnHtml}
+        ${collapseBtnHtml}
+      </div>
+    </div>
+
+    <div class="detail-section">
+      <h3>Functional Purpose &amp; Description</h3>
+      <p>${esc(d.purpose || node.description)}</p>
+    </div>
+
+    ${implSectionHtml}
+
+    <div class="meta-grid">
+      <div class="meta-item">
+        <span>Target Platform</span>
+        <strong>${esc(d.platform_service || 'Google Cloud')}</strong>
+      </div>
+      <div class="meta-item">
+        <span>Owner / SLA</span>
+        <strong>${esc(d.owner || 'Domain Lead')}</strong>
+      </div>
+    </div>
+
+    ${typeSpecificHtml}
+
+    ${(() => {
+      const ovs = d.dataset_overlays || [];
+      if (!ovs.length) return '';
+      const cards = ovs.map(ov => {
+        const dm = DS_BY_ID[ov.ds_id] || { id: ov.ds_id, accent: '#2563EB' };
+        return `<div class="ds-row-box" style="border-left-color:${dm.accent || '#2563EB'}">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:${dm.accent || '#2563EB'}">${esc(ov.ds_id)} · ${esc(ov.table || '')}</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;padding:1px 6px;border-radius:4px;background:var(--surface);border:1px solid var(--border);color:var(--muted)">${esc(ov.role || 'DATA')}</span>
+          </div>
+          <div style="font-weight:600;color:var(--text)">Source: ${esc(ov.source_asset || '')}</div>
+          <div style="font-size:11.5px;color:var(--subtle)">${esc(ov.notes || '')}</div>
+        </div>`;
+      }).join('');
+      return `<div class="detail-section">
+        <h3>Overlaid Datasets &amp; Source Files (${ovs.length})</h3>
+        <div>${cards}</div>
+      </div>`;
+    })()}
+
+    <div class="detail-section">
+      <h3>Inputs &amp; Triggers</h3>
+      <ul class="detail-list">${inputsHtml}</ul>
+    </div>
+
+    <div class="detail-section">
+      <h3>Outputs &amp; State Changes</h3>
+      <ul class="detail-list">${outputsHtml}</ul>
+    </div>
+
+    <div class="detail-section">
+      <h3>Business Rules &amp; Validations</h3>
+      <ul class="detail-list">${rulesHtml}</ul>
+    </div>
+
+    ${childrenHtml}
+  `;
+}
+
+function render() {
+  const isDark = document.documentElement.dataset.theme === 'dark';
+  const rawSub = findNode(TREE_DATA.root, currentRootUid) || findNode(TREE_DATA.root, TREE_DATA.root.uid);
+  selRoot.value = rawSub.uid;
+  const sub = pruneNode(rawSub, 0);
+
+  document.getElementById('hdr-title').textContent =
+    `${TREE_DATA.capability_name} (Root: ${sub.uid})`;
+
+  // Update breadcrumbs
+  const crumbBar = document.getElementById('crumb-bar');
+  crumbBar.innerHTML = '';
+  (rawSub.ancestors || []).forEach(a => {
+    const btn = document.createElement('button');
+    btn.className = 'crumb';
+    btn.textContent = `${a.uid} ${a.label}`;
+    btn.onclick = () => { currentRootUid = a.uid; selectedUid = a.uid; preserveScrollOnRender = false; render(); };
+    crumbBar.appendChild(btn);
+    const sep = document.createElement('span');
+    sep.textContent = '▸';
+    sep.style.color = '#94A3B8';
+    crumbBar.appendChild(sep);
+  });
+  const activeBtn = document.createElement('button');
+  activeBtn.className = 'crumb active';
+  activeBtn.textContent = `${sub.uid} ${sub.label}`;
+  crumbBar.appendChild(activeBtn);
+  syncMatrixBtn();
+
+  const wrapEl = document.getElementById('svg-container');
+  const zoomHudEl = document.getElementById('zoom-hud');
+
+  if (currentLayout === 'matrix') {
+    wrapEl.classList.add('is-matrix');
+    if (zoomHudEl) zoomHudEl.classList.add('hidden');
+    const flat = [];
+    function collectSub(n) {
+      flat.push(n);
+      (n.children || []).forEach(collectSub);
+    }
+    collectSub(sub);
+    let mappedCount = 0;
+    const rowsHtml = [];
+    flat.forEach(b => {
+      const bd = b.details || {};
+      const dso = bd.dataset_overlays || [];
+      const cruds = bd.crud_entities || [];
+      const isMapped = dso.length > 0 || cruds.length > 0;
+      if (isMapped) mappedCount++;
+
+      const atomic = isNodeAtomic(b);
+      const bImpl = resolveImpl(b);
+      const matchesType = currentLens === 'impl'
+        ? (activeImplFilter === 'all' || (activeImplFilter === 'atomic' ? atomic : bImpl.mode === activeImplFilter))
+        : (activeTypeFilter === 'all' || (activeTypeFilter === 'atomic' ? atomic : b.node_type === activeTypeFilter));
+      const matchesDataset = activeDatasetFilter === 'all' || nodeHasDataset(b, activeDatasetFilter);
+      const searchBlob = (JSON.stringify(dso) + ' ' + JSON.stringify(cruds) + ' ' + JSON.stringify(bImpl)).toLowerCase();
+      const matchesSearch = !searchQuery ||
+        b.uid.toLowerCase().includes(searchQuery) ||
+        b.label.toLowerCase().includes(searchQuery) ||
+        b.description.toLowerCase().includes(searchQuery) ||
+        searchBlob.includes(searchQuery);
+      if (!matchesType || !matchesDataset || !matchesSearch) return;
+
+      const tm = TYPE_META[b.node_type] || { badge: 'FN', badge_bg: '#DBEAFE', badge_text: '#1E40AF', accent: '#2563EB' };
+      const isSel = b.uid.toUpperCase() === selectedUid.toUpperCase();
+      const indentPx = b.rel_depth * 14;
+      const atomMark = atomic ? `<span title="Atomic Delivery Unit" style="color:${tm.accent};font-family:monospace;font-weight:700;margin-left:5px">◇</span>` : '';
+
+      let dsCol = '';
+      let srcCol = '';
+      if (dso.length > 0) {
+        dsCol = dso.map(x => `<div style="margin-bottom:4px"><span class="ds-mini-pill">${esc(x.ds_id || 'DS')}</span><strong style="font-family:'JetBrains Mono',monospace;font-size:11px">${esc(x.table || '')}</strong> <span style="font-size:10px;color:var(--subtle)">[${esc(x.role || 'DATA')}]</span></div>`).join('');
+        srcCol = dso.map(x => `<div style="margin-bottom:4px"><span style="font-weight:600">${esc(x.source_asset || '')}</span>${x.notes ? ` <span style="color:var(--subtle)">— ${esc(x.notes)}</span>` : ''}</div>`).join('');
+      } else if (cruds.length > 0) {
+        dsCol = cruds.map(c => `<div style="font-family:'JetBrains Mono',monospace;font-size:11px"><strong>${esc(c.entity)}</strong> (${esc(c.operations)})</div>`).join('');
+        srcCol = `<div><strong>Setup:</strong> ${esc(bImpl.provisioned_via)}</div><div style="color:var(--subtle)"><strong>Runtime:</strong> ${esc(bImpl.runtime)}</div>`;
+      } else {
+        dsCol = `<span style="color:var(--subtle)">Platform: ${esc(bd.platform_service || 'Google Cloud')}</span>`;
+        srcCol = `<div><strong>Setup:</strong> ${esc(bImpl.provisioned_via)}</div><div style="color:var(--subtle)"><strong>Runtime:</strong> ${esc(bImpl.runtime)}</div>`;
+      }
+
+      rowsHtml.push(`<tr class="matrix-row${isSel ? ' selected' : ''}" onclick="selectNode('${esc(b.uid)}')" ondblclick="currentLayout=lastDiagramLayout||'pillar';syncMatrixBtn();reroot('${esc(b.uid)}')">
+        <td style="white-space:nowrap;padding-left:${10 + indentPx}px"><span class="uid-badge" style="font-size:11px;padding:3px 7px">${esc(b.uid)}</span>${atomMark}</td>
+        <td>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:2px">
+            <strong>${esc(b.label)}</strong>
+            <span class="ntype-badge" style="background:${tm.badge_bg};color:${tm.badge_text};font-size:9.5px;padding:2px 7px">${esc(tm.badge)}</span>
+            <span class="ntype-badge" style="background:${bImpl.meta.badge_bg};color:${bImpl.meta.badge_text};font-size:9.5px;padding:2px 7px" title="${esc(bImpl.meta.full_name)}">${esc(bImpl.meta.badge)}</span>
+          </div>
+          <div style="font-size:11.5px;color:var(--subtle)">${esc(b.description)}</div>
+        </td>
+        <td>${dsCol}</td>
+        <td style="font-size:11.5px">${srcCol}</td>
+      </tr>`);
+    });
+
+    const pct = flat.length ? Math.round((mappedCount / flat.length) * 100) : 100;
+    const matrixHtml = `
+      <div class="matrix-summary-bar">
+        <div><strong>Process ↔ Dataset Mapping Matrix:</strong> Showing <strong>${rowsHtml.length}</strong> of <strong>${flat.length}</strong> functions · <span style="color:#059669;font-weight:700">${mappedCount}/${flat.length} (${pct}%) Mapped</span></div>
+      </div>
+      <table class="matrix-table">
+        <thead>
+          <tr>
+            <th style="width:155px">UID &amp; Level</th>
+            <th style="width:27%">Process Function &amp; Role</th>
+            <th style="width:31%">Associated Datasets &amp; BigQuery Tables</th>
+            <th>Raw Source Files / Provenance Notes</th>
+          </tr>
+        </thead>
+        <tbody>${rowsHtml.join('')}</tbody>
+      </table>`;
+    wrapEl.innerHTML = matrixHtml;
+    renderDetailCard(selectedUid);
+    syncCardVisibility();
+    syncViewportHeights();
+    return;
+  }
+
+  wrapEl.classList.remove('is-matrix');
+  if (zoomHudEl) zoomHudEl.classList.remove('hidden');
+
+  // Layout computation
+  const boxes = [];
+  const edges = [];
+  let canvasW = 880, canvasH = 400;
+
+  if (currentLayout === 'pillar') {
+    const marginX = 38, topY = 20, rootW = 450, rootH = 74, colBaseW = 398, cardH = 72, indentStep = 28, vGap = 16, colGap = 36, rootToL1 = 48;
+    function maxRelD(n) {
+      if (!n.children || !n.children.length) return n.rel_depth;
+      return Math.max(...n.children.map(maxRelD));
+    }
+    const extraLevels = Math.max(0, maxRelD(sub) - 1);
+    const colW = colBaseW + extraLevels * indentStep;
+    const l1 = sub.children || [];
+    const numCols = Math.max(1, l1.length);
+    const totalColsW = numCols * colW + (numCols - 1) * colGap;
+    canvasW = Math.max(rootW + 2 * marginX, totalColsW + 2 * marginX, 780);
+    const colsStartX = (canvasW - totalColsW) / 2;
+    const rootX = (canvasW - rootW) / 2;
+    boxes.push({ ...sub, x: rootX, y: topY, w: rootW, h: rootH });
+    const rootCx = rootX + rootW / 2;
+    const rootBy = topY + rootH;
+    const l1TopY = rootBy + rootToL1;
+    const busY = rootBy + rootToL1 / 2;
+    let maxBottom = rootBy;
+
+    if (l1.length > 0) {
+      edges.push({ x1: rootCx, y1: rootBy, x2: rootCx, y2: busY, color: '#64748B', w: 1.75 });
+      const xs = l1.map((_, idx) => colsStartX + idx * (colW + colGap) + colW / 2).concat([rootCx]);
+      const minX = Math.min(...xs), maxX = Math.max(...xs);
+      if (maxX > minX) edges.push({ x1: minX, y1: busY, x2: maxX, y2: busY, color: '#64748B', w: 1.75 });
+    }
+
+    l1.forEach((l1Node, idx) => {
+      const colX = colsStartX + idx * (colW + colGap);
+      boxes.push({ ...l1Node, x: colX, y: l1TopY, w: colW, h: cardH });
+      edges.push({ x1: colX + colW / 2, y1: busY, x2: colX + colW / 2, y2: l1TopY, color: '#64748B', w: 1.75 });
+      let currY = l1TopY + cardH;
+
+      function walkVertical(pNode, pX, pTop) {
+        const ch = pNode.children || [];
+        const spineX = pX - 14;
+        const pMidY = pTop + cardH / 2;
+        if (pNode.rel_depth === 1 && pNode.totalChildren > 0) {
+          edges.push({ x1: spineX, y1: pMidY, x2: pX, y2: pMidY, color: '#94A3B8', w: 1.5 });
+        }
+        if (!ch.length) return;
+        let lastMidY = pMidY;
+        ch.forEach(c => {
+          currY += vGap;
+          const cX = colX + (c.rel_depth - 1) * indentStep;
+          const cW = colW - (c.rel_depth - 1) * indentStep;
+          const cTop = currY;
+          boxes.push({ ...c, x: cX, y: cTop, w: cW, h: cardH });
+          const midY = cTop + cardH / 2;
+          lastMidY = Math.max(lastMidY, midY);
+          edges.push({ x1: spineX, y1: midY, x2: cX, y2: midY, color: '#94A3B8', w: 1.5 });
+          currY += cardH;
+          if (c.children && c.children.length) walkVertical(c, cX, cTop);
+        });
+        edges.push({ x1: spineX, y1: pMidY, x2: spineX, y2: lastMidY, color: '#94A3B8', w: 1.5 });
+      }
+      walkVertical(l1Node, colX, l1TopY);
+      maxBottom = Math.max(maxBottom, currY);
+    });
+    canvasH = maxBottom + 28;
+  } else {
+    const marginX = 32, topY = 20, leafW = 348, cardH = 72, hGap = 22, vGap = 46;
+    function measure(n) {
+      const ch = n.children || [];
+      if (!ch.length) { n._w = leafW; return leafW; }
+      const sum = ch.map(measure).reduce((a, b) => a + b, 0) + (ch.length - 1) * hGap;
+      n._w = Math.max(leafW, sum);
+      return n._w;
+    }
+    const totW = measure(sub);
+    canvasW = Math.max(780, totW + 2 * marginX);
+    let maxBottom = topY;
+    function place(n, leftX, y, pCx, pBy) {
+      const w = n.rel_depth === 0 ? 420 : leafW;
+      const x = leftX + (n._w - w) / 2;
+      boxes.push({ ...n, x, y, w, h: cardH });
+      const myBy = y + cardH;
+      const myCx = x + w / 2;
+      maxBottom = Math.max(maxBottom, myBy);
+      const ch = n.children || [];
+      if (ch.length) {
+        const busY = myBy + vGap / 2;
+        edges.push({ x1: myCx, y1: myBy, x2: myCx, y2: busY, color: '#64748B', w: 1.75 });
+        const chSum = ch.reduce((a, c) => a + c._w, 0) + (ch.length - 1) * hGap;
+        let cLeft = leftX + (n._w - chSum) / 2;
+        const cCenters = [];
+        ch.forEach(c => {
+          const cW = c._w;
+          const cBoxX = cLeft + (cW - leafW) / 2;
+          const cCx = cBoxX + leafW / 2;
+          cCenters.push(cCx);
+          edges.push({ x1: cCx, y1: busY, x2: cCx, y2: myBy + vGap, color: '#64748B', w: 1.75 });
+          place(c, cLeft, myBy + vGap, myCx, myBy);
+          cLeft += cW + hGap;
+        });
+        const allX = cCenters.concat([myCx]);
+        const minX = Math.min(...allX), maxX = Math.max(...allX);
+        if (maxX > minX) edges.push({ x1: minX, y1: busY, x2: maxX, y2: busY, color: '#64748B', w: 1.75 });
+      }
+    }
+    place(sub, (canvasW - totW) / 2, topY, null, null);
+    canvasH = maxBottom + 28;
+  }
+
+  let svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${Math.ceil(canvasW)} ${Math.ceil(canvasH)}" width="${Math.ceil(canvasW)}" height="${Math.ceil(canvasH)}">`;
+  edges.forEach(e => {
+    svg += `<line x1="${e.x1.toFixed(1)}" y1="${e.y1.toFixed(1)}" x2="${e.x2.toFixed(1)}" y2="${e.y2.toFixed(1)}" stroke="${e.color}" stroke-width="${e.w}"/>`;
+  });
+
+  boxes.forEach(b => {
+    const pal = palette(b.rel_depth, b.node_type, isDark, b);
+    const pillW = Math.max(54, b.uid.length * 7.4 + 12);
+    const pillX = b.x + 12;
+    const pillY = b.y + 11;
+
+    const badgeStr = pal.badge;
+    const badgeW = Math.max(44, badgeStr.length * 6.4 + 12);
+    const badgeX = b.x + b.w - badgeW - 10;
+
+    const atomic = isNodeAtomic(b);
+    const bImpl = resolveImpl(b);
+
+    const labelX = pillX + pillW + 8;
+    const availW = badgeX - labelX - 6;
+    const maxLabelChars = Math.max(15, Math.floor(availW / 6.3));
+    const labelStr = b.label.length > maxLabelChars ? b.label.slice(0, maxLabelChars - 1) + '…' : b.label;
+    const hasCollapseBtn = !atomic && b.totalChildren > 0;
+    const descRightPad = atomic ? 36 : 20;
+    const maxDescChars = Math.max(26, Math.floor((b.w - descRightPad) / 6.0));
+    const dLines = wrapTwoLines(b.description, maxDescChars);
+
+    const isSelected = b.uid.toUpperCase() === selectedUid.toUpperCase();
+    const matchesType = currentLens === 'impl'
+      ? (activeImplFilter === 'all' || (activeImplFilter === 'atomic' ? atomic : bImpl.mode === activeImplFilter))
+      : (activeTypeFilter === 'all' || (activeTypeFilter === 'atomic' ? atomic : b.node_type === activeTypeFilter));
+    const matchesDataset = activeDatasetFilter === 'all' || nodeHasDataset(b, activeDatasetFilter);
+    const dsSearchStr = (JSON.stringify((b.details && b.details.dataset_overlays) || []) + ' ' + JSON.stringify(bImpl)).toLowerCase();
+    const matchesSearch = !searchQuery ||
+      b.uid.toLowerCase().includes(searchQuery) ||
+      b.label.toLowerCase().includes(searchQuery) ||
+      b.description.toLowerCase().includes(searchQuery) ||
+      dsSearchStr.includes(searchQuery);
+    const dimmedClass = (!matchesType || !matchesDataset || !matchesSearch) ? ' dimmed' : '';
+    const selectedClass = isSelected ? ' selected' : '';
+
+    svg += `<g class="fd-node-group${selectedClass}${dimmedClass}" onclick="selectNode('${esc(b.uid)}')" ondblclick="reroot('${esc(b.uid)}')">`;
+    svg += `<rect class="main-box" x="${b.x.toFixed(1)}" y="${b.y.toFixed(1)}" width="${b.w.toFixed(1)}" height="${b.h.toFixed(1)}" rx="6" fill="${pal.fill}" stroke="${pal.stroke}" stroke-width="${b.rel_depth <= 1 ? 1.75 : 1.25}"/>`;
+    svg += `<rect x="${b.x.toFixed(1)}" y="${b.y.toFixed(1)}" width="5" height="${b.h.toFixed(1)}" rx="2.5" fill="${pal.accent}"/>`;
+    svg += `<rect x="${pillX.toFixed(1)}" y="${pillY.toFixed(1)}" width="${pillW.toFixed(1)}" height="20" rx="4" fill="${pal.uidBg}"/>`;
+    svg += `<text x="${(pillX + pillW / 2).toFixed(1)}" y="${(pillY + 14).toFixed(1)}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="${pal.uidText}">${esc(b.uid)}</text>`;
+    svg += `<rect x="${badgeX.toFixed(1)}" y="${(pillY + 1).toFixed(1)}" width="${badgeW.toFixed(1)}" height="18" rx="4" fill="${pal.badgeBg}"/>`;
+    svg += `<text x="${(badgeX + badgeW / 2).toFixed(1)}" y="${(pillY + 13).toFixed(1)}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="${pal.badgeText}">${esc(badgeStr)}</text>`;
+    svg += `<text x="${labelX.toFixed(1)}" y="${(pillY + 14.5).toFixed(1)}" font-size="12" font-weight="700" fill="${pal.label}">${esc(labelStr)}</text>`;
+    if (dLines.length === 1) {
+      svg += `<text x="${(b.x + 12).toFixed(1)}" y="${(b.y + 51).toFixed(1)}" font-size="11.2" fill="${pal.desc}">${esc(dLines[0])}</text>`;
+    } else {
+      svg += `<text x="${(b.x + 12).toFixed(1)}" y="${(b.y + 46).toFixed(1)}" font-size="10.8" fill="${pal.desc}">${esc(dLines[0])}</text>`;
+      svg += `<text x="${(b.x + 12).toFixed(1)}" y="${(b.y + 60).toFixed(1)}" font-size="10.8" fill="${pal.desc}">${esc(dLines[1])}</text>`;
+    }
+    if (atomic) {
+      const dCx = b.x + b.w - 14;
+      const dCy = b.y + b.h - 12;
+      const dR = 4.5;
+      const pts = `${dCx.toFixed(1)},${(dCy - dR).toFixed(1)} ${(dCx + dR).toFixed(1)},${dCy.toFixed(1)} ${dCx.toFixed(1)},${(dCy + dR).toFixed(1)} ${(dCx - dR).toFixed(1)},${dCy.toFixed(1)}`;
+      svg += `<g><title>Atomic Delivery Unit (Sealed Module · Cannot be decomposed further)</title><polygon points="${pts}" fill="none" stroke="${pal.accent}" stroke-width="1.5" opacity="0.85"/><circle cx="${dCx.toFixed(1)}" cy="${dCy.toFixed(1)}" r="1.2" fill="${pal.accent}" opacity="0.85"/></g>`;
+    } else if (hasCollapseBtn) {
+      const isCol = b.isCollapsed;
+      const btnText = isCol ? '+' : '−';
+      const r = 7.5;
+      let cx = b.x - 14;
+      let cy = b.y + b.h / 2;
+      if (currentLayout === 'pillar') {
+        if (b.rel_depth === 0) {
+          cx = b.x + b.w / 2;
+          cy = isCol ? (b.y + b.h) : (b.y + b.h + 24);
+        } else {
+          cx = b.x - 14;
+          cy = b.y + b.h / 2;
+        }
+      } else {
+        cx = b.x + b.w / 2;
+        cy = isCol ? (b.y + b.h) : (b.y + b.h + 23);
+      }
+      const btnBg = isCol ? '#DBEAFE' : (isDark ? '#1E293B' : '#E2E8F0');
+      const btnStroke = isCol ? '#2563EB' : (isDark ? '#94A3B8' : '#64748B');
+      const btnFg = isCol ? '#1E40AF' : (isDark ? '#F8FAFC' : '#0F172A');
+      const tipText = isCol
+        ? `Expand immediate layer below (${b.totalChildren} direct child modules)`
+        : `Collapse immediate layer below (${b.totalChildren} direct child modules)`;
+      svg += `<g class="fd-collapse-btn" onclick="toggleNodeCollapse(event, '${esc(b.uid)}')">`;
+      svg += `<title>${tipText}</title>`;
+      svg += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r}" fill="${btnBg}" stroke="${btnStroke}" stroke-width="1.4"/>`;
+      svg += `<text x="${cx.toFixed(1)}" y="${(cy + 3.8).toFixed(1)}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="${btnFg}">${btnText}</text>`;
+      svg += `</g>`;
+    }
+    svg += `</g>`;
+  });
+  svg += `</svg>`;
+  lastNaturalW = Math.ceil(canvasW);
+  lastNaturalH = Math.ceil(canvasH);
+  const prevSL = wrapEl.scrollLeft;
+  const prevST = wrapEl.scrollTop;
+  wrapEl.innerHTML = svg;
+  syncViewportHeights();
+  applySvgZoom();
+  if (preserveScrollOnRender) {
+    wrapEl.scrollLeft = prevSL;
+    wrapEl.scrollTop = prevST;
+  } else {
+    wrapEl.scrollLeft = 0;
+    wrapEl.scrollTop = 0;
+  }
+  preserveScrollOnRender = true;
+  renderDetailCard(selectedUid);
+  syncCardVisibility();
+  syncViewportHeights();
+}
+
+window.selectNode = function(uid) {
+  selectedUid = uid;
+  render();
+};
+
+window.reroot = function(uid) {
+  currentRootUid = uid;
+  selectedUid = uid;
+  preserveScrollOnRender = false;
+  render();
+};
+
+render();
+</script>
+</body>
+</html>

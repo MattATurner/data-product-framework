@@ -1,0 +1,8 @@
+# Contract: rule.v1. Checked by dpf (dpf/methodology.py RULE_CHECKS).
+id: grain-declared-and-asserted
+severity: block
+applies_to: ["*"]
+description: >
+  Every model declares a grain statement and grain columns, and the generated test
+  specification carries a blocking uniqueness test on exactly those columns.
+check: grain_asserted

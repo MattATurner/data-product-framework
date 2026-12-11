@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dpf.dev/contracts/landing-manifest.v1.json",
+  "title": "Landing manifest",
+  "description": "One immutable batch landed in the raw zone. A batch without a persisted manifest is not consumable.",
+  "type": "object",
+  "required": [
+    "batch_id",
+    "source_system",
+    "entity",
+    "ingest_ts",
+    "row_count"
+  ],
+  "properties": {
+    "batch_id": {
+      "type": "string"
+    },
+    "source_system": {
+      "type": "string"
+    },
+    "entity": {
+      "type": "string"
+    },
+    "ingest_ts": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "watermark_low": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "watermark_high": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "row_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "byte_count": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "checksum": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "schema_fingerprint": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "uri_prefix": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "drift": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        null,
+        "none",
+        "additive",
+        "breaking"
+      ]
+    },
+    "status": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        null,
+        "landed",
+        "quarantined"
+      ]
+    },
+    "brd_requirement_id": {
+      "$ref": "https://dpf.dev/contracts/common.v1.json#/$defs/requirement_ids"
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,350 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dpf.dev/contracts/catalog-registration.v1.json",
+  "title": "Catalog registration",
+  "description": "What must exist in Knowledge Catalog before a product can be published.",
+  "type": "object",
+  "required": [
+    "entry_ref",
+    "aspects",
+    "steward",
+    "brd_link",
+    "tdd_link",
+    "semantics_link",
+    "registered_via"
+  ],
+  "properties": {
+    "entry_ref": {
+      "type": "string"
+    },
+    "aspects": {
+      "type": "object",
+      "description": "Required aspect values keyed by aspect name.",
+      "required": [
+        "owner",
+        "domain",
+        "classification",
+        "service_levels",
+        "grain",
+        "refresh_cadence",
+        "status",
+        "assumptions"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "domain": {
+          "type": "string",
+          "minLength": 1
+        },
+        "classification": {
+          "type": "string",
+          "minLength": 1
+        },
+        "service_levels": {
+          "type": "object"
+        },
+        "grain": {
+          "type": "object"
+        },
+        "refresh_cadence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string"
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "glossary_terms": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "steward": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "lineage_edges": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "quality_scan_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "brd_link": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "tdd_link": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "semantics_link": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "playback_link": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "registered_via": {
+      "type": "string",
+      "enum": [
+        "knowledge-catalog-mcp",
+        "knowledge-catalog-data-products-mcp",
+        "dataplex_api",
+        "terraform"
+      ],
+      "description": "Tier 1 MCP or declarative Terraform - see registry/mcp_servers.yaml. CLI/API identifiers keep legacy strings."
+    },
+    "data_domain": {
+      "type": "object",
+      "description": "Knowledge Catalog Data Domain binding resolved from BRD domain + registry/domains.yaml.",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "display_name": {
+          "type": "string"
+        },
+        "knowledge_catalog_domain_id": {
+          "type": "string"
+        },
+        "resource_name": {
+          "type": "string"
+        },
+        "owner": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "steward": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "create_if_missing": {
+          "type": "boolean"
+        }
+      }
+    },
+    "data_product": {
+      "type": "object",
+      "description": "First-class Knowledge Catalog Data Product specification provisioned in catalog.tf.",
+      "additionalProperties": false,
+      "properties": {
+        "data_product_id": {
+          "type": "string"
+        },
+        "display_name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "location": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "owner": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "owner_email_var": {
+          "type": "string"
+        },
+        "resource_name": {
+          "type": "string"
+        }
+      }
+    },
+    "data_assets": {
+      "type": "array",
+      "description": "Output port resources attached as Data Assets under the Knowledge Catalog Data Product.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "data_asset_id": {
+            "type": "string"
+          },
+          "port_name": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "dataset": {
+            "type": "string"
+          },
+          "resource": {
+            "type": "string"
+          },
+          "access": {
+            "type": "string"
+          },
+          "access_groups": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "access_groups": {
+      "type": "array",
+      "description": "Consumer AccessGroups mapped from governance.access onto the Knowledge Catalog Data Product.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "group_id": {
+            "type": "string"
+          },
+          "display_name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "principal_var": {
+            "type": "string"
+          },
+          "iam_roles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "datasets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "glossary": {
+      "type": "object",
+      "description": "Knowledge Catalog Business Glossary and column-level term bindings derived from registry/glossary.yaml.",
+      "additionalProperties": false,
+      "properties": {
+        "glossary_id": {
+          "type": "string"
+        },
+        "resource_name": {
+          "type": "string"
+        },
+        "terms": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "term_id": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "definition": {
+                "type": "string"
+              },
+              "owner": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "columns": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "agf_aspects": {
+      "type": "object",
+      "description": "Canonical ADG-00 Single-Writer Knowledge Catalog Aspect payloads emitted when governance.agf.enabled is true (ADR-019).",
+      "required": [
+        "governance-ownership-v1",
+        "catalog-registration-v1",
+        "sensitivity-classification-v1",
+        "cde-financial-governance-v1",
+        "lineage-governance-v1",
+        "data-product-quality-v1",
+        "retention-lifecycle-v1"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "governance-ownership-v1": {
+          "type": "object"
+        },
+        "catalog-registration-v1": {
+          "type": "object"
+        },
+        "sensitivity-classification-v1": {
+          "type": "object"
+        },
+        "cde-financial-governance-v1": {
+          "type": "object"
+        },
+        "lineage-governance-v1": {
+          "type": "object"
+        },
+        "data-product-quality-v1": {
+          "type": "object"
+        },
+        "retention-lifecycle-v1": {
+          "type": "object"
+        }
+      }
+    },
+    "brd_requirement_id": {
+      "$ref": "https://dpf.dev/contracts/common.v1.json#/$defs/requirement_ids"
+    }
+  },
+  "additionalProperties": false
+}

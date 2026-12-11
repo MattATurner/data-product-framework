@@ -1,0 +1,44 @@
+# Example role-to-principal bindings for worked examples (`sales_performance`, `customer_orders`).
+# Read via `registry_overlay: examples/registry`; never copied by `dpf init`.
+
+bindings:
+  - id: sales-business-owner
+    domain: sales
+    role: business_owner
+    principals:
+      - sales-operations@example.com
+    groups:
+      - dpf-sales-owners@example.com
+    delegates:
+      - sales-ops-delegate@example.com
+  - id: sales-data-steward
+    domain: sales
+    role: data_steward
+    principals:
+      - data-steward@example.com
+    groups:
+      - dpf-data-analytics@example.com
+  - id: sales-finance
+    domain: sales
+    role: finance
+    principals:
+      - finance-controller@example.com
+    groups:
+      - dpf-finance-attestors@example.com
+  - id: sales-merchandising
+    domain: sales
+    role: merchandising
+    principals:
+      - merchandising-lead@example.com
+    groups:
+      - dpf-merchandising@example.com
+  - id: sales-architect
+    domain: sales
+    role: data_architect
+    principals:
+      - data-architect@example.com
+  - id: sales-secops
+    domain: sales
+    role: platform_secops
+    principals:
+      - platform-secops@example.com

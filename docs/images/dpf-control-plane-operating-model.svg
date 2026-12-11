@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="470" viewBox="0 0 1320 470">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="114%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0F172A" flood-opacity="0.05"/>
+    </filter>
+    <marker id="arrNavy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1E3A8A"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#B45309"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0F766E"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1320" height="470" rx="14" fill="#FAF9F6" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="40" y="38" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.11em" fill="#1E3A8A">MULTI-ROLE OPERATING MODEL  ·  THREE PLANES, ONE IMMUTABLE LEDGER</text>
+  <text x="40" y="64" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="800" letter-spacing="-0.02em" fill="#0F172A">Business Stays in Gemini Enterprise; Engineers Build in Antigravity via One Control Plane</text>
+
+  <!-- COLUMN 1: BUSINESS GLASS (x=36..412, w=376) -->
+  <rect x="36" y="92" width="376" height="346" rx="14" fill="#EFF5FB" stroke="#BFDBFE" stroke-width="1.5"/>
+  <text x="58" y="120" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="800" letter-spacing="0.08em" fill="#1E3A8A">1. GEMINI ENTERPRISE</text>
+  <text x="58" y="140" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.2" font-weight="600" fill="#475569">Business Glass · Zero Git or CLI Friction</text>
+
+  
+  <g>
+    <rect x="58" y="158" width="332" height="78" rx="11" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" filter="url(#shadow)"/>
+    <rect x="58" y="158" width="5" height="78" rx="2.5" fill="#1E3A8A"/>
+    <text x="80" y="192" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" font-weight="800" fill="#0F172A">Discover &amp; Describe</text>
+    <text x="80" y="216" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.2" font-weight="500" fill="#475569">Use-case intake and plain-English BRD</text>
+  </g>
+
+  
+  <g>
+    <rect x="58" y="248" width="332" height="78" rx="11" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" filter="url(#shadow)"/>
+    <rect x="58" y="248" width="5" height="78" rx="2.5" fill="#1E3A8A"/>
+    <text x="80" y="282" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" font-weight="800" fill="#0F172A">Approvals &amp; Attestations</text>
+    <text x="80" y="306" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.2" font-weight="500" fill="#475569">SSO-verified G0, G1 playback &amp; G4 sign-off</text>
+  </g>
+
+  
+  <g>
+    <rect x="58" y="338" width="332" height="78" rx="11" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" filter="url(#shadow)"/>
+    <rect x="58" y="338" width="5" height="78" rx="2.5" fill="#1E3A8A"/>
+    <text x="80" y="372" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" font-weight="800" fill="#0F172A">Day-2 Consumption</text>
+    <text x="80" y="396" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.2" font-weight="500" fill="#475569">Live conversational analytics over trusted data</text>
+  </g>
+
+
+  <!-- COLUMN 2: SERVERLESS CONTROL PLANE SPINE (x=472..848, w=376) -->
+  <rect x="472" y="92" width="376" height="346" rx="14" fill="#FEFCE8" stroke="#FDE68A" stroke-width="1.5"/>
+  <text x="494" y="120" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="800" letter-spacing="0.08em" fill="#B45309">2. SERVERLESS CONTROL PLANE</text>
+  <text x="494" y="140" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.2" font-weight="600" fill="#57534E">Workflow Routing &amp; Audit Ledger</text>
+
+  
+  <g>
+    <rect x="494" y="158" width="332" height="78" rx="11" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" filter="url(#shadow)"/>
+    <rect x="494" y="158" width="5" height="78" rx="2.5" fill="#B45309"/>
+    <text x="516" y="192" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" font-weight="800" fill="#0F172A">Durable Workflow State</text>
+    <text x="516" y="216" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.2" font-weight="500" fill="#475569">Pauses for approvals, nudges &amp; G1→G0 bounces</text>
+  </g>
+
+  
+  <g>
+    <rect x="494" y="248" width="332" height="78" rx="11" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" filter="url(#shadow)"/>
+    <rect x="494" y="248" width="5" height="78" rx="2.5" fill="#B45309"/>
+    <text x="516" y="282" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" font-weight="800" fill="#0F172A">Immutable Decision Ledger</text>
+    <text x="516" y="306" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.2" font-weight="500" fill="#475569">ACID Who/What/Where/When + BigQuery mirror</text>
+  </g>
+
+  
+  <g>
+    <rect x="494" y="338" width="332" height="78" rx="11" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" filter="url(#shadow)"/>
+    <rect x="494" y="338" width="5" height="78" rx="2.5" fill="#B45309"/>
+    <text x="516" y="372" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" font-weight="800" fill="#0F172A">Role Guard &amp; Git Sync</text>
+    <text x="516" y="396" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.2" font-weight="500" fill="#475569">Separation of duties + signed YAML in Git</text>
+  </g>
+
+
+  <!-- COLUMN 3: ENGINEERING FACTORY (x=908..1284, w=376) -->
+  <rect x="908" y="92" width="376" height="346" rx="14" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/>
+  <text x="930" y="120" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="800" letter-spacing="0.08em" fill="#065F46">3. ANTIGRAVITY</text>
+  <text x="930" y="140" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.2" font-weight="600" fill="#475569">Engineering Factory · TDD to Production</text>
+
+  
+  <g>
+    <rect x="930" y="158" width="332" height="78" rx="11" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" filter="url(#shadow)"/>
+    <rect x="930" y="158" width="5" height="78" rx="2.5" fill="#0F766E"/>
+    <text x="952" y="192" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" font-weight="800" fill="#0F172A">TDD &amp; Feasibility Design</text>
+    <text x="952" y="216" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.2" font-weight="500" fill="#475569">Resolves grain, history &amp; blind Goldfish checks</text>
+  </g>
+
+  
+  <g>
+    <rect x="930" y="248" width="332" height="78" rx="11" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" filter="url(#shadow)"/>
+    <rect x="930" y="248" width="5" height="78" rx="2.5" fill="#0F766E"/>
+    <text x="952" y="282" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" font-weight="800" fill="#0F172A">Deterministic Build (G2–G3)</text>
+    <text x="952" y="306" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.2" font-weight="500" fill="#475569">Compiles SQL, Terraform, LookML &amp; golden diff</text>
+  </g>
+
+  
+  <g>
+    <rect x="930" y="338" width="332" height="78" rx="11" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" filter="url(#shadow)"/>
+    <rect x="930" y="338" width="5" height="78" rx="2.5" fill="#0F766E"/>
+    <text x="952" y="372" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15.5" font-weight="800" fill="#0F172A">Deploy, Test &amp; Publish</text>
+    <text x="952" y="396" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.2" font-weight="500" fill="#475569">Live BigQuery tests, Catalog &amp; Data Agent</text>
+  </g>
+
+
+  <!-- Bidirectional Connectors: Column 1 <-> Column 2 -->
+  <line x1="412" y1="226" x2="466" y2="226" stroke="#1E3A8A" stroke-width="2.5" marker-end="url(#arrNavy)"/>
+  <line x1="472" y1="306" x2="418" y2="306" stroke="#B45309" stroke-width="2.5" marker-end="url(#arrAmber)"/>
+
+  <!-- Bidirectional Connectors: Column 2 <-> Column 3 -->
+  <line x1="848" y1="226" x2="902" y2="226" stroke="#B45309" stroke-width="2.5" marker-end="url(#arrAmber)"/>
+  <line x1="908" y1="306" x2="854" y2="306" stroke="#0F766E" stroke-width="2.5" marker-end="url(#arrTeal)"/>
+</svg>
